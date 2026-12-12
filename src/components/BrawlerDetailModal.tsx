@@ -11,11 +11,12 @@ import {
   X,
   Zap,
 } from 'lucide-react';
-import type { EnrichedBrawler, GarageEntry } from '../types/brawl';
+import type { EnrichedBrawler, GarageToggleField } from '../types/brawl';
 import {
   GEAR_STYLES,
   TIER_STYLES,
   findAbilityInApi,
+  normalizeKey,
   slugifyBrawler,
   translateClass,
   translateMode,
@@ -27,7 +28,7 @@ interface BrawlerDetailModalProps {
   allBrawlers: EnrichedBrawler[];
   onClose: () => void;
   onSelectBrawler: (slug: string) => void;
-  onToggleGarage: (slug: string, field: keyof GarageEntry) => void;
+  onToggleGarage: (slug: string, field: GarageToggleField) => void;
 }
 
 export function BrawlerDetailModal({
@@ -154,6 +155,8 @@ export function BrawlerDetailModal({
                 <span style={{ color: rarityColor }}>
                   {translateRarity(api.rarity.name)}
                 </span>
+                {typeof garage.power === 'number' && ` · Nv. ${garage.power}`}
+                {typeof garage.trophies === 'number' && ` · 🏆 ${garage.trophies}`}
               </p>
             </div>
           </div>
@@ -301,10 +304,21 @@ export function BrawlerDetailModal({
                         SP
                       </div>
                     )}
-                    <div className="min-w-0">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#F5B800]">
-                        Habilidad Estelar
-                      </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#F5B800]">
+                          Habilidad Estelar
+                        </span>
+                        {garage.starPowers?.some(
+                          (owned) =>
+                            normalizeKey(owned) === normalizeKey(activeStarPowerName ?? '') ||
+                            (spApi && normalizeKey(owned) === normalizeKey(spApi.name))
+                        ) && (
+                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300">
+                            En tu cuenta
+                          </span>
+                        )}
+                      </div>
                       <h3 className="text-sm font-extrabold text-white">
                         {activeStarPowerName}
                       </h3>
@@ -336,10 +350,21 @@ export function BrawlerDetailModal({
                         GD
                       </div>
                     )}
-                    <div className="min-w-0">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
-                        Gadget Recomendado
-                      </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
+                          Gadget Recomendado
+                        </span>
+                        {garage.gadgets?.some(
+                          (owned) =>
+                            normalizeKey(owned) === normalizeKey(activeGadgetName ?? '') ||
+                            (gdApi && normalizeKey(owned) === normalizeKey(gdApi.name))
+                        ) && (
+                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300">
+                            En tu cuenta
+                          </span>
+                        )}
+                      </div>
                       <h3 className="text-sm font-extrabold text-white">
                         {activeGadgetName}
                       </h3>

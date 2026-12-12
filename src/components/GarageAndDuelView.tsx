@@ -1,17 +1,31 @@
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
+  AlertCircle,
   ArrowUpCircle,
   Check,
   Crown,
   Download,
+  Hash,
+  Loader2,
+  RefreshCw,
   Search,
   Sparkles,
   Swords,
+  Trophy,
   Upload,
   X,
   Zap,
 } from 'lucide-react';
-import type { EnrichedBrawler, GarageEntry, GarageState } from '../types/brawl';
+import { fetchPlayerAccountByTag, formatInputTag } from '../services/playerApi';
+import type {
+  ApiBrawler,
+  EnrichedBrawler,
+  GarageState,
+  GarageToggleField,
+  ImportedAccountSummary,
+  PlayerApiProfile,
+} from '../types/brawl';
 import {
   MODE_ES,
   TIER_STYLES,
@@ -21,10 +35,27 @@ import { compare1v1, computeUpgradePriorities } from '../utils/recommendations';
 
 interface GarageAndDuelViewProps {
   brawlers: EnrichedBrawler[];
+  apiBrawlers: ApiBrawler[];
   garage: GarageState;
-  stats: { maxedCount: number; hcCount: number; buffiesCount: number };
-  onToggleGarage: (slug: string, field: keyof GarageEntry) => void;
+  account: ImportedAccountSummary | null;
+  stats: {
+    maxedCount: number;
+    hcCount: number;
+    buffiesCount: number;
+    totalTrophies: number | null;
+  };
+  onToggleGarage: (slug: string, field: GarageToggleField) => void;
   onSetLevel11: (slug: string, value: boolean) => void;
+  onImportAccount: (
+    player: PlayerApiProfile,
+    apiBrawlers: ApiBrawler[]
+  ) => {
+    syncedCount: number;
+    level11Count: number;
+    totalStarPowers: number;
+    totalGadgets: number;
+  };
+  onClearAccount: () => void;
   onExportJson: () => string;
   onImportJson: (raw: string) => { ok: boolean; count: number; error?: string };
   onSelectBrawler: (slug: string) => void;
@@ -32,10 +63,14 @@ interface GarageAndDuelViewProps {
 
 export function GarageAndDuelView({
   brawlers,
+  apiBrawlers,
   garage,
+  account,
   stats,
   onToggleGarage,
   onSetLevel11,
+  onImportAccount,
+  onClearAccount,
   onExportJson,
   onImportJson,
   onSelectBrawler,
@@ -44,6 +79,14 @@ export function GarageAndDuelView({
   const [garageQuery, setGarageQuery] = useState('');
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
+  const [tagModalOpen, setTagModalOpen] = useState(false);
+  const [tagInput, setTagInput] = useState(account?.tag ?? '');
+  const [tagLoading, setTagLoading] = useState(false);
+  const [tagFeedback, setTagFeedback] = useState<{
+    kind: 'error' | 'info';
+    code?: string;
+    message: string;
+  } | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
 
   // 1v1 state
@@ -69,6 +112,8 @@ export function GarageAndDuelView({
     return list.sort((a, b) => {
       const maxDiff = Number(b.garage.level11) - Number(a.garage.level11);
       if (maxDiff !== 0) return maxDiff;
+      const trophyDiff = (b.garage.trophies ?? -1) - (a.garage.trophies ?? -1);
+      if (trophyDiff !== 0) return trophyDiff;
       return a.api.name.localeCompare(b.api.name);
     });
   }, [brawlers, garageQuery]);
@@ -89,7 +134,44 @@ export function GarageAndDuelView({
 
   const showToast = (msg: string) => {
     setFeedback(msg);
-    setTimeout(() => setFeedback(null), 2600);
+    setTimeout(() => setFeedback(null), 3200);
+  };
+
+  const handleOpenTagModal = () => {
+    setTagInput(account?.tag ?? tagInput);
+    setTagFeedback(null);
+    setTagModalOpen(true);
+  };
+
+  const handleSyncByTag = async (rawTagToFetch?: string) => {
+    const queryTag = rawTagToFetch ?? tagInput;
+    setTagLoading(true);
+    setTagFeedback(null);
+
+    const res = await fetchPlayerAccountByTag(queryTag);
+    setTagLoading(false);
+
+    if (!res.ok) {
+      const isMissingToken =
+        res.code === 'MISSING_TOKEN' || res.code === 'SERVERLESS_UNAVAILABLE';
+      setTagFeedback({
+        kind: isMissingToken ? 'info' : 'error',
+        code: res.code,
+        message: res.error,
+      });
+      if (!tagModalOpen) {
+        setTagModalOpen(true);
+      }
+      return;
+    }
+
+    const summary = onImportAccount(res.player, apiBrawlers);
+    setTagInput(res.player.tag);
+    setTagModalOpen(false);
+    setTagFeedback(null);
+    showToast(
+      `Cuenta ${res.player.name} (${res.player.trophies.toLocaleString('es-ES')} 🏆) sincronizada: ${summary.syncedCount} brawlers, ${summary.level11Count} al Nv. 11`
+    );
   };
 
   const handleExport = async () => {
@@ -170,7 +252,66 @@ export function GarageAndDuelView({
 
       {subTab === 'garage' ? (
         <div className="space-y-4">
-          {/* Stats & Export/Import */}
+          {/* Synced Account Summary Banner */}
+          {account && (
+            <div className="rounded-2xl border border-[#F5B800]/45 bg-gradient-to-br from-[#131C30] to-[#0F1624] p-3.5 space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="truncate text-sm font-extrabold text-white">
+                      {account.name}
+                    </span>
+                    <span className="rounded-md bg-[#162033] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#FFD43B]">
+                      {account.tag}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                    {account.clubName ? `Club: ${account.clubName} · ` : ''}
+                    {account.brawlersUnlocked} brawlers desbloqueados · Récord{' '}
+                    {account.highestTrophies.toLocaleString('es-ES')} 🏆
+                  </p>
+                </div>
+
+                <div className="shrink-0 rounded-xl border border-[#F5B800]/40 bg-[#F5B800]/15 px-2.5 py-1.5 text-right">
+                  <div className="flex items-center justify-end gap-1 text-sm font-extrabold text-[#FFD43B]">
+                    <Trophy className="h-3.5 w-3.5" />
+                    <span>{account.trophies.toLocaleString('es-ES')}</span>
+                  </div>
+                  <p className="text-[9px] font-bold uppercase tracking-wider text-slate-300">
+                    Trofeos
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  disabled={tagLoading}
+                  onClick={() => void handleSyncByTag(account.tag)}
+                  className="flex flex-1 min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#1FA8FF]/40 bg-[#1FA8FF]/10 px-3 py-1.5 text-xs font-extrabold text-[#38BDF8] active:scale-95 disabled:opacity-60"
+                >
+                  {tagLoading ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <RefreshCw className="h-3.5 w-3.5" />
+                  )}
+                  <span>Actualizar #TAG</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClearAccount();
+                    showToast('Cuenta desvinculada (tus marcas locales se conservan)');
+                  }}
+                  className="min-h-[38px] rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white active:scale-95"
+                >
+                  Desvincular
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Stats */}
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-2xl border border-[#F5B800]/35 bg-[#0F1624] p-3 text-center">
               <p className="font-display text-2xl font-extrabold text-[#FFD43B]">
@@ -192,23 +333,39 @@ export function GarageAndDuelView({
             </div>
           </div>
 
-          <div className="flex gap-2">
+          {/* Optional #TAG Import + Manual JSON Export/Import */}
+          <div className="space-y-2">
             <button
               type="button"
-              onClick={handleExport}
-              className="flex flex-1 min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#F5B800] active:scale-95"
+              onClick={handleOpenTagModal}
+              className="flex w-full min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#F5B800]/50 bg-gradient-to-r from-[#F5B800]/20 via-[#162033] to-[#1FA8FF]/20 px-4 py-2.5 text-xs font-extrabold text-white transition hover:border-[#F5B800] active:scale-[0.99]"
             >
-              <Download className="h-4 w-4 text-[#F5B800]" />
-              <span>Exportar JSON</span>
+              <Hash className="h-4 w-4 text-[#FFD43B]" />
+              <span>
+                {account
+                  ? `Importar otra cuenta con #TAG (${account.tag})`
+                  : 'Importar mi cuenta con #TAG (Opcional)'}
+              </span>
             </button>
-            <button
-              type="button"
-              onClick={() => setImportOpen(true)}
-              className="flex flex-1 min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#1FA8FF] active:scale-95"
-            >
-              <Upload className="h-4 w-4 text-[#1FA8FF]" />
-              <span>Importar JSON</span>
-            </button>
+
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={handleExport}
+                className="flex flex-1 min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#F5B800] active:scale-95"
+              >
+                <Download className="h-4 w-4 text-[#F5B800]" />
+                <span>Exportar JSON</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setImportOpen(true)}
+                className="flex flex-1 min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#1FA8FF] active:scale-95"
+              >
+                <Upload className="h-4 w-4 text-[#1FA8FF]" />
+                <span>Importar JSON</span>
+              </button>
+            </div>
           </div>
 
           {/* "¿A quién subo al 11?" */}
@@ -328,13 +485,37 @@ export function GarageAndDuelView({
                       className="h-11 w-11 shrink-0 object-contain"
                     />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-extrabold text-white">
-                        {b.api.name}
-                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="truncate text-sm font-extrabold text-white">
+                          {b.api.name}
+                        </p>
+                        {typeof b.garage.power === 'number' && !b.garage.level11 && (
+                          <span className="rounded bg-[#162033] px-1.5 py-0.5 text-[10px] font-extrabold text-slate-300">
+                            Nv. {b.garage.power}
+                          </span>
+                        )}
+                        {typeof b.garage.trophies === 'number' && (
+                          <span className="inline-flex items-center gap-0.5 rounded bg-[#F5B800]/15 px-1.5 py-0.5 text-[10px] font-extrabold text-[#FFD43B]">
+                            🏆 {b.garage.trophies}
+                          </span>
+                        )}
+                      </div>
                       <p className="truncate text-[11px] text-slate-400">
                         {translateClass(b.api.class.name)}
                         {b.meta ? ` · Tier ${b.meta.tier3v3}` : ''}
                       </p>
+                      {((b.garage.starPowers && b.garage.starPowers.length > 0) ||
+                        (b.garage.gadgets && b.garage.gadgets.length > 0)) && (
+                        <p className="mt-0.5 truncate text-[10px] font-semibold text-slate-300">
+                          {b.garage.starPowers && b.garage.starPowers.length > 0
+                            ? `⭐ ${b.garage.starPowers.join(', ')}`
+                            : ''}
+                          {b.garage.starPowers?.length && b.garage.gadgets?.length ? ' · ' : ''}
+                          {b.garage.gadgets && b.garage.gadgets.length > 0
+                            ? `🟢 ${b.garage.gadgets.join(', ')}`
+                            : ''}
+                        </p>
+                      )}
                     </div>
                   </button>
 
@@ -566,47 +747,172 @@ export function GarageAndDuelView({
         )
       )}
 
-      {/* Import JSON Modal */}
-      {importOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setImportOpen(false)}
-        >
+      {/* Import Account by #TAG Modal */}
+      {tagModalOpen &&
+        createPortal(
           <div
-            className="w-full max-w-md rounded-t-3xl border border-[#1F2D45] bg-[#0F1624] p-4 sm:rounded-3xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Importar cuenta con #TAG"
+            onClick={() => setTagModalOpen(false)}
           >
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-sm font-extrabold text-white">
-                Importar respaldo de Mi Garaje
-              </h3>
+            <div
+              className="w-full max-w-md rounded-t-3xl border border-[#1F2D45] bg-[#0F1624] p-4 pb-6 sm:rounded-3xl sm:pb-4 space-y-3 animate-slide-up"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F5B800]/15 text-[#FFD43B]">
+                    <Hash className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-extrabold text-white">
+                      Importar cuenta con #TAG
+                    </h3>
+                    <p className="text-[11px] text-slate-400">
+                      Rellena trofeos, nivel, Gadgets y Estelares al instante.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTagModalOpen(false)}
+                  aria-label="Cerrar modal"
+                  className="rounded-xl bg-[#162033] p-2 text-slate-300"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void handleSyncByTag();
+                }}
+                className="space-y-3"
+              >
+                <div>
+                  <label
+                    htmlFor="player-tag-input"
+                    className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300"
+                  >
+                    Tu Tag de Brawl Stars
+                  </label>
+                  <input
+                    id="player-tag-input"
+                    type="text"
+                    value={tagInput}
+                    onChange={(e) => setTagInput(formatInputTag(e.target.value))}
+                    placeholder="#2PP"
+                    autoCapitalize="characters"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    className="w-full rounded-2xl border border-[#1F2D45] bg-[#080C14] px-3.5 py-3 font-mono text-sm font-bold uppercase text-white placeholder:text-slate-500 focus:border-[#F5B800] focus:outline-none"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Lo encuentras en tu perfil dentro del juego, debajo de tu icono.
+                  </p>
+                </div>
+
+                {tagFeedback && (
+                  <div
+                    className={`rounded-2xl border p-3 text-xs leading-relaxed ${
+                      tagFeedback.kind === 'info'
+                        ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+                        : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                    }`}
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                      <div className="space-y-1">
+                        <p className="font-bold">{tagFeedback.message}</p>
+                        {tagFeedback.code === 'MISSING_TOKEN' && (
+                          <p className="text-[11px] text-amber-100/80">
+                            Configura <code className="rounded bg-black/30 px-1">BRAWL_STARS_API_TOKEN</code> (y opcionalmente{' '}
+                            <code className="rounded bg-black/30 px-1">BRAWL_STARS_API_URL=https://bsproxy.royaleapi.dev/v1</code>) en Vercel → Settings → Environment Variables.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setTagModalOpen(false)}
+                    className="flex-1 min-h-[44px] rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2.5 text-xs font-bold text-slate-200 active:scale-95"
+                  >
+                    Seguir en manual
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={tagLoading}
+                    className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5B800] px-3 py-2.5 text-xs font-extrabold text-[#080C14] active:scale-95 disabled:opacity-60"
+                  >
+                    {tagLoading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Buscando...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Trophy className="h-4 w-4" />
+                        <span>Importar cuenta</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* Import JSON Modal */}
+      {importOpen &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setImportOpen(false)}
+          >
+            <div
+              className="w-full max-w-md rounded-t-3xl border border-[#1F2D45] bg-[#0F1624] p-4 pb-6 sm:rounded-3xl sm:pb-4 animate-slide-up"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="text-sm font-extrabold text-white">
+                  Importar respaldo de Mi Garaje
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(false)}
+                  className="rounded-xl bg-[#162033] p-2 text-slate-300"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <textarea
+                rows={6}
+                value={importText}
+                onChange={(e) => setImportText(e.target.value)}
+                placeholder='Pega aquí el contenido de brawlmeta-garaje.json...'
+                className="w-full rounded-2xl border border-[#1F2D45] bg-[#080C14] p-3 font-mono text-xs text-slate-200 focus:border-[#1FA8FF] focus:outline-none"
+              />
               <button
                 type="button"
-                onClick={() => setImportOpen(false)}
-                className="rounded-xl bg-[#162033] p-2 text-slate-300"
+                onClick={handleImportSubmit}
+                className="mt-3 w-full rounded-xl bg-[#1FA8FF] py-3 text-xs font-extrabold text-[#080C14] active:scale-95"
               >
-                <X className="h-4 w-4" />
+                Guardar en Mi Garaje
               </button>
             </div>
-            <textarea
-              rows={6}
-              value={importText}
-              onChange={(e) => setImportText(e.target.value)}
-              placeholder='Pega aquí el contenido de brawlmeta-garaje.json...'
-              className="w-full rounded-2xl border border-[#1F2D45] bg-[#080C14] p-3 font-mono text-xs text-slate-200 focus:border-[#1FA8FF] focus:outline-none"
-            />
-            <button
-              type="button"
-              onClick={handleImportSubmit}
-              className="mt-3 w-full rounded-xl bg-[#1FA8FF] py-3 text-xs font-extrabold text-[#080C14] active:scale-95"
-            >
-              Guardar en Mi Garaje
-            </button>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

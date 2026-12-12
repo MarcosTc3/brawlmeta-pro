@@ -34,9 +34,12 @@ export default function App() {
 
   const {
     garage,
+    account,
     getEntry,
     toggleField,
     setLevel11,
+    importAccountData,
+    clearAccount,
     exportGarageJson,
     importGarageJson,
     stats,
@@ -179,10 +182,14 @@ export default function App() {
           {activeTab === 'garage' && (
             <GarageAndDuelView
               brawlers={enrichedBrawlers}
+              apiBrawlers={apiBrawlers}
               garage={garage}
+              account={account}
               stats={stats}
               onToggleGarage={toggleField}
               onSetLevel11={setLevel11}
+              onImportAccount={importAccountData}
+              onClearAccount={clearAccount}
               onExportJson={exportGarageJson}
               onImportJson={importGarageJson}
               onSelectBrawler={setSelectedSlug}

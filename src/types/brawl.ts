@@ -162,9 +162,75 @@ export interface GarageEntry {
   level11: boolean;
   hypercharge: boolean;
   buffies: boolean;
+  power?: number;
+  trophies?: number;
+  highestTrophies?: number;
+  rank?: number;
+  starPowers?: string[];
+  gadgets?: string[];
+  gears?: string[];
 }
 
+export type GarageToggleField = 'level11' | 'hypercharge' | 'buffies';
+
 export type GarageState = Record<string, GarageEntry>;
+
+export interface ImportedAccountSummary {
+  tag: string;
+  name: string;
+  trophies: number;
+  highestTrophies: number;
+  expLevel: number;
+  soloVictories: number;
+  duoVictories: number;
+  victories3v3: number;
+  clubName: string | null;
+  clubTag: string | null;
+  brawlersUnlocked: number;
+  importedAt: string;
+}
+
+export interface PlayerApiAbility {
+  id: number;
+  name: string;
+}
+
+export interface PlayerApiGear {
+  id: number;
+  name: string;
+  level?: number;
+}
+
+export interface PlayerApiBrawler {
+  id: number;
+  name: string;
+  power: number;
+  rank: number;
+  trophies: number;
+  highestTrophies: number;
+  starPowers: PlayerApiAbility[];
+  gadgets: PlayerApiAbility[];
+  gears: PlayerApiGear[];
+}
+
+export interface PlayerApiProfile {
+  tag: string;
+  name: string;
+  trophies: number;
+  highestTrophies: number;
+  expLevel: number;
+  soloVictories: number;
+  duoVictories: number;
+  victories3v3: number;
+  clubName: string | null;
+  clubTag: string | null;
+  importedAt: string;
+  brawlers: PlayerApiBrawler[];
+}
+
+export type PlayerApiResponse =
+  | { ok: true; player: PlayerApiProfile }
+  | { ok: false; code?: string; error: string };
 
 export interface EnrichedBrawler {
   slug: string;
