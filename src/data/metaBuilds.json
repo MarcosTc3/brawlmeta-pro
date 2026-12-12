@@ -873,5 +873,530 @@
     "strongAgainst": ["Piper", "Brock", "Juju", "Wendy", "Colette"],
     "weakAgainst": ["Surge", "Gale", "Lou", "Cosmo", "El Primo"],
     "difficulty": 4
+  },
+  "shelly": {
+    "tier3v3": "C",
+    "tierSolo": "A",
+    "metaVerdict": "Recibió un buff de daño en noviembre (300→340 por perdigón y 320→360 en Súper), pero sigue siendo un counter de nicho frente a composiciones de doble tanque o asesinos cuerpo a cuerpo en mapas con mucha maleza.",
+    "hasBuffies": true,
+    "buffiesSummary": "Clay Pigeons Buffie ralentiza con cada impacto acumulable; Fast Forward Buffie da inmunidad al dañar en el dash; Shell Shock Buffie deja fuego al final del Súper; Band-Aid Buffie suma velocidad al curarse; Double Barrel Buffie acelera sus balas.",
+    "hyperchargeName": "Double Barrel",
+    "hyperchargeTip": "Súper un 33% más ancho con 12 perdigones y mayor velocidad de proyectil (Buffie): guárdala para reventar el avance de tanques Hipercargados como Bolt, El Primo o Bull.",
+    "build3v3": {
+      "starPower": "Shell Shock",
+      "starPowerReason": "Ralentizar 2 segundos tras el Súper (más la zona de fuego de su Buffie) impide que tanques o portadores de balón escapen tras el primer impacto.",
+      "gadget": "Clay Pigeons",
+      "gadgetReason": "Corrige su mayor debilidad (el corto alcance) permitiéndote rematar enemigos a distancia media, cargar Súper rápido y ralentizarlos si llevas su Buffie.",
+      "gearsPrimary": ["Velocidad", "Daño"],
+      "gearsSituational": ["Carga Gadget", "Escudo"]
+    },
+    "buildAlt": {
+      "modeLabel": "Supervivencia / Duelos",
+      "starPower": "Band-Aid",
+      "gadget": "Clay Pigeons",
+      "reason": "Band-Aid te da prácticamente una segunda barra de vida en duelos cerrados de Supervivencia y un impulso de velocidad con su Buffie para escapar o rematar."
+    },
+    "howToPlay": [
+      "Controla los arbustos clave sin mostrarte: el simple miedo a un Súper de Shelly frena cualquier rush de Bolt, Mortis o Edgar.",
+      "Activa Clay Pigeons justo cuando un tirador se quede a mitad de vida y retroceda: sus 3 disparos concentrados sorprenden por alcance.",
+      "Encadena Súper + básico + Súper a quemarropa para recargar de inmediato contra tanques de mucha vida.",
+      "Evita abrir muros importantes si tu equipo depende de ellos para acercarse; usa el Súper hacia los lados si conviene conservar cobertura."
+    ],
+    "bestModes": ["Brawl Ball", "Solo Showdown", "Gem Grab", "Duels"],
+    "bestMaps": ["Sneaky Fields", "Center Stage", "Cavern Churn", "Feast Or Famine", "Double Swoosh"],
+    "avoidMaps": ["Shooting Star", "Out In The Open", "Bridge Too Far"],
+    "strongAgainst": ["El Primo", "Bull", "Edgar", "Bolt", "Mortis"],
+    "weakAgainst": ["Piper", "Brock", "Juju", "Cosmo", "Amber"],
+    "difficulty": 1
+  },
+  "barley": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Artillero clásico muy fiable en mapas con muros cerrados de Zona Restringida y Atraco. Aunque Juju y Thunder Frogs compiten duro en su rol, su curación y control de pasillos siguen siendo oro puro.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Bottled-Up Rage",
+    "hyperchargeTip": "Lanza 3 botellas gigantes que además destruyen todos los arbustos al impactar: suéltala sobre el objetivo en Zona Restringida o sobre la caja fuerte en Atraco para cubrir media pantalla.",
+    "build3v3": {
+      "starPower": "Medical Use",
+      "starPowerReason": "Curarse con cada ataque lanzado te permite aguantar duelos contra otros artilleros y mantener el carril sin retroceder cada pocos segundos.",
+      "gadget": "Sticky Syrup Mixer",
+      "gadgetReason": "La ralentización en área a tus pies es tu único seguro de vida cuando un Mortis, Edgar o Shade intenta colarse encima de ti.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Carga Gadget", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Daño puro",
+      "starPower": "Extra Noxious",
+      "gadget": "Herbal Tonic",
+      "reason": "Extra Noxious acelera muchísimo el derribo de la caja en Atraco mientras Herbal Tonic sostiene a tus compañeros en peleas de desgaste."
+    },
+    "howToPlay": [
+      "Lanza siempre una botella detrás del rival y otra delante para forzar que se coma ambos ticks de daño al intentar esquivar.",
+      "Juega pegado a un muro grueso en forma de L y guarda Sticky Syrup Mixer exclusivamente para cortar entradas cuerpo a cuerpo.",
+      "En Atraco, busca ángulos tras cobertura desde los que puedas castigar a la vez a los defensores y a la caja.",
+      "Usa Bottled-Up Rage también para quemar arbustos peligrosos en mapas como Dueling Beetles o Pit Stop."
+    ],
+    "bestModes": ["Hot Zone", "Heist", "Brawl Ball", "Gem Grab"],
+    "bestMaps": ["Dueling Beetles", "Parallel Plays", "Hot Potato", "Pit Stop", "Triple Dribble"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Out In The Open"],
+    "strongAgainst": ["Lou", "Rico", "Jessie", "Penny", "8-Bit"],
+    "weakAgainst": ["Edgar", "Mortis", "Shade", "Nori", "Brock"],
+    "difficulty": 2
+  },
+  "bull": {
+    "tier3v3": "B",
+    "tierSolo": "A",
+    "metaVerdict": "Tanque revitalizado por sus Buffies y los reworks a T-Bone Missile y Stomper: ahora tiene curación a distancia con robo de vida, stun con velocidad y disparos básicos que atraviesan enemigos en Hipercarga.",
+    "hasBuffies": true,
+    "buffiesSummary": "T-Bone Missile Buffie marca al rival 5s dando 50% robo de vida; Stomper Buffie da +30% velocidad al aturdir; Berserker Buffie recarga Súper al matar; Tough Guy Buffie da 0.5s inmunidad al matar; Jaws of Steel Buffie atraviesa enemigos.",
+    "hyperchargeName": "Jaws of Steel",
+    "hyperchargeTip": "Reduce enormemente el daño recibido mientras embistes y con su Buffie tus escopetazos perforan objetivos: perfecto para cruzar defensas hasta la caja o portería.",
+    "build3v3": {
+      "starPower": "Tough Guy",
+      "starPowerReason": "El escudo del 30% por debajo del 40% de vida (más los 0.5s de inmunidad al conseguir baja con Buffie) te mantiene vivo en choques caóticos de Balón Brawl.",
+      "gadget": "Stomper",
+      "gadgetReason": "El pisotón ralentiza e incluso aturde si el objetivo ya estaba ralentizado, asegurando los 2 escopetazos a quemarropa tras parar la embestida.",
+      "gearsPrimary": ["Velocidad", "Daño"],
+      "gearsSituational": ["Salud", "Escudo"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Supervivencia",
+      "starPower": "Berserker",
+      "gadget": "T-Bone Missile",
+      "reason": "En Atraco, Berserker duplica tu cadencia sobre la caja fuerte al bajar del 60% de vida y T-Bone Missile te permite curarte y activar robo de vida."
+    },
+    "howToPlay": [
+      "Apunta el Súper para chocar contra un muro justo detrás del rival o corta el trayecto con Stomper en el momento exacto del impacto.",
+      "Con T-Bone Missile Buffie, lanza primero el proyectil al tanque enemigo antes de entrar para curarte un 50% de todo el burst.",
+      "En Atraco, nunca gastes toda tu munición antes de llegar a la caja; llega con las 3 cargas llenas y activa Berserker.",
+      "Evita líneas rectas abiertas frente a Colette, Lou o Surge hasta tener tu Hipercarga lista."
+    ],
+    "bestModes": ["Heist", "Brawl Ball", "Solo Showdown"],
+    "bestMaps": ["Pit Stop", "Hot Potato", "Sneaky Fields", "Cavern Churn", "Feast Or Famine"],
+    "avoidMaps": ["Shooting Star", "Out In The Open", "Deep End"],
+    "strongAgainst": ["Mortis", "Edgar", "Darryl", "Tick", "Rosa"],
+    "weakAgainst": ["Shelly", "Colette", "Lou", "Gale", "Surge"],
+    "difficulty": 2
+  },
+  "colt": {
+    "tier3v3": "B",
+    "tierSolo": "B",
+    "metaVerdict": "Puro techo de habilidad: su combo de Buffies (robo de munición en Speedloader y velocidad reactiva en Slick Boots) más su DPS absurdo lo mantienen muy popular en Atraco y mapas abremuros.",
+    "hasBuffies": true,
+    "buffiesSummary": "Speedloader Buffie roba munición al acertar; Silver Bullet Buffie hace la bala más grande y dañina; Slick Boots Buffie da ráfaga de velocidad al dañar; Dual Wielding Buffie acelera la descarga del ataque básico.",
+    "hyperchargeName": "Dual Wielding",
+    "hyperchargeTip": "Duplica el ancho de tu lluvia de balas: úsala tanto para barrer carriles enteros como para destrozar coberturas clave o fundir la caja en Atraco.",
+    "build3v3": {
+      "starPower": "Slick Boots",
+      "starPowerReason": "La velocidad extra base sumada al impulso cada vez que haces daño (Buffie) facilita muchísimo alinear las 6 balas siguiendo el movimiento rival (strafing).",
+      "gadget": "Silver Bullet",
+      "gadgetReason": "Romper muros en los primeros 10 segundos cambia mapas enteros a favor de tu equipo y remata objetivos ocultos tras una pared.",
+      "gearsPrimary": ["Daño", "Recarga Rápida"],
+      "gearsSituational": ["Velocidad", "Escudo"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Mapas abiertos",
+      "starPower": "Magnum Special",
+      "gadget": "Speedloader",
+      "reason": "El extra de alcance y velocidad de bala te deja competir contra francotiradores, mientras Speedloader con Buffie roba munición en duelos directos."
+    },
+    "howToPlay": [
+      "Imita el movimiento lateral del enemigo (strafe mirror) mientras disparas para meter las 6 balas de cada ráfaga en línea.",
+      "Usa Silver Bullet en Atraco o Balón Brawl para abrir líneas de tiro directas sobre los lanzadores rivales.",
+      "No dispares el Súper a quemarropa frente a asesinos rápidos si puedes predecir su dirección; el Súper se cancela si te aturden.",
+      "Con Dual Wielding activa, aprovecha la cadencia acelerada del Buffie para borrar tanques antes de que cierren distancia."
+    ],
+    "bestModes": ["Heist", "Brawl Ball", "Bounty"],
+    "bestMaps": ["Kaboom Canyon", "Safe Zone", "Bridge Too Far", "Backyard Bowl", "Shooting Star"],
+    "avoidMaps": ["Cavern Churn", "Dueling Beetles"],
+    "strongAgainst": ["Rosa", "Juju", "Ash", "8-Bit", "Jacky"],
+    "weakAgainst": ["Piper", "Cosmo", "Brock", "Nori", "Mortis"],
+    "difficulty": 4
+  },
+  "nita": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Controladora de presión constante gracias a Bruce y sus Buffies de febrero 2026: el escudo de sobrecuración y la invulnerabilidad de 0.5s en Faux Fur dan muchísimo margen en Balón Brawl y Atraco.",
+    "hasBuffies": true,
+    "buffiesSummary": "Bear Paws Buffie da +50% daño al próximo zarpazo; Faux Fur Buffie vuelve invulnerables 0.5s a Nita y Bruce; Bear With Me Buffie sobrecura hasta 2000 escudo; Hyper Bear Buffie da +25% recarga al invocar; Hyperbearing Buffie mejora velocidad y ancho de ataques.",
+    "hyperchargeName": "Hyperbearing",
+    "hyperchargeTip": "Bruce gana tamaño, vida y velocidad de movimiento descomunal y tus golpes vuelan más rápido y anchos: suéltalo justo encima de la caja o detrás del rival.",
+    "build3v3": {
+      "starPower": "Bear With Me",
+      "starPowerReason": "Sostiene tanto a Nita como a Bruce con curación mutua y escudo de sobrecuración (Buffie), haciendo casi imposible tumbar tu empuje en Balón Brawl o Atrapagemas.",
+      "gadget": "Faux Fur",
+      "gadgetReason": "El escudo del 35% más los 0.5s de invulnerabilidad conjunta con su Buffie absorbe Súpers enteros y mantiene a Bruce vivo presionando.",
+      "gearsPrimary": ["Daño", "Velocidad"],
+      "gearsSituational": ["Salud", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Burst con oso",
+      "starPower": "Hyper Bear",
+      "gadget": "Bear Paws",
+      "reason": "Stun instantáneo + zarpazos un 60% más rápidos derriten la caja fuerte en segundos y castigan cualquier despiste del defensor."
+    },
+    "howToPlay": [
+      "Aprovecha el truco de disparar asomándote por el borde derecho de los muros (wall-peek): la onda de choque atraviesa sin exponerte.",
+      "Lanza a Bruce siempre delante de ti como escudo humano para avanzar hacia francotiradores y obligarlos a gastar sus balas.",
+      "Con Bear With Me, golpea enemigos mientras Bruce tanquea para curarlo sin parar y activar el escudo extra.",
+      "En Atraco, acompaña a Bruce Hipercargado con Hyper Bear para quitar más de un tercio de la caja en una sola entrada."
+    ],
+    "bestModes": ["Brawl Ball", "Heist", "Gem Grab", "Hot Zone"],
+    "bestMaps": ["Sneaky Fields", "Center Stage", "Pit Stop", "Hot Potato", "Hard Rock Mine"],
+    "avoidMaps": ["Shooting Star", "Out In The Open", "Bridge Too Far"],
+    "strongAgainst": ["Piper", "Mortis", "Brock", "Cosmo", "Colette"],
+    "weakAgainst": ["Jessie", "Amber", "Emz", "Lou", "Juju"],
+    "difficulty": 2
+  },
+  "poco": {
+    "tier3v3": "C",
+    "tierSolo": "D",
+    "metaVerdict": "Aunque en solitario no brilla, el rework que le dio curación básica integrada (300 HP) y sus Buffies de agosto 2026 lo convierten en un habilitador brutal para composiciones de doble tanque.",
+    "hasBuffies": true,
+    "buffiesSummary": "Tuning Fork Buffie da +25% recarga a aliados; Protective Tunes Buffie amplía área y duración; Da Capo Buffie da +10% carga Súper a aliados sanos; Screeching Solo Buffie silencia 0.5s; Medic's Melody Buffie dispara en arco de 180°.",
+    "hyperchargeName": "Medic's Melody",
+    "hyperchargeTip": "Tu Súper sobrecura convirtiendo el exceso en un escudo decreciente de 5 segundos y tus ataques cubren 180° (Buffie): actívala cuando tus tanques inicien pelea.",
+    "build3v3": {
+      "starPower": "Da Capo",
+      "starPowerReason": "Potencia la curación aliada en +220 por golpe y con su Buffie acelera la carga de Súper de tus compañeros cuando ya están al máximo de vida.",
+      "gadget": "Protective Tunes",
+      "gadgetReason": "En un meta dominado por congelaciones de Lou, venenos y stuns, limpiar y dar inmunidad de área durante 6s (con Buffie) salva partidas enteras.",
+      "gearsPrimary": ["Escudo", "Carga Gadget"],
+      "gearsSituational": ["Salud", "Velocidad"]
+    },
+    "buildAlt": {
+      "modeLabel": "Contra equipos sin CC / Presión",
+      "starPower": "Screeching Solo",
+      "gadget": "Tuning Fork",
+      "reason": "Aporta 760 de daño + silencio de 0.5s (Buffie) para cortar habilidades y una curación en pulso con +25% de velocidad de recarga aliada."
+    },
+    "howToPlay": [
+      "Nunca juegues Poco en un equipo de tres francotiradores: pídelo en Draft junto a tanques como Bolt, Hank, El Primo o Ash.",
+      "Dispara alineando a tus compañeros y a los rivales en el mismo cono para curar, cargar Súper y presionar a la vez.",
+      "Si llevas Protective Tunes, suéltalo justo antes de que Lou o Gale tiren su Súper sobre tu equipo.",
+      "Usa Medic's Melody antes de que tu tanque pierda vida, no cuando ya esté a 1 HP: el escudo de sobrecuración marca la diferencia."
+    ],
+    "bestModes": ["Hot Zone", "Brawl Ball", "Gem Grab"],
+    "bestMaps": ["Parallel Plays", "Dueling Beetles", "Ring Of Fire", "Sneaky Fields", "Double Swoosh"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Skull Creek"],
+    "strongAgainst": ["Lou", "Juju", "Gus", "Mortis", "Crow"],
+    "weakAgainst": ["Emz", "Colette", "Vince", "Amber", "Rico"],
+    "difficulty": 1
+  },
+  "rosa": {
+    "tier3v3": "C",
+    "tierSolo": "B",
+    "metaVerdict": "Tanque especialista en mapas plagados de arbustos. Fuera de ellos sufre mucho por falta de movilidad y por el fuerte meta anti-tanque actual, pero en Sneaky Fields o Double Swoosh sigue siendo una roca.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Grasping Roots",
+    "hyperchargeTip": "Ralentiza a todos los enemigos cercanos al activar tu escudo del 70%: úsala al doblar una esquina llena de hierba para que nadie pueda escapar de tus puños.",
+    "build3v3": {
+      "starPower": "Plant Life",
+      "starPowerReason": "Regenerar vida constantemente dentro de los arbustos te permite mantener el control del mapa sin tener que frenar para curarte.",
+      "gadget": "Unfriendly Bushes",
+      "gadgetReason": "Revela, daña y ralentiza durante 3 segundos a cualquier enemigo escondido en la hierba, cortando emboscadas y asegurando tu entrada.",
+      "gearsPrimary": ["Velocidad", "Daño"],
+      "gearsSituational": ["Salud", "Visión"]
+    },
+    "buildAlt": {
+      "modeLabel": "Mapas con poca hierba / Supervivencia",
+      "starPower": "Thorny Gloves",
+      "gadget": "Grow Light",
+      "reason": "Creas tu propia cobertura verde donde activar Plant Life o el Gear de Velocidad mientras Thorny Gloves sube tu daño durante el Súper."
+    },
+    "howToPlay": [
+      "Úsala exclusivamente en mapas con muchos arbustos y nunca contra rivales que rompan hierba fácil como Brock, Colt o Barley.",
+      "Con Unfriendly Bushes, comprueba si hay enemigos ocultos y aprovéchate de los 3s de ralentización para alcanzarlos sin gastar el Súper.",
+      "El Gear de Velocidad es casi obligatorio: Rosa no tiene dash, así que depende de correr rápido dentro de la maleza.",
+      "Activa el Súper justo antes de absorber el burst enemigo, no después de haber recibido todo el daño."
+    ],
+    "bestModes": ["Brawl Ball", "Gem Grab", "Hot Zone", "Solo Showdown"],
+    "bestMaps": ["Sneaky Fields", "Double Swoosh", "Center Stage", "Cavern Churn", "Feast Or Famine"],
+    "avoidMaps": ["Shooting Star", "Out In The Open", "Bridge Too Far"],
+    "strongAgainst": ["Mortis", "Gus", "Cosmo", "Wendy", "Ash"],
+    "weakAgainst": ["Lou", "Gale", "Colette", "Emz", "Amber"],
+    "difficulty": 1
+  },
+  "8-bit": {
+    "tier3v3": "B",
+    "tierSolo": "B",
+    "metaVerdict": "Torreta andante potenciada por sus Buffies de junio 2026: aunque es el brawler más lento sin torreta, su DPS extremo, sus 18 láseres rebotantes y el buff de velocidad grupal de Plugged In lo hacen temible en Atraco y Atrapagemas.",
+    "hasBuffies": true,
+    "buffiesSummary": "Cheat Cartridge Buffie cura 3600 HP y repara la torreta; Extra Credits Buffie hace rebotar los láseres; Boosted Booster Buffie genera munición en el suelo; Plugged In Buffie da +15% velocidad a aliados; Aimbot Buffie otorga munición infinita en Hipercarga.",
+    "hyperchargeName": "Aimbot",
+    "hyperchargeTip": "La torreta dispara un láser automático y con su Buffie tienes munición infinita y puedes reiniciar ráfagas a mitad de disparo para corregir puntería.",
+    "build3v3": {
+      "starPower": "Plugged In",
+      "starPowerReason": "Corrige su mayor defecto dándote un +25% de velocidad cerca de la torreta y, con su Buffie, otorga también +15% de velocidad a todo tu equipo.",
+      "gadget": "Cheat Cartridge",
+      "gadgetReason": "Te salva de asesinos o reposiciona tu línea al instante; con el Buffie te cura 3600 y deja la torreta intacta al 100% de vida.",
+      "gearsPrimary": ["Recarga Rápida", "Daño"],
+      "gearsSituational": ["Escudo", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Daño masivo",
+      "starPower": "Boosted Booster",
+      "gadget": "Extra Credits",
+      "reason": "El extra de alcance/daño (+50% en total) y los 18 láseres rebotantes apuntables pulverizan la caja fuerte de Atraco en segundos."
+    },
+    "howToPlay": [
+      "Coloca el Amplificador de Daño detrás de un muro seguro que cubra el carril central para no perder el aura de Plugged In.",
+      "Antes de teletransportarte con Cheat Cartridge, comprueba que no haya un rival campeando tu torreta.",
+      "Cuando uses Extra Credits, apunta ligeramente en la trayectoria del movimiento enemigo y recuerda que consume munición.",
+      "En Hipercarga con Buffie, si el rival esquiva tus primeros láseres, vuelve a disparar enseguida para cortar la ráfaga y reorientar."
+    ],
+    "bestModes": ["Heist", "Gem Grab", "Hot Zone", "Bounty"],
+    "bestMaps": ["Kaboom Canyon", "Safe Zone", "Bridge Too Far", "Hard Rock Mine", "Open Business"],
+    "avoidMaps": ["Cavern Churn", "Dueling Beetles"],
+    "strongAgainst": ["Piper", "Gus", "Wendy", "Rico", "Darryl"],
+    "weakAgainst": ["Juju", "Barley", "Colt", "Vince", "Nori"],
+    "difficulty": 3
+  },
+  "carl": {
+    "tier3v3": "B",
+    "tierSolo": "B",
+    "metaVerdict": "Pick comodín muy sólido en Draft: su piqueta atraviesa enemigos y su gadget Flying Hook lo convierte en un falso asesino capaz de abrir líneas o robar gemas en el último segundo.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Flamespin",
+    "hyperchargeTip": "Tu Súper va soltando rocas ardientes detrás de ti mientras giras: perfecto para asegurar daño extra en zonas estrechas o sobre la caja de Atraco.",
+    "build3v3": {
+      "starPower": "Protective Pirouette",
+      "starPowerReason": "El escudo de reducción de daño durante el Súper es clave para sobrevivir cuando entras girando sobre varios enemigos en 3v3.",
+      "gadget": "Flying Hook",
+      "gadgetReason": "Te da una movilidad brutal para entrar sobre francotiradores/lanzadores o escapar de peligro al instante.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Velocidad", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Zona Restringida sin entrada",
+      "starPower": "Power Throw",
+      "gadget": "Heat Ejector",
+      "reason": "Cuando el rival tiene demasiados cortes de Súper (Gale, Lou), Power Throw + Heat Ejector maximiza tu pokeo y control de área a distancia."
+    },
+    "howToPlay": [
+      "Pégate a una pared al atacar: cuanto antes rebote el pico contra el muro, mucho antes vuelve a tu mano y más rápido disparas.",
+      "Nunca tires el Súper si el enemigo aún tiene disponible su stun o empuje (Gale, Lou, Surge, Dyna); fuérzalos primero con Flying Hook.",
+      "Usa el ángulo de regreso del pico moviéndote lateralmente para golpear dos veces con el mismo lanzamiento.",
+      "Combina Flying Hook hacia atrás para huir con las gemas cuando se active la cuenta atrás."
+    ],
+    "bestModes": ["Gem Grab", "Bounty", "Knockout", "Hot Zone"],
+    "bestMaps": ["Hard Rock Mine", "Hideout", "Out In The Open", "Open Business", "Safe Zone"],
+    "avoidMaps": ["Sneaky Fields", "Cavern Churn"],
+    "strongAgainst": ["Piper", "Brock", "Juju", "Penny", "Tick"],
+    "weakAgainst": ["Gale", "Lou", "Surge", "Darryl", "El Primo"],
+    "difficulty": 3
+  },
+  "darryl": {
+    "tier3v3": "B",
+    "tierSolo": "A",
+    "metaVerdict": "Beneficiado en el parche de noviembre 2026: su Súper hace más daño (660→720) y ya no pierde la segunda carga al morir. Con doble roll sigue siendo un asesino-tanque temible en Noqueo, Atraco y Balón Brawl.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Barrel O' Bullets",
+    "hyperchargeTip": "Dispara ráfagas de escopeta en círculo mientras ruedas con el Súper: entra en medio de equipos apiñados para sumar daño extra y recargar otro roll.",
+    "build3v3": {
+      "starPower": "Steel Hoops",
+      "starPowerReason": "El escudo del 25% durante 2 segundos al terminar el roll se suma a la reducción mientras ruedas, permitiéndote sobrevivir el primer contraataque.",
+      "gadget": "Tar Barrel",
+      "gadgetReason": "Ralentizar en área al caer junto al objetivo impide que brawlers rápidos escapen de tu alcance corto de escopeta.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Velocidad", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Recarga agresiva",
+      "starPower": "Rolling Reload",
+      "gadget": "Recoiling Rotator",
+      "reason": "Duplicar la velocidad de recarga tras rodar sobre la caja fuerte junto a Recoiling Rotator para cargar Súper más rápido destroza Atraco."
+    },
+    "howToPlay": [
+      "Usa el primer roll para entrar haciendo rebote en pared y guarda el segundo roll para seguir al que use un gadget de huida o escapar.",
+      "Rebota en muros cerca del objetivo: cada golpe del Súper empuja ligeramente e interrumpe ataques cargados.",
+      "En Noqueo, espera a que la nube o tu carga pasiva llene ambos rolls antes de forzar la pelea decisiva.",
+      "Aprovecha la ventaja sobre agua para cruzar lagos y sorprender a lanzadores o francotiradores desprevenidos."
+    ],
+    "bestModes": ["Heist", "Brawl Ball", "Knockout", "Solo Showdown"],
+    "bestMaps": ["Pit Stop", "Kaboom Canyon", "Sneaky Fields", "Flaring Phoenix", "Skull Creek"],
+    "avoidMaps": ["Shooting Star", "Open Business"],
+    "strongAgainst": ["Tick", "Piper", "Brock", "Carl", "8-Bit"],
+    "weakAgainst": ["Shelly", "Lou", "Gale", "Colette", "Surge"],
+    "difficulty": 2
+  },
+  "dynamike": {
+    "tier3v3": "C",
+    "tierSolo": "B",
+    "metaVerdict": "Lanzador de altísimo riesgo y recompensa. Aunque sufre en Ranked alto contra asesinos rápidos (Nori, Shade, Mortis), un buen stun de Satchel Charge sigue eliminando a casi cualquier brawler de un combo.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Boomer",
+    "hyperchargeTip": "El barril gigante explota dejando bombas secundarias alrededor: suéltalo sobre objetivos aturdidos o en cuellos de botella para borrar a todo el equipo.",
+    "build3v3": {
+      "starPower": "Demolition",
+      "starPowerReason": "El daño extra en el Súper convierte tu barril en una ejecución directa capaz de eliminar de un golpe a tiradores y apoyos sin escudo.",
+      "gadget": "Satchel Charge",
+      "gadgetReason": "Aturdir 1.5s con la siguiente dinamita te regala bajas gratuitas desde detrás de un muro y frena en seco a quien te persiga.",
+      "gearsPrimary": ["Daño", "Carga Gadget"],
+      "gearsSituational": ["Escudo", "Velocidad"]
+    },
+    "buildAlt": {
+      "modeLabel": "Maestría avanzada / Supervivencia",
+      "starPower": "Dyna-Jump",
+      "gadget": "Satchel Charge",
+      "reason": "Permite saltar muros para escapar de asesinos y esquivar Súpers letales, aunque exige muchísima práctica para no fallar tiros."
+    },
+    "howToPlay": [
+      "Lanza las dinamitas prediciendo hacia dónde retrocederá el rival tras tu primer tiro, nunca directamente donde está ahora.",
+      "Activa Satchel Charge escondido en un arbusto o justo cuando un enemigo camine en línea recta hacia una esquina.",
+      "Guarda un ataque básico para lanzarlo a tus pies si un Edgar o Mortis salta encima: con suerte lo detonas al caer.",
+      "En Balón Brawl, usa el Súper para abrir los muros delante de la portería rival cuando tu equipo tenga ventaja."
+    ],
+    "bestModes": ["Brawl Ball", "Heist", "Hot Zone", "Solo Showdown"],
+    "bestMaps": ["Triple Dribble", "Hot Potato", "Pit Stop", "Dueling Beetles", "Skull Creek"],
+    "avoidMaps": ["Shooting Star", "Out In The Open", "Bridge Too Far"],
+    "strongAgainst": ["8-Bit", "Penny", "Jessie", "Rico", "Emz"],
+    "weakAgainst": ["Mortis", "Edgar", "Nori", "Shade", "Melodie"],
+    "difficulty": 4
+  },
+  "jacky": {
+    "tier3v3": "B",
+    "tierSolo": "B",
+    "metaVerdict": "Tanque de presión simple y efectiva en mapas cerrados de Balón Brawl y Atrapagemas. Su ataque circular atraviesa muros y su Hipercarga la mantiene como un pick de castigo sólido contra composiciones sin anti-tanques.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Seismic Event",
+    "hyperchargeTip": "Atrae a los enemigos y los ralentiza al instante: combínala con Pneumatic Booster para cazar a objetivos que intenten mantener distancia.",
+    "build3v3": {
+      "starPower": "Counter Crush",
+      "starPowerReason": "Devolver parte del daño recibido alrededor tuyo gana todos los intercambios cuerpo a cuerpo frente a otros tanques y asesinos.",
+      "gadget": "Pneumatic Booster",
+      "gadgetReason": "+25% de velocidad durante 4 segundos es imprescindible para cerrar brecha sin depender exclusivamente del Súper.",
+      "gearsPrimary": ["Velocidad", "Daño"],
+      "gearsSituational": ["Salud", "Escudo"]
+    },
+    "buildAlt": {
+      "modeLabel": "Balón Brawl / Mapas con muros destructibles",
+      "starPower": "Hardy Hard Hat",
+      "gadget": "Rebuild",
+      "reason": "Tras el buff de +25% a Hardy Hard Hat en septiembre y Rebuild para tapar tu portería rota, aguantas asedios largos con mucha solidez."
+    },
+    "howToPlay": [
+      "Pégate al otro lado de los muros finos: el ataque de Jacky golpea a través de la pared sin exponerse a balas rectas.",
+      "Activa Pneumatic Booster desde un arbusto para sorprender y atrapar con el Súper antes de que reaccionen.",
+      "No gastes los 3 ataques a ciegas; su recarga es lenta, así que asegúrate de tener al menos 2 cargas antes de usar el Súper.",
+      "En Balón Brawl, atrae a los defensores con Seismic Event para despejar la línea de gol a tu compañero."
+    ],
+    "bestModes": ["Brawl Ball", "Gem Grab", "Hot Zone"],
+    "bestMaps": ["Sneaky Fields", "Center Stage", "Parallel Plays", "Double Swoosh", "Dueling Beetles"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Out In The Open"],
+    "strongAgainst": ["Mortis", "Edgar", "Nita", "Jessie", "Penny"],
+    "weakAgainst": ["Lou", "Gale", "Colette", "Emz", "Surge"],
+    "difficulty": 1
+  },
+  "jessie": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Controladora muy molesta en Atraco, Zona Restringida y Atrapagemas si el rival no tiene lanzadores. Scrappy con Hipercarga sigue obligando al equipo enemigo a gastar muchísima munición.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Scrappy 2.0",
+    "hyperchargeTip": "Duplica la vida y aumenta el daño de la torreta: colócala detrás de una esquina en Zona Restringida o directamente pegada a la caja fuerte con Recoil Spring.",
+    "build3v3": {
+      "starPower": "Energize",
+      "starPowerReason": "Curar a Scrappy disparándole mientras además haces rebotar tu orbe hacia los enemigos extiende muchísimo la vida útil de la torreta.",
+      "gadget": "Spark Plug",
+      "gadgetReason": "La onda ralentizadora alrededor de la torreta frena tanques, corta pases en Balón Brawl y te permite encadenar básicos fáciles.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Carga Gadget", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Derribo rápido de caja",
+      "starPower": "Shocky",
+      "gadget": "Recoil Spring",
+      "reason": "Doblar la cadencia de Scrappy 2.0 sobre la caja fuerte con Recoil Spring borra porcentajes enormes en pocos segundos si nadie la limpia."
+    },
+    "howToPlay": [
+      "Nunca juegues agrupado contra Jessie, pero cuando la lleves tú busca golpear mascotas o enemigos cercanos para aprovechar los rebotes gratis.",
+      "Coloca a Scrappy protegido por un muro lateral cubriendo el objetivo, no en medio de campo abierto donde lo destruyen al instante.",
+      "Con Energize, dispara a tu propia torreta cuando recibas presión para usarla como rebote sorpresa contra quien intente romperla.",
+      "Elige Jessie en Draft cuando falten lanzadores en el equipo rival."
+    ],
+    "bestModes": ["Heist", "Hot Zone", "Gem Grab", "Brawl Ball"],
+    "bestMaps": ["Kaboom Canyon", "Hot Potato", "Open Business", "Ring Of Fire", "Hard Rock Mine"],
+    "avoidMaps": ["Shooting Star", "Cavern Churn", "Deep End"],
+    "strongAgainst": ["Nita", "Mr. P", "Ash", "Jacky", "Leon"],
+    "weakAgainst": ["Barley", "Juju", "Dynamike", "Belle", "Brock"],
+    "difficulty": 2
+  },
+  "penny": {
+    "tier3v3": "C",
+    "tierSolo": "D",
+    "metaVerdict": "Controladora situacional en Atrapagemas, Zona Restringida y Atraco. Sufre frente a lanzadores puros y agresiones rápidas, pero su cañón Hipercargado New Lobber genera una presión brutal si logra asentarse.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "New Lobber",
+    "hyperchargeTip": "El cañón es más grande y dispara dos bolas de cañón a la vez hasta ser destruido: escóndelo bien atrás y presiona el mapa durante toda la partida.",
+    "build3v3": {
+      "starPower": "Master Blaster",
+      "starPowerReason": "El empuje y daño al colocar el cañón te da un botón extra de autodefensa contra asesinos y tanques que intenten rushearte.",
+      "gadget": "Salty Barrel",
+      "gadgetReason": "Bloquea proyectiles de francotiradores y además te permite detonar tus propias bolsas de monedas a quemarropa para hacer daño explosivo.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Visión", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Zona Restringida / Presión global",
+      "starPower": "Heavy Coffers",
+      "gadget": "Trusty Spyglass",
+      "reason": "Disparar cañonazos simultáneos a todos los enemigos visibles dentro del área de New Lobber limpia zonas enteras de golpe."
+    },
+    "howToPlay": [
+      "Coloca el cañón detrás de un muro indestructible en tu lado del mapa para que el rival no pueda romperlo sin exponerse.",
+      "Si un Mortis o Edgar se pega a ti, suelta Salty Barrel justo delante y dispara a través del barril para reventarlo con las monedas.",
+      "Aprovecha la estela de fuego del cañón para negar puntos clave de curación y obligar a moverse a los tiradores.",
+      "Recuerda que New Lobber permanece mejorado aunque tú mueras hasta que destruyan el cañón."
+    ],
+    "bestModes": ["Hot Zone", "Gem Grab", "Heist"],
+    "bestMaps": ["Ring Of Fire", "Open Business", "Hard Rock Mine", "Safe Zone", "Kaboom Canyon"],
+    "avoidMaps": ["Cavern Churn", "Shooting Star", "Layer Cake"],
+    "strongAgainst": ["Mr. P", "Nita", "Jessie", "8-Bit", "Sandy"],
+    "weakAgainst": ["Tick", "Barley", "Juju", "Dynamike", "Shade"],
+    "difficulty": 2
+  },
+  "tick": {
+    "tier3v3": "B",
+    "tierSolo": "D",
+    "metaVerdict": "Rey del control de área a larga distancia en Caza Estelar y Noqueo. Pese a tener la vida más baja del juego, sus minas niegan el avance enemigo durante toda la ronda si tiene buena cobertura.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Headstrong",
+    "hyperchargeTip": "La cabeza corre muchísimo más rápido y tras explotar deja 6 minas alrededor: lánzala cuando te flanqueen o para forzar que el equipo rival retroceda de golpe.",
+    "build3v3": {
+      "starPower": "Well Oiled",
+      "starPowerReason": "Empezar a regenerar salud 2 segundos antes es vital con la vida tan baja de Tick para mantener presión constante sin morir por pokeo.",
+      "gadget": "Last Hurrah",
+      "gadgetReason": "El escudo del 50% seguido de explosión y empuje es tu única herramienta fiable para sobrevivir cuando un asesino te salta encima.",
+      "gearsPrimary": ["Escudo", "Salud"],
+      "gearsSituational": ["Carga Gadget", "Daño"]
+    },
+    "buildAlt": {
+      "modeLabel": "Zona Restringida / Control máximo",
+      "starPower": "Automa-Tick Reload",
+      "gadget": "Mine Mania",
+      "reason": "En mapas donde nadie pueda llegar hasta ti, recargar un 9% más rápido y soltar 6 minas de golpe sella cualquier entrada."
+    },
+    "howToPlay": [
+      "Nunca dispares las 3 municiones al mismo sitio a la vez: alterna las minas cubriendo las rutas de salida para atrapar al rival.",
+      "No juegues Tick en Balón Brawl salvo en mapas muy concretos: su falta de cuerpo para defender portería suele costar goles.",
+      "Guarda siempre la cabeza de tu Súper en reserva si ves un Mortis, Edgar o Mico esperando tu fallo para saltar.",
+      "En Noqueo, mantén la distancia máxima y usa el Gear de Escudo para no morir de un solo tiro de Piper o Mandy."
+    ],
+    "bestModes": ["Bounty", "Knockout", "Hot Zone"],
+    "bestMaps": ["Layer Cake", "Hideout", "Belles Rock", "Goldarm Gulch", "Dueling Beetles"],
+    "avoidMaps": ["Cavern Churn", "Sneaky Fields", "Pit Stop"],
+    "strongAgainst": ["Penny", "8-Bit", "Lou", "Juju", "Colette"],
+    "weakAgainst": ["Darryl", "Mortis", "Edgar", "Nori", "Melodie"],
+    "difficulty": 2
   }
 }
