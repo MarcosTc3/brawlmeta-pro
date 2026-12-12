@@ -5,6 +5,7 @@ import {
   CLASS_ES,
   TIER_ORDER,
   TIER_STYLES,
+  getLocalizedAbilityLabel,
   translateClass,
   translateRarity,
 } from '../utils/brawlerMatch';
@@ -245,6 +246,7 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
                     src={api.imageUrl2 || api.imageUrl}
                     alt={api.name}
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                     className="h-24 w-24 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
                   />
 
@@ -306,14 +308,29 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
                   </div>
 
                   {meta ? (
-                    <div className="mt-2 flex items-center justify-between gap-1 text-[10px] font-bold text-slate-300">
-                      <span className="truncate rounded bg-[#162033] px-1.5 py-0.5">
-                        {meta.build3v3.starPower}
-                      </span>
-                      <span className="shrink-0 text-slate-400">
-                        Solo {meta.tierSolo}
-                      </span>
-                    </div>
+                    (() => {
+                      const spLabel = getLocalizedAbilityLabel(
+                        meta.build3v3.starPower,
+                        meta.build3v3.starPowerEs
+                      );
+                      return (
+                        <div className="mt-2 flex items-end justify-between gap-1.5">
+                          <div className="min-w-0 flex-1 rounded-lg bg-[#162033] px-2 py-1">
+                            <p className="truncate text-[11px] font-bold leading-tight text-slate-100">
+                              {spLabel.primary}
+                            </p>
+                            {spLabel.englishRef && (
+                              <p className="truncate text-[9px] font-medium leading-tight text-slate-400">
+                                ({spLabel.englishRef})
+                              </p>
+                            )}
+                          </div>
+                          <span className="shrink-0 pb-0.5 text-[10px] font-bold text-slate-400">
+                            Solo {meta.tierSolo}
+                          </span>
+                        </div>
+                      );
+                    })()
                   ) : (
                     <div className="mt-2 text-[10px] font-medium text-slate-500">
                       {api.gadgets.length} Gadgets · {api.starPowers.length} Estelares

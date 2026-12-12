@@ -29,9 +29,11 @@ import type {
 import {
   MODE_ES,
   TIER_STYLES,
+  getLocalizedAbilityLabel,
   translateClass,
 } from '../utils/brawlerMatch';
 import { compare1v1, computeUpgradePriorities } from '../utils/recommendations';
+import { AbilityIcon } from './AbilityIcon';
 
 interface GarageAndDuelViewProps {
   brawlers: EnrichedBrawler[];
@@ -416,6 +418,7 @@ export function GarageAndDuelView({
                       <img
                         src={rec.brawler.api.imageUrl2 || rec.brawler.api.imageUrl}
                         alt={rec.brawler.api.name}
+                        referrerPolicy="no-referrer"
                         className="h-11 w-11 shrink-0 object-contain"
                       />
                       <div className="min-w-0">
@@ -482,6 +485,7 @@ export function GarageAndDuelView({
                       src={b.api.imageUrl2 || b.api.imageUrl}
                       alt={b.api.name}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                       className="h-11 w-11 shrink-0 object-contain"
                     />
                     <div className="min-w-0">
@@ -597,6 +601,7 @@ export function GarageAndDuelView({
                   <img
                     src={brawlerA.api.imageUrl2 || brawlerA.api.imageUrl}
                     alt={brawlerA.api.name}
+                    referrerPolicy="no-referrer"
                     className="h-20 w-20 object-contain"
                   />
                   <span className="mt-1 text-xs font-bold text-slate-300">
@@ -632,6 +637,7 @@ export function GarageAndDuelView({
                   <img
                     src={brawlerB.api.imageUrl2 || brawlerB.api.imageUrl}
                     alt={brawlerB.api.name}
+                    referrerPolicy="no-referrer"
                     className="h-20 w-20 object-contain"
                   />
                   <span className="mt-1 text-xs font-bold text-slate-300">
@@ -720,25 +726,97 @@ export function GarageAndDuelView({
                   </tr>
                   <tr>
                     <td className="px-3 py-2.5 font-semibold text-slate-400">Hipercarga</td>
-                    <td className="px-3 py-2.5 text-slate-200">
-                      {brawlerA.meta?.hyperchargeName ?? '—'}
-                    </td>
-                    <td className="px-3 py-2.5 text-slate-200">
-                      {brawlerB.meta?.hyperchargeName ?? '—'}
-                    </td>
+                    {[brawlerA, brawlerB].map((b) => {
+                      if (!b.meta) {
+                        return (
+                          <td key={b.slug} className="px-3 py-2.5 text-slate-200">
+                            —
+                          </td>
+                        );
+                      }
+                      const hcLabel = getLocalizedAbilityLabel(
+                        b.meta.hyperchargeName,
+                        b.meta.hyperchargeNameEs
+                      );
+                      return (
+                        <td key={b.slug} className="px-3 py-2.5">
+                          <div className="text-xs font-bold leading-tight text-white">
+                            {hcLabel.primary}
+                          </div>
+                          {hcLabel.englishRef && (
+                            <div className="text-[10px] font-medium text-slate-400">
+                              ({hcLabel.englishRef})
+                            </div>
+                          )}
+                        </td>
+                      );
+                    })}
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-semibold text-slate-400">Build Pro</td>
-                    <td className="px-3 py-2.5 text-[11px] text-slate-200">
-                      {brawlerA.meta
-                        ? `${brawlerA.meta.build3v3.starPower} + ${brawlerA.meta.build3v3.gadget}`
-                        : 'Ver ficha'}
+                    <td className="px-3 py-2.5 align-top font-semibold text-slate-400">
+                      Build Pro
                     </td>
-                    <td className="px-3 py-2.5 text-[11px] text-slate-200">
-                      {brawlerB.meta
-                        ? `${brawlerB.meta.build3v3.starPower} + ${brawlerB.meta.build3v3.gadget}`
-                        : 'Ver ficha'}
-                    </td>
+                    {[brawlerA, brawlerB].map((b) => {
+                      if (!b.meta) {
+                        return (
+                          <td key={b.slug} className="px-3 py-2.5 text-[11px] text-slate-400">
+                            Ver ficha
+                          </td>
+                        );
+                      }
+                      const spLabel = getLocalizedAbilityLabel(
+                        b.meta.build3v3.starPower,
+                        b.meta.build3v3.starPowerEs
+                      );
+                      const gdLabel = getLocalizedAbilityLabel(
+                        b.meta.build3v3.gadget,
+                        b.meta.build3v3.gadgetEs
+                      );
+                      return (
+                        <td key={b.slug} className="px-3 py-2.5 space-y-2 align-top">
+                          <div className="flex items-start gap-1.5">
+                            <AbilityIcon
+                              kind="starPower"
+                              name={b.meta.build3v3.starPower}
+                              abilities={b.api.starPowers}
+                              fallbackIndex={0}
+                              size="xs"
+                              className="mt-0.5"
+                            />
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold leading-tight text-white">
+                                {spLabel.primary}
+                              </div>
+                              {spLabel.englishRef && (
+                                <div className="text-[10px] font-medium leading-tight text-slate-400">
+                                  ({spLabel.englishRef})
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-1.5">
+                            <AbilityIcon
+                              kind="gadget"
+                              name={b.meta.build3v3.gadget}
+                              abilities={b.api.gadgets}
+                              fallbackIndex={0}
+                              size="xs"
+                              className="mt-0.5"
+                            />
+                            <div className="min-w-0">
+                              <div className="text-xs font-bold leading-tight text-white">
+                                {gdLabel.primary}
+                              </div>
+                              {gdLabel.englishRef && (
+                                <div className="text-[10px] font-medium leading-tight text-slate-400">
+                                  ({gdLabel.englishRef})
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </td>
+                      );
+                    })}
                   </tr>
                 </tbody>
               </table>

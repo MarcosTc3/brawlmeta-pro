@@ -16,12 +16,15 @@ import {
   GEAR_STYLES,
   TIER_STYLES,
   findAbilityInApi,
+  formatAbilityForCopy,
+  getLocalizedAbilityLabel,
   normalizeKey,
   slugifyBrawler,
   translateClass,
   translateMode,
   translateRarity,
 } from '../utils/brawlerMatch';
+import { AbilityIcon } from './AbilityIcon';
 
 interface BrawlerDetailModalProps {
   brawler: EnrichedBrawler | null;
@@ -67,8 +70,12 @@ export function BrawlerDetailModal({
 
   const activeStarPowerName =
     meta && (buildMode === '3v3' ? meta.build3v3.starPower : meta.buildAlt.starPower);
+  const activeStarPowerEs =
+    meta && (buildMode === '3v3' ? meta.build3v3.starPowerEs : meta.buildAlt.starPowerEs);
   const activeGadgetName =
     meta && (buildMode === '3v3' ? meta.build3v3.gadget : meta.buildAlt.gadget);
+  const activeGadgetEs =
+    meta && (buildMode === '3v3' ? meta.build3v3.gadgetEs : meta.buildAlt.gadgetEs);
 
   const spApi = activeStarPowerName
     ? findAbilityInApi(api.starPowers, activeStarPowerName)
@@ -77,18 +84,30 @@ export function BrawlerDetailModal({
     ? findAbilityInApi(api.gadgets, activeGadgetName)
     : undefined;
 
+  const starPowerLabel = activeStarPowerName
+    ? getLocalizedAbilityLabel(activeStarPowerName, activeStarPowerEs)
+    : null;
+  const gadgetLabel = activeGadgetName
+    ? getLocalizedAbilityLabel(activeGadgetName, activeGadgetEs)
+    : null;
+  const hyperchargeLabel = meta
+    ? getLocalizedAbilityLabel(meta.hyperchargeName, meta.hyperchargeNameEs)
+    : null;
+
   const handleCopyBuild = async () => {
     if (!meta) return;
     const sp = buildMode === '3v3' ? meta.build3v3.starPower : meta.buildAlt.starPower;
+    const spEs = buildMode === '3v3' ? meta.build3v3.starPowerEs : meta.buildAlt.starPowerEs;
     const gd = buildMode === '3v3' ? meta.build3v3.gadget : meta.buildAlt.gadget;
+    const gdEs = buildMode === '3v3' ? meta.build3v3.gadgetEs : meta.buildAlt.gadgetEs;
     const modeLabel = buildMode === '3v3' ? '3v3 Ranked' : meta.buildAlt.modeLabel;
     const gears = meta.build3v3.gearsPrimary.join(' + ');
     const text = [
       `🏆 ${api.name} — Build ${modeLabel} (BrawlMeta Pro)`,
-      `⭐ Estelar: ${sp}`,
-      `🟢 Gadget: ${gd}`,
+      `⭐ Estelar: ${formatAbilityForCopy(sp, spEs)}`,
+      `🟢 Gadget: ${formatAbilityForCopy(gd, gdEs)}`,
       `⚙️ Gears: ${gears}`,
-      `⚡ Hipercarga: ${meta.hyperchargeName}`,
+      `⚡ Hipercarga: ${formatAbilityForCopy(meta.hyperchargeName, meta.hyperchargeNameEs)}`,
       `📊 Tier 3v3: ${meta.tier3v3} | Solo: ${meta.tierSolo}`,
     ].join('\n');
 
@@ -126,6 +145,7 @@ export function BrawlerDetailModal({
             <img
               src={api.imageUrl2 || api.imageUrl}
               alt={api.name}
+              referrerPolicy="no-referrer"
               className="h-14 w-14 shrink-0 rounded-2xl border border-white/10 bg-[#080C14]/70 object-contain p-1"
             />
             <div className="min-w-0">
@@ -293,17 +313,14 @@ export function BrawlerDetailModal({
                 {/* Star Power */}
                 <div className="rounded-2xl border border-[#F5B800]/35 bg-[#0F1624] p-3.5">
                   <div className="flex items-start gap-3">
-                    {spApi?.imageUrl ? (
-                      <img
-                        src={spApi.imageUrl}
-                        alt={activeStarPowerName ?? ''}
-                        className="h-12 w-12 shrink-0 rounded-xl border border-[#F5B800]/40 bg-[#080C14] p-1 object-contain"
-                      />
-                    ) : (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F5B800]/15 text-[#F5B800] font-bold">
-                        SP
-                      </div>
-                    )}
+                    <AbilityIcon
+                      kind="starPower"
+                      name={activeStarPowerName ?? ''}
+                      ability={spApi}
+                      abilities={api.starPowers}
+                      fallbackIndex={buildMode === '3v3' ? 0 : 1}
+                      size="lg"
+                    />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#F5B800]">
@@ -319,14 +336,24 @@ export function BrawlerDetailModal({
                           </span>
                         )}
                       </div>
-                      <h3 className="text-sm font-extrabold text-white">
-                        {activeStarPowerName}
-                      </h3>
-                      {spApi && spApi.name.toLowerCase() !== activeStarPowerName?.toLowerCase() && (
-                        <p className="text-[10px] text-slate-400">
-                          Icono API: {spApi.name}
-                        </p>
+                      {starPowerLabel && (
+                        <div className="mt-0.5">
+                          <h3 className="text-base font-extrabold leading-tight text-white">
+                            {starPowerLabel.primary}
+                          </h3>
+                          {starPowerLabel.englishRef && (
+                            <p className="text-[11px] font-medium text-slate-400">
+                              ({starPowerLabel.englishRef})
+                            </p>
+                          )}
+                        </div>
                       )}
+                      {spApi &&
+                        normalizeKey(spApi.name) !== normalizeKey(activeStarPowerName ?? '') && (
+                          <p className="mt-0.5 text-[10px] text-slate-400">
+                            Icono API: {spApi.name}
+                          </p>
+                        )}
                     </div>
                   </div>
                   <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
@@ -339,17 +366,14 @@ export function BrawlerDetailModal({
                 {/* Gadget */}
                 <div className="rounded-2xl border border-emerald-500/35 bg-[#0F1624] p-3.5">
                   <div className="flex items-start gap-3">
-                    {gdApi?.imageUrl ? (
-                      <img
-                        src={gdApi.imageUrl}
-                        alt={activeGadgetName ?? ''}
-                        className="h-12 w-12 shrink-0 rounded-xl border border-emerald-500/40 bg-[#080C14] p-1 object-contain"
-                      />
-                    ) : (
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 font-bold">
-                        GD
-                      </div>
-                    )}
+                    <AbilityIcon
+                      kind="gadget"
+                      name={activeGadgetName ?? ''}
+                      ability={gdApi}
+                      abilities={api.gadgets}
+                      fallbackIndex={buildMode === '3v3' ? 0 : 1}
+                      size="lg"
+                    />
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">
@@ -365,14 +389,24 @@ export function BrawlerDetailModal({
                           </span>
                         )}
                       </div>
-                      <h3 className="text-sm font-extrabold text-white">
-                        {activeGadgetName}
-                      </h3>
-                      {gdApi && gdApi.name.toLowerCase() !== activeGadgetName?.toLowerCase() && (
-                        <p className="text-[10px] text-slate-400">
-                          Icono API: {gdApi.name}
-                        </p>
+                      {gadgetLabel && (
+                        <div className="mt-0.5">
+                          <h3 className="text-base font-extrabold leading-tight text-white">
+                            {gadgetLabel.primary}
+                          </h3>
+                          {gadgetLabel.englishRef && (
+                            <p className="text-[11px] font-medium text-slate-400">
+                              ({gadgetLabel.englishRef})
+                            </p>
+                          )}
+                        </div>
                       )}
+                      {gdApi &&
+                        normalizeKey(gdApi.name) !== normalizeKey(activeGadgetName ?? '') && (
+                          <p className="mt-0.5 text-[10px] text-slate-400">
+                            Icono API: {gdApi.name}
+                          </p>
+                        )}
                     </div>
                   </div>
                   <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
@@ -435,10 +469,22 @@ export function BrawlerDetailModal({
                 <div className="rounded-2xl border border-amber-500/30 bg-[#0F1624] p-3.5">
                   <div className="flex items-center gap-2 text-amber-300">
                     <Zap className="h-4 w-4 shrink-0" />
-                    <span className="text-xs font-extrabold uppercase tracking-wider">
-                      Hipercarga: {meta.hyperchargeName}
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider">
+                      Hipercarga
                     </span>
                   </div>
+                  {hyperchargeLabel && (
+                    <div className="mt-1">
+                      <p className="text-base font-extrabold leading-tight text-white">
+                        {hyperchargeLabel.primary}
+                      </p>
+                      {hyperchargeLabel.englishRef && (
+                        <p className="text-[11px] font-medium text-slate-400">
+                          ({hyperchargeLabel.englishRef})
+                        </p>
+                      )}
+                    </div>
+                  )}
                   <p className="mt-2 text-xs leading-relaxed text-slate-300">
                     {meta.hyperchargeTip}
                   </p>
@@ -556,6 +602,7 @@ export function BrawlerDetailModal({
                             <img
                               src={target.api.imageUrl2 || target.api.imageUrl}
                               alt={name}
+                              referrerPolicy="no-referrer"
                               className="h-5 w-5 rounded object-contain"
                             />
                           )}
@@ -586,6 +633,7 @@ export function BrawlerDetailModal({
                             <img
                               src={target.api.imageUrl2 || target.api.imageUrl}
                               alt={name}
+                              referrerPolicy="no-referrer"
                               className="h-5 w-5 rounded object-contain"
                             />
                           )}
@@ -624,10 +672,12 @@ export function BrawlerDetailModal({
                       key={sp.id}
                       className="flex items-start gap-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3"
                     >
-                      <img
-                        src={sp.imageUrl}
-                        alt={sp.name}
-                        className="h-11 w-11 shrink-0 rounded-xl border border-[#F5B800]/30 bg-[#080C14] p-1 object-contain"
+                      <AbilityIcon
+                        kind="starPower"
+                        name={sp.name}
+                        ability={sp}
+                        abilities={api.starPowers}
+                        size="md"
                       />
                       <div>
                         <h4 className="text-sm font-bold text-white">{sp.name}</h4>
@@ -648,10 +698,12 @@ export function BrawlerDetailModal({
                       key={gd.id}
                       className="flex items-start gap-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3"
                     >
-                      <img
-                        src={gd.imageUrl}
-                        alt={gd.name}
-                        className="h-11 w-11 shrink-0 rounded-xl border border-emerald-500/30 bg-[#080C14] p-1 object-contain"
+                      <AbilityIcon
+                        kind="gadget"
+                        name={gd.name}
+                        ability={gd}
+                        abilities={api.gadgets}
+                        size="md"
                       />
                       <div>
                         <h4 className="text-sm font-bold text-white">{gd.name}</h4>

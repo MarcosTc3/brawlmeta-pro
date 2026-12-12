@@ -293,6 +293,57 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
     return resolveApiAbilityName(apiBrawler?.gadgets, val) ?? val.trim();
   };
 
+  const resolveEsText = (val, prevVal, prevEn, nextEn) => {
+    if (isNonEmptyString(val)) return val.trim();
+    if (
+      isNonEmptyString(prevVal) &&
+      isNonEmptyString(prevEn) &&
+      isNonEmptyString(nextEn) &&
+      normalizeKey(prevEn) === normalizeKey(nextEn)
+    ) {
+      return prevVal.trim();
+    }
+    return undefined;
+  };
+
+  const resolvedSp3 = resolveSp(entry.build3v3?.starPower);
+  const resolvedGd3 = resolveGadget(entry.build3v3?.gadget);
+  const resolvedSpAlt = resolveSp(entry.buildAlt?.starPower);
+  const resolvedGdAlt = resolveGadget(entry.buildAlt?.gadget);
+
+  const cleanText = (v) => (typeof v === 'string' ? v.trim() : v);
+  const cleanHc = cleanText(entry.hyperchargeName);
+  const cleanHcEs = resolveEsText(
+    entry.hyperchargeNameEs,
+    previousEntry?.hyperchargeNameEs,
+    previousEntry?.hyperchargeName,
+    cleanHc
+  );
+  const sp3Es = resolveEsText(
+    entry.build3v3?.starPowerEs,
+    previousEntry?.build3v3?.starPowerEs,
+    previousEntry?.build3v3?.starPower,
+    resolvedSp3
+  );
+  const gd3Es = resolveEsText(
+    entry.build3v3?.gadgetEs,
+    previousEntry?.build3v3?.gadgetEs,
+    previousEntry?.build3v3?.gadget,
+    resolvedGd3
+  );
+  const spAltEs = resolveEsText(
+    entry.buildAlt?.starPowerEs,
+    previousEntry?.buildAlt?.starPowerEs,
+    previousEntry?.buildAlt?.starPower,
+    resolvedSpAlt
+  );
+  const gdAltEs = resolveEsText(
+    entry.buildAlt?.gadgetEs,
+    previousEntry?.buildAlt?.gadgetEs,
+    previousEntry?.buildAlt?.gadget,
+    resolvedGdAlt
+  );
+
   const rawDiff = typeof entry.difficulty === 'string' && /^\d+$/.test(entry.difficulty.trim())
     ? Number(entry.difficulty.trim())
     : entry.difficulty;
@@ -300,20 +351,21 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
     ? Math.round(rawDiff)
     : rawDiff;
 
-  const cleanText = (v) => (typeof v === 'string' ? v.trim() : v);
-
   return {
     tier3v3: typeof entry.tier3v3 === 'string' ? entry.tier3v3.trim().toUpperCase() : entry.tier3v3,
     tierSolo: typeof entry.tierSolo === 'string' ? entry.tierSolo.trim().toUpperCase() : entry.tierSolo,
     metaVerdict: cleanText(entry.metaVerdict),
     hasBuffies: entry.hasBuffies,
     buffiesSummary: cleanText(entry.buffiesSummary),
-    hyperchargeName: cleanText(entry.hyperchargeName),
+    hyperchargeName: cleanHc,
+    ...(cleanHcEs ? { hyperchargeNameEs: cleanHcEs } : {}),
     hyperchargeTip: cleanText(entry.hyperchargeTip),
     build3v3: {
-      starPower: resolveSp(entry.build3v3?.starPower),
+      starPower: resolvedSp3,
+      ...(sp3Es ? { starPowerEs: sp3Es } : {}),
       starPowerReason: cleanText(entry.build3v3?.starPowerReason),
-      gadget: resolveGadget(entry.build3v3?.gadget),
+      gadget: resolvedGd3,
+      ...(gd3Es ? { gadgetEs: gd3Es } : {}),
       gadgetReason: cleanText(entry.build3v3?.gadgetReason),
       gearsPrimary: sanitizeList(
         entry.build3v3?.gearsPrimary,
@@ -328,8 +380,10 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
     },
     buildAlt: {
       modeLabel: cleanText(entry.buildAlt?.modeLabel),
-      starPower: resolveSp(entry.buildAlt?.starPower),
-      gadget: resolveGadget(entry.buildAlt?.gadget),
+      starPower: resolvedSpAlt,
+      ...(spAltEs ? { starPowerEs: spAltEs } : {}),
+      gadget: resolvedGdAlt,
+      ...(gdAltEs ? { gadgetEs: gdAltEs } : {}),
       reason: cleanText(entry.buildAlt?.reason),
     },
     howToPlay: Array.isArray(entry.howToPlay)
@@ -364,7 +418,8 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
   };
 }
 
-export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears) {
+export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, options = {}) {
+  const { requireSpanishNames = false } = options ?? {};
   const errors = [];
 
   if (!apiBrawler) {
@@ -386,6 +441,12 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears) {
     }
   }
 
+  if (requireSpanishNames || entry.hyperchargeNameEs !== undefined) {
+    if (!isNonEmptyString(entry.hyperchargeNameEs)) {
+      errors.push(`[${slug}] Falta o es inválido el campo "hyperchargeNameEs"`);
+    }
+  }
+
   if (!VALID_TIERS.has(entry.tier3v3) || !VALID_TIERS.has(entry.tierSolo)) {
     errors.push(`[${slug}] Tier inválido: ${entry.tier3v3} / ${entry.tierSolo}`);
   }
@@ -399,6 +460,13 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears) {
     for (const f of ['starPower', 'starPowerReason', 'gadget', 'gadgetReason']) {
       if (!isNonEmptyString(entry.build3v3[f])) {
         errors.push(`[${slug}] Falta o está vacío "build3v3.${f}"`);
+      }
+    }
+    for (const f of ['starPowerEs', 'gadgetEs']) {
+      if (requireSpanishNames || entry.build3v3[f] !== undefined) {
+        if (!isNonEmptyString(entry.build3v3[f])) {
+          errors.push(`[${slug}] Falta o es inválido "build3v3.${f}"`);
+        }
       }
     }
     if (!Array.isArray(entry.build3v3.gearsPrimary) || entry.build3v3.gearsPrimary.length < 1) {
@@ -427,6 +495,13 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears) {
     for (const f of ['modeLabel', 'starPower', 'gadget', 'reason']) {
       if (!isNonEmptyString(entry.buildAlt[f])) {
         errors.push(`[${slug}] Falta o está vacío "buildAlt.${f}"`);
+      }
+    }
+    for (const f of ['starPowerEs', 'gadgetEs']) {
+      if (requireSpanishNames || entry.buildAlt[f] !== undefined) {
+        if (!isNonEmptyString(entry.buildAlt[f])) {
+          errors.push(`[${slug}] Falta o es inválido "buildAlt.${f}"`);
+        }
       }
     }
   }

@@ -296,18 +296,22 @@ RESTRICCIONES ESTRICTAS (el validador rechazará la salida si no se cumplen exac
 1. Devuelve ÚNICAMENTE un objeto JSON indexado por los slugs exactos solicitados: { "${brawlerPayloads.map((b) => b.slug).join('": {...}, "')}": {...} }.
 2. "tier3v3" y "tierSolo" deben ser exactamente una letra entre: "S", "A", "B", "C", "D", "F".
 3. "hasBuffies" debe ser boolean (usa Google Search para confirmar si este brawler ya tiene Buffies activos actualmente). Si no tiene Buffies aún, "hasBuffies": false y "buffiesSummary": "Aún sin Buffies en la temporada actual.".
-4. "build3v3.starPower" y "buildAlt.starPower" deben coincidir EXACTAMENTE con uno de los nombres en api.starPowers (si api.starPowers no está vacío).
-5. "build3v3.gadget" y "buildAlt.gadget" deben coincidir EXACTAMENTE con uno de los nombres en api.gadgets (si api.gadgets no está vacío).
-6. Todos los elementos de "build3v3.gearsPrimary" (mínimo 2, o los recomendados) y "build3v3.gearsSituational" (mínimo 1) DEBEN ser exactamente uno de estos valores en español:
+4. "build3v3.starPower" y "buildAlt.starPower" deben coincidir EXACTAMENTE con uno de los nombres en inglés de api.starPowers (si api.starPowers no está vacío).
+5. "build3v3.gadget" y "buildAlt.gadget" deben coincidir EXACTAMENTE con uno de los nombres en inglés de api.gadgets (si api.gadgets no está vacío).
+6. OBLIGATORIO — Nombres oficiales en ESPAÑOL DE ESPAÑA (verificados con Google Search en notas oficiales de Supercell España o Brawl Stars Wiki en español, variante España — JAMÁS traducciones literales inventadas ni variantes de Latinoamérica):
+   - Rellena SIEMPRE "hyperchargeName" en inglés oficial Y "hyperchargeNameEs" con su nombre oficial en español de España.
+   - Rellena SIEMPRE "build3v3.starPowerEs" y "buildAlt.starPowerEs" con el nombre oficial en español de España de la Habilidad Estelar elegida.
+   - Rellena SIEMPRE "build3v3.gadgetEs" y "buildAlt.gadgetEs" con el nombre oficial en español de España del Gadget elegido.
+7. Todos los elementos de "build3v3.gearsPrimary" (mínimo 2, o los recomendados) y "build3v3.gearsSituational" (mínimo 1) DEBEN ser exactamente uno de estos valores en español:
    ${JSON.stringify([...validGears])}
-7. "howToPlay" debe tener 3 o 4 trucos pro concretos y accionables en español (sin textos genéricos).
-8. "bestModes" debe usar únicamente nombres oficiales de esta lista:
+8. "howToPlay" debe tener 3 o 4 trucos pro concretos y accionables en español (sin textos genéricos).
+9. "bestModes" debe usar únicamente nombres oficiales de esta lista:
    ${JSON.stringify([...VALID_MODES])}
-9. "bestMaps" (3-5 mapas) y "avoidMaps" (2-4 mapas) DEBEN elegirse exclusivamente de estos mapas habilitados actuales en Brawlify API:
+10. "bestMaps" (3-5 mapas) y "avoidMaps" (2-4 mapas) DEBEN elegirse exclusivamente de estos mapas habilitados actuales en Brawlify API:
    ${JSON.stringify(relevantMapsByMode)}
-10. "strongAgainst" (3-5 brawlers) y "weakAgainst" (3-5 brawlers) DEBEN ser nombres oficiales EXACTOS de brawlers existentes en Brawlify (ej: ${JSON.stringify([...ctx.brawlerNames].slice(0, 15))}, ...).
-11. "difficulty" debe ser entero entre 1 y 5.
-12. Todos los campos de texto ("metaVerdict", "buffiesSummary", "hyperchargeName", "hyperchargeTip", "build3v3.starPowerReason", "build3v3.gadgetReason", "buildAlt.modeLabel", "buildAlt.reason") deben estar completos y redactados en español claro y específico para ese brawler.
+11. "strongAgainst" (3-5 brawlers) y "weakAgainst" (3-5 brawlers) DEBEN ser nombres oficiales EXACTOS de brawlers existentes en Brawlify (ej: ${JSON.stringify([...ctx.brawlerNames].slice(0, 15))}, ...).
+12. "difficulty" debe ser entero entre 1 y 5.
+13. Todos los campos de texto ("metaVerdict", "buffiesSummary", "hyperchargeName", "hyperchargeNameEs", "hyperchargeTip", "build3v3.starPowerReason", "build3v3.gadgetReason", "buildAlt.modeLabel", "buildAlt.reason") deben estar completos y redactados en español de España claro y específico para ese brawler.
 
 ${validationErrorsBySlug ? 'ATENCIÓN: Estás corrigiendo fichas que fallaron validación previa. Corrige todos los puntos listados en previousValidationErrors manteniendo el resto perfecto.' : ''}`;
 }
@@ -436,6 +440,15 @@ export function generateNextUpdateId(todayUtc, existingUpdates = []) {
   return `${todayUtc}-v${maxVersion + 1}`;
 }
 
+export function formatAbilityDiffName(englishName, spanishName) {
+  const en = String(englishName ?? '').trim();
+  const es = String(spanishName ?? '').trim();
+  if (es && normalizeKey(es) !== normalizeKey(en)) {
+    return `${es} (${en})`;
+  }
+  return es || en;
+}
+
 export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
   const discoveryBySlug = new Map();
   for (const ch of discovery?.changes ?? []) {
@@ -453,10 +466,12 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
     const patchInfo = discoveryBySlug.get(slug);
 
     if (!prevEntry) {
+      const spLabel = formatAbilityDiffName(nextEntry.build3v3.starPower, nextEntry.build3v3.starPowerEs);
+      const gdLabel = formatAbilityDiffName(nextEntry.build3v3.gadget, nextEntry.build3v3.gadgetEs);
       diffChanges.push({
         brawler: brawlerName,
         changeType: 'new_brawler',
-        detail: `Nuevo en Tier ${nextEntry.tier3v3} (${nextEntry.build3v3.starPower} + ${nextEntry.build3v3.gadget})`,
+        detail: `Nuevo en Tier ${nextEntry.tier3v3} (${spLabel} + ${gdLabel})`,
         reason: patchInfo?.impact?.trim() || nextEntry.metaVerdict,
       });
       continue;
@@ -490,10 +505,14 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
 
     const buildParts = [];
     if (prevEntry.build3v3?.starPower !== nextEntry.build3v3?.starPower) {
-      buildParts.push(`Estelar: ${prevEntry.build3v3?.starPower} → ${nextEntry.build3v3?.starPower}`);
+      const prevSp = formatAbilityDiffName(prevEntry.build3v3?.starPower, prevEntry.build3v3?.starPowerEs);
+      const nextSp = formatAbilityDiffName(nextEntry.build3v3?.starPower, nextEntry.build3v3?.starPowerEs);
+      buildParts.push(`Estelar: ${prevSp} → ${nextSp}`);
     }
     if (prevEntry.build3v3?.gadget !== nextEntry.build3v3?.gadget) {
-      buildParts.push(`Gadget: ${prevEntry.build3v3?.gadget} → ${nextEntry.build3v3?.gadget}`);
+      const prevGd = formatAbilityDiffName(prevEntry.build3v3?.gadget, prevEntry.build3v3?.gadgetEs);
+      const nextGd = formatAbilityDiffName(nextEntry.build3v3?.gadget, nextEntry.build3v3?.gadgetEs);
+      buildParts.push(`Gadget: ${prevGd} → ${nextGd}`);
     }
     if (
       JSON.stringify(prevEntry.build3v3?.gearsPrimary ?? []) !==
@@ -505,8 +524,10 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
       prevEntry.buildAlt?.starPower !== nextEntry.buildAlt?.starPower ||
       prevEntry.buildAlt?.gadget !== nextEntry.buildAlt?.gadget
     ) {
+      const altSp = formatAbilityDiffName(nextEntry.buildAlt.starPower, nextEntry.buildAlt.starPowerEs);
+      const altGd = formatAbilityDiffName(nextEntry.buildAlt.gadget, nextEntry.buildAlt.gadgetEs);
       buildParts.push(
-        `Build Alt (${nextEntry.buildAlt.modeLabel}): ${nextEntry.buildAlt.starPower} + ${nextEntry.buildAlt.gadget}`
+        `Build Alt (${nextEntry.buildAlt.modeLabel}): ${altSp} + ${altGd}`
       );
     }
     if (!prevEntry.hasBuffies && nextEntry.hasBuffies) {
@@ -643,29 +664,41 @@ async function runSelfTest() {
   }
   console.log('extractJsonFromResponse OK.');
 
-  // Test sanitizeMetaEntry + validateMetaEntry con caso válido (aliases en inglés)
-  const firstSlug = Object.keys(currentMeta)[0];
-  const sampleApi = ctx.brawlerBySlug.get(firstSlug);
-  const sampleBase = structuredClone(currentMeta[firstSlug]);
+  // Test sanitizeMetaEntry + validateMetaEntry con caso válido (aliases en inglés + nombres ES)
+  const testSlug = currentMeta.surge ? 'surge' : Object.keys(currentMeta)[0];
+  const sampleApi = ctx.brawlerBySlug.get(testSlug);
+  const sampleBase = structuredClone(currentMeta[testSlug]);
   sampleBase.build3v3.gearsPrimary = ['Damage', 'Shield'];
   sampleBase.bestModes = ['Balón Brawl', 'Atrapagemas'];
   sampleBase.difficulty = '4';
 
-  const sanitized = sanitizeMetaEntry(sampleBase, sampleApi, ctx, validGears, currentMeta[firstSlug]);
-  const validErrors = validateMetaEntry(firstSlug, sanitized, sampleApi, ctx, validGears);
+  const sanitized = sanitizeMetaEntry(sampleBase, sampleApi, ctx, validGears, currentMeta[testSlug]);
+  const validErrors = validateMetaEntry(testSlug, sanitized, sampleApi, ctx, validGears, {
+    requireSpanishNames: true,
+  });
   if (validErrors.length > 0) {
     throw new Error(`validateMetaEntry rechazó un caso válido: ${validErrors.join('; ')}`);
   }
-  console.log('sanitizeMetaEntry + validateMetaEntry (caso válido) OK.');
+  if (
+    !sanitized.build3v3?.starPowerEs ||
+    !sanitized.build3v3?.gadgetEs ||
+    !sanitized.hyperchargeNameEs
+  ) {
+    throw new Error('sanitizeMetaEntry no conservó starPowerEs / gadgetEs / hyperchargeNameEs.');
+  }
+  console.log('sanitizeMetaEntry + validateMetaEntry (caso válido con nombres ES) OK.');
 
-  // Test validateMetaEntry con caso inválido (debe rechazar estrictamente)
+  // Test validateMetaEntry con caso inválido (debe rechazar estrictamente, incluso sin nombres ES)
   const invalidEntry = structuredClone(sanitized);
   invalidEntry.tier3v3 = 'Z';
   invalidEntry.build3v3.starPower = 'NonExistent Star Power';
+  delete invalidEntry.build3v3.starPowerEs;
   invalidEntry.bestMaps = ['Mapa Inventado 999'];
   invalidEntry.howToPlay = ['Solo un truco'];
-  const rejectedErrors = validateMetaEntry(firstSlug, invalidEntry, sampleApi, ctx, validGears);
-  if (rejectedErrors.length < 4) {
+  const rejectedErrors = validateMetaEntry(testSlug, invalidEntry, sampleApi, ctx, validGears, {
+    requireSpanishNames: true,
+  });
+  if (rejectedErrors.length < 5) {
     throw new Error('validateMetaEntry no detectó los errores esperados en el caso inválido.');
   }
   console.log(`validateMetaEntry (caso inválido rechazado con ${rejectedErrors.length} errores) OK.`);
@@ -852,7 +885,9 @@ async function main() {
       const slug = slugifyBrawler(apiBrawler.name);
       const rawEntry = batchJson?.[slug] ?? batchJson?.[apiBrawler.name];
       const sanitized = sanitizeMetaEntry(rawEntry, apiBrawler, ctx, validGears, currentMeta[slug] ?? null);
-      const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears);
+      const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears, {
+        requireSpanishNames: true,
+      });
       if (entryErrors.length > 0) {
         failedBrawlers.push(apiBrawler);
         errorsBySlug[slug] = entryErrors;
@@ -882,7 +917,9 @@ async function main() {
         const slug = slugifyBrawler(apiBrawler.name);
         const rawEntry = batchJson?.[slug] ?? batchJson?.[apiBrawler.name];
         const sanitized = sanitizeMetaEntry(rawEntry, apiBrawler, ctx, validGears, currentMeta[slug] ?? null);
-        const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears);
+        const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears, {
+          requireSpanishNames: true,
+        });
         if (entryErrors.length > 0) {
           throw new Error(
             `Validación fallida tras reintento para "${slug}":\n - ${entryErrors.join('\n - ')}`

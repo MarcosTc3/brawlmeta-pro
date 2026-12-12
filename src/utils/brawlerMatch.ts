@@ -44,30 +44,143 @@ const ABILITY_ALIASES: Record<string, string[]> = {
   rocketno4: ['rocketnofour'],
 };
 
+function tokenizeKey(text: string): string[] {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length >= 3);
+}
+
+export interface FindAbilityOptions {
+  id?: number;
+  fallbackIndex?: number;
+}
+
 export function findAbilityInApi<T extends ApiStarPower | ApiGadget>(
   list: T[] | undefined,
-  targetName: string
+  targetName: string,
+  options?: FindAbilityOptions
 ): T | undefined {
-  if (!list || list.length === 0 || !targetName) return undefined;
-  const targetNorm = normalizeKey(targetName);
+  if (!list || list.length === 0) return undefined;
 
-  // 1. Exact normalized match
-  const exact = list.find((item) => normalizeKey(item.name) === targetNorm);
-  if (exact) return exact;
-
-  // 2. Alias match (for November 2026 rework / legacy API names)
-  const aliases = ABILITY_ALIASES[targetNorm] ?? [];
-  for (const alias of aliases) {
-    const found = list.find((item) => normalizeKey(item.name) === alias);
-    if (found) return found;
+  // 1. Exact ID match via options
+  if (typeof options?.id === 'number') {
+    const byId = list.find((item) => item.id === options.id);
+    if (byId) return byId;
   }
 
-  // 3. Partial containment fallback
-  const partial = list.find((item) => {
-    const n = normalizeKey(item.name);
-    return n.includes(targetNorm) || targetNorm.includes(n);
-  });
-  return partial;
+  const trimmed = (targetName ?? '').trim();
+  if (trimmed) {
+    // 2. Numeric ID string match
+    if (/^\d+$/.test(trimmed)) {
+      const numId = Number(trimmed);
+      const byStrId = list.find((item) => item.id === numId);
+      if (byStrId) return byStrId;
+    }
+
+    const targetNorm = normalizeKey(trimmed);
+
+    if (targetNorm) {
+      // 3. Exact normalized match against item.name or item.path
+      const exact = list.find(
+        (item) =>
+          normalizeKey(item.name) === targetNorm ||
+          (item.path ? normalizeKey(item.path) === targetNorm : false)
+      );
+      if (exact) return exact;
+
+      // 4. Alias match (for November 2026 rework / legacy API names)
+      const aliases = ABILITY_ALIASES[targetNorm] ?? [];
+      for (const alias of aliases) {
+        const found = list.find(
+          (item) =>
+            normalizeKey(item.name) === alias ||
+            (item.path ? normalizeKey(item.path) === alias : false)
+        );
+        if (found) return found;
+      }
+
+      // 5. Partial containment fallback (require length >= 3 in both)
+      if (targetNorm.length >= 3) {
+        const partial = list.find((item) => {
+          const nameNorm = normalizeKey(item.name);
+          const pathNorm = item.path ? normalizeKey(item.path) : '';
+          return (
+            (nameNorm.length >= 3 &&
+              (nameNorm.includes(targetNorm) || targetNorm.includes(nameNorm))) ||
+            (pathNorm.length >= 3 &&
+              (pathNorm.includes(targetNorm) || targetNorm.includes(pathNorm)))
+          );
+        });
+        if (partial) return partial;
+      }
+
+      // 6. Shared token fallback (words of length >= 3)
+      const targetTokens = new Set(tokenizeKey(trimmed));
+      if (targetTokens.size > 0) {
+        let bestItem: T | undefined;
+        let bestScore = 0;
+        for (const item of list) {
+          const itemTokens = new Set([
+            ...tokenizeKey(item.name),
+            ...(item.path ? tokenizeKey(item.path) : []),
+          ]);
+          let overlap = 0;
+          for (const tok of targetTokens) {
+            if (itemTokens.has(tok)) overlap += 1;
+          }
+          if (overlap > bestScore) {
+            bestScore = overlap;
+            bestItem = item;
+          }
+        }
+        if (bestItem && bestScore >= 1) {
+          return bestItem;
+        }
+      }
+    }
+  }
+
+  // 7. Positional fallback if requested
+  if (
+    typeof options?.fallbackIndex === 'number' &&
+    options.fallbackIndex >= 0 &&
+    options.fallbackIndex < list.length
+  ) {
+    return list[options.fallbackIndex];
+  }
+
+  return undefined;
+}
+
+export function getLocalizedAbilityLabel(
+  englishName: string,
+  spanishName?: string | null
+): { primary: string; englishRef: string | null } {
+  const cleanEn = (englishName ?? '').trim();
+  const cleanEs = (spanishName ?? '').trim();
+
+  if (cleanEs && normalizeKey(cleanEs) !== normalizeKey(cleanEn)) {
+    return {
+      primary: cleanEs,
+      englishRef: cleanEn || null,
+    };
+  }
+
+  return {
+    primary: cleanEs || cleanEn,
+    englishRef: null,
+  };
+}
+
+export function formatAbilityForCopy(
+  englishName: string,
+  spanishName?: string | null
+): string {
+  const { primary, englishRef } = getLocalizedAbilityLabel(englishName, spanishName);
+  return englishRef ? `${primary} (${englishRef})` : primary;
 }
 
 export const CLASS_ES: Record<string, string> = {

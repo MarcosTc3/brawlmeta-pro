@@ -109,8 +109,10 @@ export interface ApiEventsResponse {
 
 export interface Build3v3 {
   starPower: string;
+  starPowerEs?: string;
   starPowerReason: string;
   gadget: string;
+  gadgetEs?: string;
   gadgetReason: string;
   gearsPrimary: string[];
   gearsSituational: string[];
@@ -119,7 +121,9 @@ export interface Build3v3 {
 export interface BuildAlt {
   modeLabel: string;
   starPower: string;
+  starPowerEs?: string;
   gadget: string;
+  gadgetEs?: string;
   reason: string;
 }
 
@@ -130,6 +134,7 @@ export interface MetaBuildEntry {
   hasBuffies: boolean;
   buffiesSummary: string;
   hyperchargeName: string;
+  hyperchargeNameEs?: string;
   hyperchargeTip: string;
   build3v3: Build3v3;
   buildAlt: BuildAlt;
