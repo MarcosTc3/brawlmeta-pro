@@ -6,7 +6,7 @@ import type {
   ImportedAccountSummary,
   PlayerApiProfile,
 } from '../types/brawl';
-import { normalizeKey, slugifyBrawler } from '../utils/brawlerMatch';
+import { mapApiGearToSpanish, normalizeKey, slugifyBrawler } from '../utils/brawlerMatch';
 
 const STORAGE_KEY = 'brawlmeta_garage_v1';
 const ACCOUNT_STORAGE_KEY = 'brawlmeta_account_v1';
@@ -55,7 +55,11 @@ function sanitizeGarageEntry(val: Record<string, unknown>): GarageEntry {
     entry.gadgets = val.gadgets.filter((x): x is string => typeof x === 'string' && x.length > 0);
   }
   if (Array.isArray(val.gears)) {
-    entry.gears = val.gears.filter((x): x is string => typeof x === 'string' && x.length > 0);
+    const mapped = val.gears
+      .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+      .map((g) => mapApiGearToSpanish(g))
+      .filter((g) => g.length > 0);
+    entry.gears = Array.from(new Set(mapped));
   }
   return entry;
 }
@@ -188,7 +192,13 @@ export function useGarage() {
     (
       player: PlayerApiProfile,
       apiBrawlers: ApiBrawler[]
-    ): { syncedCount: number; level11Count: number; totalStarPowers: number; totalGadgets: number } => {
+    ): {
+      syncedCount: number;
+      level11Count: number;
+      totalStarPowers: number;
+      totalGadgets: number;
+      totalGears: number;
+    } => {
       const apiById = new Map<number, ApiBrawler>();
       const apiBySlug = new Map<string, ApiBrawler>();
       for (const b of apiBrawlers) {
@@ -200,6 +210,7 @@ export function useGarage() {
       let level11Count = 0;
       let totalStarPowers = 0;
       let totalGadgets = 0;
+      let totalGears = 0;
 
       setGarage((prev) => {
         const next: GarageState = { ...prev };
@@ -233,12 +244,19 @@ export function useGarage() {
             return found?.name ?? formatTitleCase(g.name);
           });
 
-          const ownedGears = (pb.gears ?? []).map((g) => formatTitleCase(g.name));
+          const ownedGears = Array.from(
+            new Set(
+              (pb.gears ?? [])
+                .map((g) => mapApiGearToSpanish(g.nameEs ?? g.name, g.id))
+                .filter(Boolean)
+            )
+          );
 
           syncedCount += 1;
           if (isLevel11) level11Count += 1;
           totalStarPowers += ownedStarPowers.length;
           totalGadgets += ownedGadgets.length;
+          totalGears += ownedGears.length;
 
           next[slug] = {
             ...existing,
@@ -273,7 +291,7 @@ export function useGarage() {
         importedAt: player.importedAt || new Date().toISOString(),
       });
 
-      return { syncedCount, level11Count, totalStarPowers, totalGadgets };
+      return { syncedCount, level11Count, totalStarPowers, totalGadgets, totalGears };
     },
     []
   );
@@ -342,7 +360,8 @@ export function useGarage() {
           'hypercharge' in v ||
           'buffies' in v ||
           'power' in v ||
-          'trophies' in v
+          'trophies' in v ||
+          'gears' in v
         ) {
           const entry = sanitizeGarageEntry(v);
           if (hasEntryData(entry)) {

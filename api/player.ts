@@ -39,6 +39,67 @@ interface UpstreamPlayer {
 
 const DEFAULT_API_BASE_URL = 'https://api.brawlstars.com/v1';
 
+const GEAR_ID_TO_ES: Record<number, string> = {
+  62000000: 'Velocidad',
+  62000001: 'Salud',
+  62000002: 'Daño',
+  62000003: 'Visión',
+  62000004: 'Escudo',
+  62000005: 'Velocidad de recarga',
+  62000006: 'Carga de Súper',
+  62000007: 'Cabezón',
+  62000008: 'Háblale a la mano',
+  62000009: 'Veneno letal',
+  62000010: 'Espinas pegajosas',
+  62000011: 'Humo persistente',
+  62000012: 'Tormenta extenuante',
+  62000013: 'Líquido pegajoso',
+  62000014: 'Fuerza de mascota',
+  62000015: 'Cuatrillizos',
+  62000016: 'Supertorreta',
+  62000017: 'Enfriamiento de Gadget',
+  62000018: 'Tormenta de murciélagos',
+};
+
+const GEAR_NAME_TO_ES: Record<string, string> = {
+  DAMAGE: 'Daño',
+  SHIELD: 'Escudo',
+  SPEED: 'Velocidad',
+  HEALTH: 'Salud',
+  HEAL: 'Salud',
+  VISION: 'Visión',
+  GADGETCHARGE: 'Enfriamiento de Gadget',
+  GADGETCOOLDOWN: 'Enfriamiento de Gadget',
+  RELOADSPEED: 'Velocidad de recarga',
+  RELOAD: 'Velocidad de recarga',
+  SUPERCHARGE: 'Carga de Súper',
+  PETPOWER: 'Fuerza de mascota',
+  THICCHEAD: 'Cabezón',
+  TALKTOTHEHAND: 'Háblale a la mano',
+  SUPERTURRET: 'Supertorreta',
+  EXHAUSTINGSTORM: 'Tormenta extenuante',
+  QUADRUPLETS: 'Cuatrillizos',
+  ENDURINGTOXINS: 'Veneno letal',
+  STICKYSPIKES: 'Espinas pegajosas',
+  LINGERINGSMOKE: 'Humo persistente',
+  STICKYOIL: 'Líquido pegajoso',
+  BATSTORM: 'Tormenta de murciélagos',
+};
+
+export function mapOfficialGearToSpanish(rawName: string, rawId?: number): string {
+  if (typeof rawId === 'number' && Number.isFinite(rawId) && GEAR_ID_TO_ES[rawId]) {
+    return GEAR_ID_TO_ES[rawId];
+  }
+  const key = String(rawName ?? '')
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '');
+  if (key && GEAR_NAME_TO_ES[key]) {
+    return GEAR_NAME_TO_ES[key];
+  }
+  return String(rawName ?? '').trim();
+}
+
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -235,7 +296,12 @@ export async function GET(request: Request): Promise<Response> {
           ? b.gadgets.map((g) => ({ id: g.id, name: g.name }))
           : [],
         gears: Array.isArray(b.gears)
-          ? b.gears.map((g) => ({ id: g.id, name: g.name, level: g.level }))
+          ? b.gears.map((g) => ({
+              id: g.id,
+              name: g.name,
+              nameEs: mapOfficialGearToSpanish(g.name, g.id),
+              level: g.level,
+            }))
           : [],
       })),
     },

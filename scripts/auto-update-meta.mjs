@@ -302,8 +302,16 @@ RESTRICCIONES ESTRICTAS (el validador rechazará la salida si no se cumplen exac
    - Rellena SIEMPRE "hyperchargeName" en inglés oficial Y "hyperchargeNameEs" con su nombre oficial en español de España.
    - Rellena SIEMPRE "build3v3.starPowerEs" y "buildAlt.starPowerEs" con el nombre oficial en español de España de la Habilidad Estelar elegida.
    - Rellena SIEMPRE "build3v3.gadgetEs" y "buildAlt.gadgetEs" con el nombre oficial en español de España del Gadget elegido.
-7. Todos los elementos de "build3v3.gearsPrimary" (mínimo 2, o los recomendados) y "build3v3.gearsSituational" (mínimo 1) DEBEN ser exactamente uno de estos valores en español:
-   ${JSON.stringify([...validGears])}
+7. Refuerzos (Gears) detallados en ESPAÑOL TANTO en "build3v3" COMO en "buildAlt":
+   - Usa exclusivamente los valores exactos de esta lista:
+     ${JSON.stringify([...validGears])}
+   - Usa SIEMPRE "Enfriamiento de Gadget" (jamás "+1 Gadget").
+   - REGLA DE BUFFIES OBLIGATORIA: si "hasBuffies": true, está PROHIBIDO incluir refuerzos épicos o míticos ("Velocidad de recarga", "Carga de Súper", "Fuerza de mascota", "Cabezón", "Háblale a la mano", "Supertorreta", "Tormenta extenuante", "Cuatrillizos"); usa solo los 6 superespeciales.
+   - Tanto "build3v3" como "buildAlt" deben incluir SIEMPRE:
+     * "gearsPrimary": array exacto de 2 refuerzos principales recomendados.
+     * "gearsPrimaryReason": explicación breve y concreta en español de por qué esa pareja es la mejor.
+     * "gearsSituational": array de 1 o 2 refuerzos alternativos.
+     * "gearsSituationalReason": explicación exacta en español de cuándo cambiar un principal por el situacional.
 8. "howToPlay" debe tener 3 o 4 trucos pro concretos y accionables en español (sin textos genéricos).
 9. "bestModes" debe usar únicamente nombres oficiales de esta lista:
    ${JSON.stringify([...VALID_MODES])}
@@ -311,7 +319,7 @@ RESTRICCIONES ESTRICTAS (el validador rechazará la salida si no se cumplen exac
    ${JSON.stringify(relevantMapsByMode)}
 11. "strongAgainst" (3-5 brawlers) y "weakAgainst" (3-5 brawlers) DEBEN ser nombres oficiales EXACTOS de brawlers existentes en Brawlify (ej: ${JSON.stringify([...ctx.brawlerNames].slice(0, 15))}, ...).
 12. "difficulty" debe ser entero entre 1 y 5.
-13. Todos los campos de texto ("metaVerdict", "buffiesSummary", "hyperchargeName", "hyperchargeNameEs", "hyperchargeTip", "build3v3.starPowerReason", "build3v3.gadgetReason", "buildAlt.modeLabel", "buildAlt.reason") deben estar completos y redactados en español de España claro y específico para ese brawler.
+13. Todos los campos de texto ("metaVerdict", "buffiesSummary", "hyperchargeName", "hyperchargeNameEs", "hyperchargeTip", "build3v3.starPowerReason", "build3v3.gadgetReason", "build3v3.gearsPrimaryReason", "build3v3.gearsSituationalReason", "buildAlt.modeLabel", "buildAlt.reason", "buildAlt.gearsPrimaryReason", "buildAlt.gearsSituationalReason") deben estar completos y redactados en español de España claro y específico para ese brawler.
 
 ${validationErrorsBySlug ? 'ATENCIÓN: Estás corrigiendo fichas que fallaron validación previa. Corrige todos los puntos listados en previousValidationErrors manteniendo el resto perfecto.' : ''}`;
 }
@@ -522,12 +530,17 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
     }
     if (
       prevEntry.buildAlt?.starPower !== nextEntry.buildAlt?.starPower ||
-      prevEntry.buildAlt?.gadget !== nextEntry.buildAlt?.gadget
+      prevEntry.buildAlt?.gadget !== nextEntry.buildAlt?.gadget ||
+      JSON.stringify(prevEntry.buildAlt?.gearsPrimary ?? []) !==
+        JSON.stringify(nextEntry.buildAlt?.gearsPrimary ?? [])
     ) {
       const altSp = formatAbilityDiffName(nextEntry.buildAlt.starPower, nextEntry.buildAlt.starPowerEs);
       const altGd = formatAbilityDiffName(nextEntry.buildAlt.gadget, nextEntry.buildAlt.gadgetEs);
+      const altGears = Array.isArray(nextEntry.buildAlt.gearsPrimary) && nextEntry.buildAlt.gearsPrimary.length > 0
+        ? ` · Refuerzos: ${nextEntry.buildAlt.gearsPrimary.join(' + ')}`
+        : '';
       buildParts.push(
-        `Build Alt (${nextEntry.buildAlt.modeLabel}): ${altSp} + ${altGd}`
+        `Build Alt (${nextEntry.buildAlt.modeLabel}): ${altSp} + ${altGd}${altGears}`
       );
     }
     if (!prevEntry.hasBuffies && nextEntry.hasBuffies) {
@@ -664,17 +677,19 @@ async function runSelfTest() {
   }
   console.log('extractJsonFromResponse OK.');
 
-  // Test sanitizeMetaEntry + validateMetaEntry con caso válido (aliases en inglés + nombres ES)
+  // Test sanitizeMetaEntry + validateMetaEntry con caso válido (aliases en inglés + nombres ES + gears detallados)
   const testSlug = currentMeta.surge ? 'surge' : Object.keys(currentMeta)[0];
   const sampleApi = ctx.brawlerBySlug.get(testSlug);
   const sampleBase = structuredClone(currentMeta[testSlug]);
-  sampleBase.build3v3.gearsPrimary = ['Damage', 'Shield'];
+  sampleBase.build3v3.gearsPrimary = ['Damage', 'Gadget Cooldown'];
+  sampleBase.buildAlt.gearsPrimary = ['Shield', 'Damage'];
   sampleBase.bestModes = ['Balón Brawl', 'Atrapagemas'];
   sampleBase.difficulty = '4';
 
   const sanitized = sanitizeMetaEntry(sampleBase, sampleApi, ctx, validGears, currentMeta[testSlug]);
   const validErrors = validateMetaEntry(testSlug, sanitized, sampleApi, ctx, validGears, {
     requireSpanishNames: true,
+    requireDetailedGears: true,
   });
   if (validErrors.length > 0) {
     throw new Error(`validateMetaEntry rechazó un caso válido: ${validErrors.join('; ')}`);
@@ -682,24 +697,32 @@ async function runSelfTest() {
   if (
     !sanitized.build3v3?.starPowerEs ||
     !sanitized.build3v3?.gadgetEs ||
-    !sanitized.hyperchargeNameEs
+    !sanitized.hyperchargeNameEs ||
+    sanitized.build3v3?.gearsPrimary?.[1] !== 'Enfriamiento de Gadget' ||
+    !sanitized.build3v3?.gearsPrimaryReason ||
+    !sanitized.buildAlt?.gearsSituationalReason
   ) {
-    throw new Error('sanitizeMetaEntry no conservó starPowerEs / gadgetEs / hyperchargeNameEs.');
+    throw new Error('sanitizeMetaEntry no conservó nombres ES o gears detallados.');
   }
-  console.log('sanitizeMetaEntry + validateMetaEntry (caso válido con nombres ES) OK.');
+  console.log('sanitizeMetaEntry + validateMetaEntry (caso válido con nombres ES y gears detallados) OK.');
 
-  // Test validateMetaEntry con caso inválido (debe rechazar estrictamente, incluso sin nombres ES)
+  // Test validateMetaEntry con caso inválido (incluyendo Buffie con refuerzo épico y falta de gears detallados)
   const invalidEntry = structuredClone(sanitized);
   invalidEntry.tier3v3 = 'Z';
   invalidEntry.build3v3.starPower = 'NonExistent Star Power';
+  invalidEntry.hasBuffies = true;
+  invalidEntry.build3v3.gearsPrimary = ['Velocidad de recarga', 'Daño'];
   delete invalidEntry.build3v3.starPowerEs;
+  delete invalidEntry.build3v3.gearsPrimaryReason;
+  delete invalidEntry.buildAlt.gearsPrimary;
   invalidEntry.bestMaps = ['Mapa Inventado 999'];
   invalidEntry.howToPlay = ['Solo un truco'];
   const rejectedErrors = validateMetaEntry(testSlug, invalidEntry, sampleApi, ctx, validGears, {
     requireSpanishNames: true,
+    requireDetailedGears: true,
   });
-  if (rejectedErrors.length < 5) {
-    throw new Error('validateMetaEntry no detectó los errores esperados en el caso inválido.');
+  if (rejectedErrors.length < 8) {
+    throw new Error(`validateMetaEntry no detectó los errores esperados en el caso inválido (${rejectedErrors.length}).`);
   }
   console.log(`validateMetaEntry (caso inválido rechazado con ${rejectedErrors.length} errores) OK.`);
 
@@ -887,6 +910,7 @@ async function main() {
       const sanitized = sanitizeMetaEntry(rawEntry, apiBrawler, ctx, validGears, currentMeta[slug] ?? null);
       const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears, {
         requireSpanishNames: true,
+        requireDetailedGears: true,
       });
       if (entryErrors.length > 0) {
         failedBrawlers.push(apiBrawler);
@@ -919,6 +943,7 @@ async function main() {
         const sanitized = sanitizeMetaEntry(rawEntry, apiBrawler, ctx, validGears, currentMeta[slug] ?? null);
         const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears, {
           requireSpanishNames: true,
+          requireDetailedGears: true,
         });
         if (entryErrors.length > 0) {
           throw new Error(

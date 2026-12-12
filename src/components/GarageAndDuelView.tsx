@@ -29,11 +29,13 @@ import type {
 import {
   MODE_ES,
   TIER_STYLES,
+  getGearMeta,
   getLocalizedAbilityLabel,
   translateClass,
 } from '../utils/brawlerMatch';
 import { compare1v1, computeUpgradePriorities } from '../utils/recommendations';
 import { AbilityIcon } from './AbilityIcon';
+import { GearIcon } from './GearIcon';
 
 interface GarageAndDuelViewProps {
   brawlers: EnrichedBrawler[];
@@ -56,6 +58,7 @@ interface GarageAndDuelViewProps {
     level11Count: number;
     totalStarPowers: number;
     totalGadgets: number;
+    totalGears: number;
   };
   onClearAccount: () => void;
   onExportJson: () => string;
@@ -172,7 +175,7 @@ export function GarageAndDuelView({
     setTagModalOpen(false);
     setTagFeedback(null);
     showToast(
-      `Cuenta ${res.player.name} (${res.player.trophies.toLocaleString('es-ES')} 🏆) sincronizada: ${summary.syncedCount} brawlers, ${summary.level11Count} al Nv. 11`
+      `Cuenta ${res.player.name} (${res.player.trophies.toLocaleString('es-ES')} 🏆) sincronizada: ${summary.syncedCount} brawlers, ${summary.level11Count} al Nv. 11 y ${summary.totalGears} refuerzos`
     );
   };
 
@@ -509,16 +512,27 @@ export function GarageAndDuelView({
                         {b.meta ? ` · Tier ${b.meta.tier3v3}` : ''}
                       </p>
                       {((b.garage.starPowers && b.garage.starPowers.length > 0) ||
-                        (b.garage.gadgets && b.garage.gadgets.length > 0)) && (
-                        <p className="mt-0.5 truncate text-[10px] font-semibold text-slate-300">
-                          {b.garage.starPowers && b.garage.starPowers.length > 0
-                            ? `⭐ ${b.garage.starPowers.join(', ')}`
-                            : ''}
-                          {b.garage.starPowers?.length && b.garage.gadgets?.length ? ' · ' : ''}
-                          {b.garage.gadgets && b.garage.gadgets.length > 0
-                            ? `🟢 ${b.garage.gadgets.join(', ')}`
-                            : ''}
-                        </p>
+                        (b.garage.gadgets && b.garage.gadgets.length > 0) ||
+                        (b.garage.gears && b.garage.gears.length > 0)) && (
+                        <div className="mt-0.5 space-y-0.5">
+                          {((b.garage.starPowers && b.garage.starPowers.length > 0) ||
+                            (b.garage.gadgets && b.garage.gadgets.length > 0)) && (
+                            <p className="truncate text-[10px] font-semibold text-slate-300">
+                              {b.garage.starPowers && b.garage.starPowers.length > 0
+                                ? `⭐ ${b.garage.starPowers.join(', ')}`
+                                : ''}
+                              {b.garage.starPowers?.length && b.garage.gadgets?.length ? ' · ' : ''}
+                              {b.garage.gadgets && b.garage.gadgets.length > 0
+                                ? `🟢 ${b.garage.gadgets.join(', ')}`
+                                : ''}
+                            </p>
+                          )}
+                          {b.garage.gears && b.garage.gears.length > 0 && (
+                            <p className="truncate text-[10px] font-semibold text-sky-300">
+                              ⚙️ {b.garage.gears.join(', ')}
+                            </p>
+                          )}
+                        </div>
                       )}
                     </div>
                   </button>
@@ -818,6 +832,38 @@ export function GarageAndDuelView({
                       );
                     })}
                   </tr>
+                  <tr>
+                    <td className="px-3 py-2.5 align-top font-semibold text-slate-400">
+                      Refuerzos
+                    </td>
+                    {[brawlerA, brawlerB].map((b) => {
+                      if (!b.meta) {
+                        return (
+                          <td key={b.slug} className="px-3 py-2.5 text-[11px] text-slate-400">
+                            Ver ficha
+                          </td>
+                        );
+                      }
+                      return (
+                        <td key={b.slug} className="px-3 py-2.5 align-top">
+                          <div className="flex flex-wrap gap-1.5">
+                            {b.meta.build3v3.gearsPrimary.slice(0, 2).map((g) => {
+                              const gearMeta = getGearMeta(g);
+                              return (
+                                <span
+                                  key={g}
+                                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${gearMeta.color}`}
+                                >
+                                  <GearIcon name={g} size="xs" />
+                                  <span>{gearMeta.label}</span>
+                                </span>
+                              );
+                            })}
+                          </div>
+                        </td>
+                      );
+                    })}
+                  </tr>
                 </tbody>
               </table>
             </div>
@@ -849,7 +895,7 @@ export function GarageAndDuelView({
                       Importar cuenta con #TAG
                     </h3>
                     <p className="text-[11px] text-slate-400">
-                      Rellena trofeos, nivel, Gadgets y Estelares al instante.
+                      Rellena trofeos, nivel, Gadgets, Estelares y Refuerzos al instante.
                     </p>
                   </div>
                 </div>

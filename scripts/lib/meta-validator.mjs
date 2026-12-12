@@ -62,41 +62,71 @@ export const ABILITY_ALIASES = {
   rocketno4: ['rocketnofour'],
 };
 
+export const EPIC_AND_MYTHIC_GEARS = new Set([
+  'Velocidad de recarga',
+  'Carga de Súper',
+  'Fuerza de mascota',
+  'Cabezón',
+  'Háblale a la mano',
+  'Supertorreta',
+  'Tormenta extenuante',
+  'Cuatrillizos',
+]);
+
 const GEAR_ALIASES = {
   damage: 'Daño',
+  damagegear: 'Daño',
   dano: 'Daño',
   shield: 'Escudo',
+  shieldgear: 'Escudo',
   escudo: 'Escudo',
   speed: 'Velocidad',
+  speedgear: 'Velocidad',
   velocidad: 'Velocidad',
   health: 'Salud',
+  healthgear: 'Salud',
+  heal: 'Salud',
+  healgear: 'Salud',
   salud: 'Salud',
   vision: 'Visión',
-  gadgetcharge: 'Carga Gadget',
-  gadgetcooldown: 'Carga Gadget',
-  cargagadget: 'Carga Gadget',
-  reload: 'Recarga Rápida',
-  reloadspeed: 'Recarga Rápida',
-  fastreload: 'Recarga Rápida',
-  recargarapida: 'Recarga Rápida',
-  supercharge: 'Carga Súper',
-  cargasuper: 'Carga Súper',
-  mythicspeed: 'Velocidad Mítica',
-  velocidadmitica: 'Velocidad Mítica',
-  stickygoo: 'Aceite Pegajoso',
-  stickyoil: 'Aceite Pegajoso',
-  aceitepegajoso: 'Aceite Pegajoso',
-  quickbats: 'Murciélagos Rápidos',
-  fastbats: 'Murciélagos Rápidos',
-  batstorm: 'Murciélagos Rápidos',
-  murcielagosrapidos: 'Murciélagos Rápidos',
-  lingeringsmoke: 'Humo Persistente',
-  persistentsmoke: 'Humo Persistente',
-  humopersistente: 'Humo Persistente',
-  extraice: 'Hielo Extra',
-  thickerice: 'Hielo Extra',
-  hieloextra: 'Hielo Extra',
-  enduringtoxins: 'Enduring Toxins',
+  visiongear: 'Visión',
+  gadgetcharge: 'Enfriamiento de Gadget',
+  gadgetcooldown: 'Enfriamiento de Gadget',
+  gadgetgear: 'Enfriamiento de Gadget',
+  cargagadget: 'Enfriamiento de Gadget',
+  enfriamientogadget: 'Enfriamiento de Gadget',
+  enfriamientodegadget: 'Enfriamiento de Gadget',
+  tiempodecargadelgadget: 'Enfriamiento de Gadget',
+  recargadelgadget: 'Enfriamiento de Gadget',
+  '1gadget': 'Enfriamiento de Gadget',
+  reload: 'Velocidad de recarga',
+  reloadspeed: 'Velocidad de recarga',
+  fastreload: 'Velocidad de recarga',
+  reloadgear: 'Velocidad de recarga',
+  recargarapida: 'Velocidad de recarga',
+  velocidadderecarga: 'Velocidad de recarga',
+  supercharge: 'Carga de Súper',
+  superchargegear: 'Carga de Súper',
+  cargasuper: 'Carga de Súper',
+  cargadesuper: 'Carga de Súper',
+  supercarga: 'Carga de Súper',
+  petpower: 'Fuerza de mascota',
+  petpowergear: 'Fuerza de mascota',
+  fuerzademascota: 'Fuerza de mascota',
+  fuerzamascota: 'Fuerza de mascota',
+  poderdelcompanero: 'Fuerza de mascota',
+  thicchead: 'Cabezón',
+  cabezon: 'Cabezón',
+  supercabezon: 'Cabezón',
+  talktothehand: 'Háblale a la mano',
+  hablalealamano: 'Háblale a la mano',
+  superturret: 'Supertorreta',
+  supertorreta: 'Supertorreta',
+  exhaustingstorm: 'Tormenta extenuante',
+  tormentaextenuante: 'Tormenta extenuante',
+  tormentaagotadora: 'Tormenta extenuante',
+  quadruplets: 'Cuatrillizos',
+  cuatrillizos: 'Cuatrillizos',
 };
 
 export function slugifyBrawler(name) {
@@ -351,6 +381,48 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
     ? Math.round(rawDiff)
     : rawDiff;
 
+  const gearsPrimary3 = sanitizeList(
+    entry.build3v3?.gearsPrimary,
+    (g) => canonicalizeGear(g, validGears),
+    null
+  );
+  const gearsPrimaryReason3 = isNonEmptyString(entry.build3v3?.gearsPrimaryReason)
+    ? cleanText(entry.build3v3.gearsPrimaryReason)
+    : isNonEmptyString(previousEntry?.build3v3?.gearsPrimaryReason)
+      ? cleanText(previousEntry.build3v3.gearsPrimaryReason)
+      : undefined;
+  const gearsSituational3 = sanitizeList(
+    entry.build3v3?.gearsSituational,
+    (g) => canonicalizeGear(g, validGears),
+    null
+  );
+  const gearsSituationalReason3 = isNonEmptyString(entry.build3v3?.gearsSituationalReason)
+    ? cleanText(entry.build3v3.gearsSituationalReason)
+    : isNonEmptyString(previousEntry?.build3v3?.gearsSituationalReason)
+      ? cleanText(previousEntry.build3v3.gearsSituationalReason)
+      : undefined;
+
+  const gearsPrimaryAlt = sanitizeList(
+    entry.buildAlt?.gearsPrimary,
+    (g) => canonicalizeGear(g, validGears),
+    previousEntry?.buildAlt?.gearsPrimary
+  );
+  const gearsPrimaryReasonAlt = isNonEmptyString(entry.buildAlt?.gearsPrimaryReason)
+    ? cleanText(entry.buildAlt.gearsPrimaryReason)
+    : isNonEmptyString(previousEntry?.buildAlt?.gearsPrimaryReason)
+      ? cleanText(previousEntry.buildAlt.gearsPrimaryReason)
+      : undefined;
+  const gearsSituationalAlt = sanitizeList(
+    entry.buildAlt?.gearsSituational,
+    (g) => canonicalizeGear(g, validGears),
+    previousEntry?.buildAlt?.gearsSituational
+  );
+  const gearsSituationalReasonAlt = isNonEmptyString(entry.buildAlt?.gearsSituationalReason)
+    ? cleanText(entry.buildAlt.gearsSituationalReason)
+    : isNonEmptyString(previousEntry?.buildAlt?.gearsSituationalReason)
+      ? cleanText(previousEntry.buildAlt.gearsSituationalReason)
+      : undefined;
+
   return {
     tier3v3: typeof entry.tier3v3 === 'string' ? entry.tier3v3.trim().toUpperCase() : entry.tier3v3,
     tierSolo: typeof entry.tierSolo === 'string' ? entry.tierSolo.trim().toUpperCase() : entry.tierSolo,
@@ -367,16 +439,10 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
       gadget: resolvedGd3,
       ...(gd3Es ? { gadgetEs: gd3Es } : {}),
       gadgetReason: cleanText(entry.build3v3?.gadgetReason),
-      gearsPrimary: sanitizeList(
-        entry.build3v3?.gearsPrimary,
-        (g) => canonicalizeGear(g, validGears),
-        null
-      ),
-      gearsSituational: sanitizeList(
-        entry.build3v3?.gearsSituational,
-        (g) => canonicalizeGear(g, validGears),
-        null
-      ),
+      gearsPrimary: gearsPrimary3,
+      ...(gearsPrimaryReason3 ? { gearsPrimaryReason: gearsPrimaryReason3 } : {}),
+      gearsSituational: gearsSituational3,
+      ...(gearsSituationalReason3 ? { gearsSituationalReason: gearsSituationalReason3 } : {}),
     },
     buildAlt: {
       modeLabel: cleanText(entry.buildAlt?.modeLabel),
@@ -385,6 +451,10 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
       gadget: resolvedGdAlt,
       ...(gdAltEs ? { gadgetEs: gdAltEs } : {}),
       reason: cleanText(entry.buildAlt?.reason),
+      ...(gearsPrimaryAlt.length > 0 ? { gearsPrimary: gearsPrimaryAlt } : {}),
+      ...(gearsPrimaryReasonAlt ? { gearsPrimaryReason: gearsPrimaryReasonAlt } : {}),
+      ...(gearsSituationalAlt.length > 0 ? { gearsSituational: gearsSituationalAlt } : {}),
+      ...(gearsSituationalReasonAlt ? { gearsSituationalReason: gearsSituationalReasonAlt } : {}),
     },
     howToPlay: Array.isArray(entry.howToPlay)
       ? entry.howToPlay.map(cleanText).filter((t) => isNonEmptyString(t))
@@ -419,7 +489,7 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
 }
 
 export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, options = {}) {
-  const { requireSpanishNames = false } = options ?? {};
+  const { requireSpanishNames = false, requireDetailedGears = false } = options ?? {};
   const errors = [];
 
   if (!apiBrawler) {
@@ -454,6 +524,18 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, opti
     errors.push(`[${slug}] hasBuffies debe ser boolean`);
   }
 
+  const checkBuffiesGear = (gearList, locationLabel) => {
+    if (entry.hasBuffies === true && Array.isArray(gearList)) {
+      for (const gear of gearList) {
+        if (EPIC_AND_MYTHIC_GEARS.has(gear)) {
+          errors.push(
+            `[${slug}] ${locationLabel} no puede incluir el refuerzo épico/mítico "${gear}" porque tiene Buffies`
+          );
+        }
+      }
+    }
+  };
+
   if (!entry.build3v3 || typeof entry.build3v3 !== 'object') {
     errors.push(`[${slug}] Falta el objeto "build3v3"`);
   } else {
@@ -469,9 +551,14 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, opti
         }
       }
     }
-    if (!Array.isArray(entry.build3v3.gearsPrimary) || entry.build3v3.gearsPrimary.length < 1) {
-      errors.push(`[${slug}] build3v3.gearsPrimary debe incluir al menos 1 gear válido`);
+    if (!Array.isArray(entry.build3v3.gearsPrimary) || entry.build3v3.gearsPrimary.length < (requireDetailedGears ? 2 : 1)) {
+      errors.push(
+        `[${slug}] build3v3.gearsPrimary debe incluir ${requireDetailedGears ? '2 refuerzos válidos' : 'al menos 1 gear válido'}`
+      );
     } else {
+      if (requireDetailedGears && entry.build3v3.gearsPrimary.length !== 2) {
+        errors.push(`[${slug}] build3v3.gearsPrimary debe tener exactamente 2 refuerzos`);
+      }
       for (const gear of entry.build3v3.gearsPrimary) {
         if (!validGears.has(gear)) {
           errors.push(`[${slug}] Gear sin estilo en GEAR_STYLES: "${gear}"`);
@@ -481,12 +568,27 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, opti
     if (!Array.isArray(entry.build3v3.gearsSituational)) {
       errors.push(`[${slug}] build3v3.gearsSituational debe ser un array`);
     } else {
+      if (
+        requireDetailedGears &&
+        (entry.build3v3.gearsSituational.length < 1 || entry.build3v3.gearsSituational.length > 2)
+      ) {
+        errors.push(`[${slug}] build3v3.gearsSituational debe incluir 1 o 2 refuerzos`);
+      }
       for (const gear of entry.build3v3.gearsSituational) {
         if (!validGears.has(gear)) {
           errors.push(`[${slug}] Gear sin estilo en GEAR_STYLES: "${gear}"`);
         }
       }
     }
+    for (const f of ['gearsPrimaryReason', 'gearsSituationalReason']) {
+      if (requireDetailedGears || entry.build3v3[f] !== undefined) {
+        if (!isNonEmptyString(entry.build3v3[f])) {
+          errors.push(`[${slug}] Falta o es inválido "build3v3.${f}"`);
+        }
+      }
+    }
+    checkBuffiesGear(entry.build3v3.gearsPrimary, 'build3v3.gearsPrimary');
+    checkBuffiesGear(entry.build3v3.gearsSituational, 'build3v3.gearsSituational');
   }
 
   if (!entry.buildAlt || typeof entry.buildAlt !== 'object') {
@@ -504,6 +606,41 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, opti
         }
       }
     }
+    if (requireDetailedGears || entry.buildAlt.gearsPrimary !== undefined) {
+      if (!Array.isArray(entry.buildAlt.gearsPrimary) || entry.buildAlt.gearsPrimary.length !== 2) {
+        errors.push(`[${slug}] buildAlt.gearsPrimary debe incluir exactamente 2 refuerzos válidos`);
+      } else {
+        for (const gear of entry.buildAlt.gearsPrimary) {
+          if (!validGears.has(gear)) {
+            errors.push(`[${slug}] Gear sin estilo en buildAlt.gearsPrimary: "${gear}"`);
+          }
+        }
+      }
+    }
+    if (requireDetailedGears || entry.buildAlt.gearsSituational !== undefined) {
+      if (
+        !Array.isArray(entry.buildAlt.gearsSituational) ||
+        entry.buildAlt.gearsSituational.length < 1 ||
+        entry.buildAlt.gearsSituational.length > 2
+      ) {
+        errors.push(`[${slug}] buildAlt.gearsSituational debe incluir 1 o 2 refuerzos válidos`);
+      } else {
+        for (const gear of entry.buildAlt.gearsSituational) {
+          if (!validGears.has(gear)) {
+            errors.push(`[${slug}] Gear sin estilo en buildAlt.gearsSituational: "${gear}"`);
+          }
+        }
+      }
+    }
+    for (const f of ['gearsPrimaryReason', 'gearsSituationalReason']) {
+      if (requireDetailedGears || entry.buildAlt[f] !== undefined) {
+        if (!isNonEmptyString(entry.buildAlt[f])) {
+          errors.push(`[${slug}] Falta o es inválido "buildAlt.${f}"`);
+        }
+      }
+    }
+    checkBuffiesGear(entry.buildAlt.gearsPrimary, 'buildAlt.gearsPrimary');
+    checkBuffiesGear(entry.buildAlt.gearsSituational, 'buildAlt.gearsSituational');
   }
 
   if (

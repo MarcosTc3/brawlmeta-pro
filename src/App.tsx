@@ -224,6 +224,7 @@ export default function App() {
       <BrawlerDetailModal
         brawler={selectedBrawler}
         allBrawlers={enrichedBrawlers}
+        hasImportedAccount={Boolean(account)}
         onClose={() => setSelectedSlug(null)}
         onSelectBrawler={(slug) => setSelectedSlug(slug)}
         onToggleGarage={toggleField}

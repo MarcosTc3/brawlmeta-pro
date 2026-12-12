@@ -13,10 +13,11 @@ import {
 } from 'lucide-react';
 import type { EnrichedBrawler, GarageToggleField } from '../types/brawl';
 import {
-  GEAR_STYLES,
   TIER_STYLES,
   findAbilityInApi,
   formatAbilityForCopy,
+  gearMatchesOwned,
+  getGearMeta,
   getLocalizedAbilityLabel,
   normalizeKey,
   slugifyBrawler,
@@ -25,10 +26,12 @@ import {
   translateRarity,
 } from '../utils/brawlerMatch';
 import { AbilityIcon } from './AbilityIcon';
+import { GearIcon } from './GearIcon';
 
 interface BrawlerDetailModalProps {
   brawler: EnrichedBrawler | null;
   allBrawlers: EnrichedBrawler[];
+  hasImportedAccount?: boolean;
   onClose: () => void;
   onSelectBrawler: (slug: string) => void;
   onToggleGarage: (slug: string, field: GarageToggleField) => void;
@@ -37,6 +40,7 @@ interface BrawlerDetailModalProps {
 export function BrawlerDetailModal({
   brawler,
   allBrawlers,
+  hasImportedAccount = false,
   onClose,
   onSelectBrawler,
   onToggleGarage,
@@ -77,6 +81,28 @@ export function BrawlerDetailModal({
   const activeGadgetEs =
     meta && (buildMode === '3v3' ? meta.build3v3.gadgetEs : meta.buildAlt.gadgetEs);
 
+  const activeGearsPrimary = meta
+    ? buildMode === '3v3'
+      ? meta.build3v3.gearsPrimary
+      : meta.buildAlt.gearsPrimary ?? meta.build3v3.gearsPrimary
+    : [];
+  const activeGearsPrimaryReason = meta
+    ? buildMode === '3v3'
+      ? meta.build3v3.gearsPrimaryReason
+      : meta.buildAlt.gearsPrimaryReason ?? meta.build3v3.gearsPrimaryReason
+    : undefined;
+  const activeGearsSituational = meta
+    ? buildMode === '3v3'
+      ? meta.build3v3.gearsSituational
+      : meta.buildAlt.gearsSituational ?? meta.build3v3.gearsSituational
+    : [];
+  const activeGearsSituationalReason = meta
+    ? buildMode === '3v3'
+      ? meta.build3v3.gearsSituationalReason
+      : meta.buildAlt.gearsSituationalReason ?? meta.build3v3.gearsSituationalReason
+    : undefined;
+  const showGearOwnership = Boolean(hasImportedAccount || garage.gears !== undefined);
+
   const spApi = activeStarPowerName
     ? findAbilityInApi(api.starPowers, activeStarPowerName)
     : undefined;
@@ -101,12 +127,12 @@ export function BrawlerDetailModal({
     const gd = buildMode === '3v3' ? meta.build3v3.gadget : meta.buildAlt.gadget;
     const gdEs = buildMode === '3v3' ? meta.build3v3.gadgetEs : meta.buildAlt.gadgetEs;
     const modeLabel = buildMode === '3v3' ? '3v3 Ranked' : meta.buildAlt.modeLabel;
-    const gears = meta.build3v3.gearsPrimary.join(' + ');
+    const gears = activeGearsPrimary.slice(0, 2).join(' + ');
     const text = [
       `🏆 ${api.name} — Build ${modeLabel} (BrawlMeta Pro)`,
       `⭐ Estelar: ${formatAbilityForCopy(sp, spEs)}`,
       `🟢 Gadget: ${formatAbilityForCopy(gd, gdEs)}`,
-      `⚙️ Gears: ${gears}`,
+      `⚙️ Refuerzos: ${gears}`,
       `⚡ Hipercarga: ${formatAbilityForCopy(meta.hyperchargeName, meta.hyperchargeNameEs)}`,
       `📊 Tier 3v3: ${meta.tier3v3} | Solo: ${meta.tierSolo}`,
     ].join('\n');
@@ -417,51 +443,140 @@ export function BrawlerDetailModal({
                 </div>
               </div>
 
-              {/* Gears Section */}
-              <div className="rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5">
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
-                  Refuerzos (Gears)
-                </h3>
-                <div className="mt-2.5 space-y-2">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-semibold text-slate-400 mr-1">
-                      Principales:
+              {/* Gears Section (Redesigned Pro + Dynamic 3v3/Alt + #TAG ownership) */}
+              <div className="rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-200">
+                      Refuerzos Recomendados (Gears)
+                    </h3>
+                    <span
+                      className={`rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${
+                        buildMode === '3v3'
+                          ? 'border-[#F5B800]/40 bg-[#F5B800]/15 text-[#FFD43B]'
+                          : 'border-[#1FA8FF]/40 bg-[#1FA8FF]/15 text-[#38BDF8]'
+                      }`}
+                    >
+                      {buildMode === '3v3' ? '3v3 Ranked' : meta.buildAlt.modeLabel}
                     </span>
-                    {meta.build3v3.gearsPrimary.map((g) => {
-                      const st = GEAR_STYLES[g] ?? {
-                        label: g,
-                        color: 'border-slate-500/40 bg-slate-700/20 text-slate-200',
-                      };
-                      return (
-                        <span
-                          key={g}
-                          className={`rounded-lg border px-2.5 py-1 text-xs font-bold ${st.color}`}
-                        >
-                          {st.label}
-                        </span>
-                      );
-                    })}
                   </div>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] font-semibold text-slate-400 mr-1">
-                      Situacionales:
+                  {meta.hasBuffies && (
+                    <span className="rounded-md border border-[#1FA8FF]/30 bg-[#162033] px-2 py-0.5 text-[10px] font-bold text-[#38BDF8]">
+                      Solo superespeciales (Buffies)
                     </span>
-                    {meta.build3v3.gearsSituational.map((g) => {
-                      const st = GEAR_STYLES[g] ?? {
-                        label: g,
-                        color: 'border-[#1F2D45] bg-[#162033] text-slate-300',
-                      };
-                      return (
-                        <span
-                          key={g}
-                          className={`rounded-lg border px-2 py-0.5 text-[11px] font-semibold opacity-90 ${st.color}`}
-                        >
-                          {st.label}
-                        </span>
-                      );
-                    })}
-                  </div>
+                  )}
                 </div>
+
+                {/* Primary 2 Gears Cards */}
+                <div className="space-y-2">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                    Pareja Principal
+                  </p>
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    {activeGearsPrimary.slice(0, 2).map((g) => {
+                      const gearMeta = getGearMeta(g);
+                      const owned = showGearOwnership && gearMatchesOwned(g, garage.gears);
+
+                      return (
+                        <div
+                          key={g}
+                          className={`rounded-2xl border p-3 transition ${gearMeta.cardClass}`}
+                        >
+                          <div className="flex items-start gap-2.5">
+                            <GearIcon name={g} size="md" className="mt-0.5" />
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center justify-between gap-1">
+                                <span
+                                  className={`rounded-md border px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${gearMeta.badgeClass}`}
+                                >
+                                  {gearMeta.rarityLabel}
+                                </span>
+                                {showGearOwnership &&
+                                  (owned ? (
+                                    <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300 border border-emerald-500/35">
+                                      ✓ En tu cuenta
+                                    </span>
+                                  ) : (
+                                    <span className="rounded bg-[#162033] px-1.5 py-0.5 text-[9px] font-bold text-slate-400 border border-[#1F2D45]">
+                                      Falta comprar
+                                    </span>
+                                  ))}
+                              </div>
+                              <h4 className="mt-1 text-sm font-extrabold leading-tight text-white">
+                                {gearMeta.label}
+                              </h4>
+                              <p className="mt-0.5 text-[11px] font-medium text-slate-400">
+                                {gearMeta.shortEffect}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {activeGearsPrimaryReason && (
+                    <div className="rounded-xl border border-[#1F2D45] bg-[#131C2E]/85 px-3 py-2.5">
+                      <p className="text-xs leading-relaxed text-slate-200">
+                        <span className="font-extrabold text-[#FFD43B]">Por qué esta pareja: </span>
+                        {activeGearsPrimaryReason}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Situational Gears */}
+                {activeGearsSituational.length > 0 && (
+                  <div className="border-t border-[#1F2D45] pt-3 space-y-2">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                      Alternativos / Situacionales
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {activeGearsSituational.map((g) => {
+                        const gearMeta = getGearMeta(g);
+                        const owned = showGearOwnership && gearMatchesOwned(g, garage.gears);
+
+                        return (
+                          <div
+                            key={g}
+                            className={`flex items-center gap-2 rounded-xl border px-2.5 py-1.5 ${gearMeta.cardClass}`}
+                          >
+                            <GearIcon name={g} size="sm" />
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-xs font-extrabold text-white">
+                                {gearMeta.label}
+                              </span>
+                              <span
+                                className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold uppercase ${gearMeta.badgeClass}`}
+                              >
+                                {gearMeta.rarityLabel}
+                              </span>
+                              {showGearOwnership &&
+                                (owned ? (
+                                  <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300 border border-emerald-500/35">
+                                    ✓ En tu cuenta
+                                  </span>
+                                ) : (
+                                  <span className="rounded bg-[#162033] px-1.5 py-0.5 text-[9px] font-bold text-slate-400 border border-[#1F2D45]">
+                                    Falta comprar
+                                  </span>
+                                ))}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {activeGearsSituationalReason && (
+                      <div className="rounded-xl border border-[#1F2D45] bg-[#0B111D]/80 px-3 py-2">
+                        <p className="text-xs leading-relaxed text-slate-300">
+                          <span className="font-extrabold text-[#38BDF8]">Cuándo cambiar: </span>
+                          {activeGearsSituationalReason}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Hypercharge & Buffies */}
@@ -713,6 +828,32 @@ export function BrawlerDetailModal({
                   ))}
                 </div>
               </div>
+              {showGearOwnership && garage.gears && garage.gears.length > 0 && (
+                <div className="space-y-2">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-sky-400">
+                    Refuerzos en tu cuenta
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {garage.gears.map((g) => {
+                      const gearMeta = getGearMeta(g);
+                      return (
+                        <div
+                          key={g}
+                          className={`flex items-center gap-2 rounded-xl border px-2.5 py-1.5 ${gearMeta.cardClass}`}
+                        >
+                          <GearIcon name={g} size="sm" />
+                          <span className="text-xs font-extrabold text-white">
+                            {gearMeta.label}
+                          </span>
+                          <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300 border border-emerald-500/35">
+                            ✓ En tu cuenta
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

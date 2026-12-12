@@ -115,7 +115,9 @@ export interface Build3v3 {
   gadgetEs?: string;
   gadgetReason: string;
   gearsPrimary: string[];
+  gearsPrimaryReason?: string;
   gearsSituational: string[];
+  gearsSituationalReason?: string;
 }
 
 export interface BuildAlt {
@@ -125,6 +127,10 @@ export interface BuildAlt {
   gadget: string;
   gadgetEs?: string;
   reason: string;
+  gearsPrimary?: string[];
+  gearsPrimaryReason?: string;
+  gearsSituational?: string[];
+  gearsSituationalReason?: string;
 }
 
 export interface MetaBuildEntry {
@@ -231,6 +237,7 @@ export interface PlayerApiAbility {
 export interface PlayerApiGear {
   id: number;
   name: string;
+  nameEs?: string;
   level?: number;
 }
 
