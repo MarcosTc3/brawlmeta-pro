@@ -1,0 +1,89 @@
+name: Auto-actualizar Meta de Brawl Stars
+
+on:
+  schedule:
+    # Todos los lunes a las 08:00 UTC
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Modelo Gemini opcional (por defecto gemini-3.8-flash)'
+        required: false
+        default: ''
+        type: string
+      dry_run:
+        description: 'Solo simular sin guardar ni hacer commit'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-update-meta
+  cancel-in-progress: false
+
+jobs:
+  update-meta:
+    name: Actualizar metaBuilds.json y patchHistory.json
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar secreto GEMINI_API_KEY
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "${GEMINI_API_KEY}" ]; then
+            echo "::error::Falta el secreto GEMINI_API_KEY en el repositorio."
+            echo "Configúralo en: GitHub → Settings → Secrets and variables → Actions → New repository secret (Name: GEMINI_API_KEY)."
+            exit 1
+          fi
+
+      - name: Ejecutar actualización automática del meta
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || '' }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          if [ "${INPUT_DRY_RUN}" = "true" ]; then
+            node scripts/auto-update-meta.mjs --dry-run
+          else
+            node scripts/auto-update-meta.mjs
+          fi
+
+      - name: Verificar integridad 100% con Brawlify API
+        run: npm run verify:meta
+
+      - name: Verificar compilación de producción (TSC + Vite)
+        run: npm run build
+
+      - name: Hacer commit y push automático si hay cambios
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if git diff --quiet -- src/data/metaBuilds.json src/data/patchHistory.json; then
+            echo "Sin cambios en metaBuilds.json ni patchHistory.json. Nada que publicar."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add src/data/metaBuilds.json src/data/patchHistory.json
+          git commit -m "chore(meta): actualización automática del meta ($(date -u +%Y-%m-%d))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
