@@ -2763,5 +2763,600 @@
     "strongAgainst": ["Leon", "Sandy", "Tara", "Bo", "Alli"],
     "weakAgainst": ["Mandy", "Piper", "Nani", "Hank", "Frank"],
     "difficulty": 2
+  },
+  "lily": {
+    "tier3v3": "B",
+    "tierSolo": "A",
+    "metaVerdict": "Asesina explosiva de ráfaga en un segundo muy temida en Noqueo, Atrapagemas y Supervivencia gracias al escape instantáneo de Vanish al Reino de las Sombras y a los rebotes de Germinate.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies asignados todavía en diciembre 2026; brilla en mapas cerrados con arbustos donde su rasgo carga Súper tras los muros.",
+    "hyperchargeName": "Germinate",
+    "hyperchargeTip": "Tu Súper rebota en paredes y os envía temporalmente al Reino de las Sombras bloqueando Gadgets/Súpers/Hipercargas rivales; ideal para eliminar al carry enemigo en un 1v1 aislado sin que su equipo pueda salvarlo.",
+    "build3v3": {
+      "starPower": "Spiky",
+      "starPowerReason": "Añade +1060 de daño al ataque justo después de teletransportarte con la Súper, completando el combo Súper + 2 básicos para borrar casi cualquier tirador o lanzador.",
+      "gadget": "Vanish",
+      "gadgetReason": "Te vuelve intocable al instante entrando 3s en el Reino de las Sombras: sirve tanto para flanquear en silencio como para escapar vivo tras matar.",
+      "gearsPrimary": ["Daño", "Velocidad"],
+      "gearsSituational": ["Carga Gadget", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Noqueo / Mapas con muros clave sin asesinos",
+      "starPower": "Vigilance",
+      "gadget": "Repot",
+      "reason": "Repot lanza la Súper por encima de muros con daño en área para sorprender desde fuera de visión y Vigilance suma +15% velocidad al acechar."
+    },
+    "howToPlay": [
+      "Pégate a las paredes y arbustos cerca del enemigo para que el círculo de tu rasgo cargue la Súper gratis sin recibir daño.",
+      "Combina siempre Súper + 2 básicos rápidos (se descargan en 0.5s) y, si quedas expuesto ante dos rivales, pulsa Vanish de inmediato para desaparecer.",
+      "Solo tienes 2 municiones de rango cortísimo: nunca inicies sin tenerlas llenas o si el rival tiene empujes como Gale, Shelly o Surge.",
+      "Con Vanish puedes reposicionarte detrás de la retaguardia rival en Noqueo antes de que cierre el gas."
+    ],
+    "bestModes": ["Knockout", "Gem Grab", "Solo Showdown"],
+    "bestMaps": ["Belles Rock", "Goldarm Gulch", "Snake Pit", "Double Swoosh", "Cavern Churn"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Out In The Open"],
+    "strongAgainst": ["Tick", "Grom", "Piper", "Dynamike", "Sprout"],
+    "weakAgainst": ["Shelly", "Bull", "Hank", "Gale", "Cordelius"],
+    "difficulty": 3
+  },
+  "lumi": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Controladora de doble maza muy técnica y fuerte en Zona Restringida, Atraco y Atrapagemas tras los reajustes de 2026: sus mazas regresivas ralentizan el mapa entero con Half-Time.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies todavía en diciembre 2026; su fuerza reside en el control de ángulos al recoger las mazas desde posiciones cruzadas.",
+    "hyperchargeName": "Drum Solo",
+    "hyperchargeTip": "Añade una explosión extra a cada lado de la detonación mayor de su Súper; lánzala sobre zonas estrechas o la caja de Atraco para cubrir casi todo el carril.",
+    "build3v3": {
+      "starPower": "Half-Time",
+      "starPowerReason": "Ralentiza a los enemigos cada vez que recoges las mazas hacia ti, permitiéndote encadenar daño de vuelta y frenar avances de tanques en Balón Brawl o Zona Restringida.",
+      "gadget": "Grim And Frostbitten",
+      "gadgetReason": "Crea un campo de hielo deslizante alrededor de las mazas que complica muchísimo esquivar tu Súper o el regreso de las estrellas.",
+      "gearsPrimary": ["Daño", "Salud"],
+      "gearsSituational": ["Escudo", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Zona Restringida de daño continuo",
+      "starPower": "42% Burnt",
+      "gadget": "Hit The Lights",
+      "reason": "Tanto Hit The Lights como 42% Burnt añaden áreas de quemadura continua sobre objetivos estáticos o cajas fuertes."
+    },
+    "howToPlay": [
+      "Lanza tus dos mazas formando un triángulo con tu posición antes de recuperarlas: así el camino de vuelta barre a varios rivales y aplica Half-Time.",
+      "Mantén las mazas en el suelo cerrando pasillos estrechos durante 1-2s para obligar al rival a rodearlas.",
+      "Tu Súper enraíza/inmoviliza brevemente en la tercera explosión grande: calcula la distancia para clavar el círculo final sobre tanques rápidos.",
+      "Con 5800 PS base tras los nerfs de vida de 2025/2026, evita duelos abiertos contra snipers largos (Piper, Mandy, Belle)."
+    ],
+    "bestModes": ["Hot Zone", "Gem Grab", "Heist"],
+    "bestMaps": ["Dueling Beetles", "Ring Of Fire", "Hard Rock Mine", "Pit Stop", "Undermine"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Cavern Churn"],
+    "strongAgainst": ["Frank", "Bibi", "8-Bit", "Pam", "Hank"],
+    "weakAgainst": ["Mandy", "Piper", "Kenji", "Mortis", "Brock"],
+    "difficulty": 4
+  },
+  "max": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Con su set completo de Buffies de junio 2026 (rasgo de carga al moverse, extensión de Súper y estela de velocidad en Phase Shifter), Max se mantiene en Tier B pese al nerf posterior a su Hyper Buffie y cooldown de Gadgets.",
+    "hasBuffies": true,
+    "buffiesSummary": "Buffies jun 2026 (ajustados jul/nov 2026): Phase Shifter extiende invulnerabilidad a 1.2s y deja estela +10% vel. aliada; Sneaky Sneakers permite regreso en 2s; Super Charged alarga la Súper al acertar y da escudo 3s a aliados; Unlimited Energy recarga Súper extra.",
+    "hyperchargeName": "Unlimited Energy",
+    "hyperchargeTip": "Suelta bebidas energéticas para todo el equipo que cargan un 25% de Súper al instante (y con Buffie carga extra por impacto); úsala al iniciar una rotación decisiva en Balón Brawl o Atrapagemas.",
+    "build3v3": {
+      "starPower": "Super Charged",
+      "starPowerReason": "Tras el rework de 2026 alarga la duración de tu Súper cada vez que aciertas un básico y, con su Buffie, otorga un escudo temporal a tus aliados acelerados.",
+      "gadget": "Phase Shifter",
+      "gadgetReason": "El dash con invulnerabilidad (1.2s con Buffie + estela de velocidad aliada) sigue siendo el estándar absoluto para esquivar ganchos, Súpers y rematar.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Velocidad", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Contra tanques de alto HP",
+      "starPower": "Run N Gun",
+      "gadget": "Phase Shifter",
+      "reason": "Run N Gun recarga munición por distancia recorrida para mantener ráfagas infinitas contra cajas fuertes o tanques lentos."
+    },
+    "howToPlay": [
+      "Muévete constantemente aunque estés cubierto tras un muro: tu rasgo pasivo carga la Súper simplemente desplazándote.",
+      "No gastes la Súper solo para ti; espera a juntarte con tus dos compañeros para lanzar un push coordinado con velocidad y escudo Buffie.",
+      "Usa Phase Shifter de forma reactiva para cruzar a través de ataques letales (gancho de Gene, Súper de Mandy, bombas de Tick).",
+      "Aprovecha tus 4 ranuras de munición con recarga rapidísima para presionar sin dejar respirar a tiradores con recarga lenta."
+    ],
+    "bestModes": ["Brawl Ball", "Gem Grab", "Hot Zone"],
+    "bestMaps": ["Center Stage", "Backyard Bowl", "Hard Rock Mine", "Dueling Beetles", "Parallel Plays"],
+    "avoidMaps": ["Cavern Churn", "Pit Stop", "Snake Pit"],
+    "strongAgainst": ["Gene", "Bo", "Squeak", "Dynamike", "Grom"],
+    "weakAgainst": ["Stu", "Amber", "Sandy", "Pam", "Crow"],
+    "difficulty": 3
+  },
+  "mico": {
+    "tier3v3": "C",
+    "tierSolo": "B",
+    "metaVerdict": "Asesino puramente situacional de último pick en Ranked para castigar composiciones de lanzadores o snipers sin defensa cercana. Sufre muchísimo por su recarga lentísima de 2.4s si el rival sobrevive a sus 3 saltos.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies asignados todavía en diciembre 2026; depende por completo de entrar en el momento exacto con Monkey Business.",
+    "hyperchargeName": "Sound Check",
+    "hyperchargeTip": "Aturde 1.5s alrededor al caer de tu Súper; activa la Hipercarga justo ANTES de despegar con el micrófono para no desperdiciar segundos volando.",
+    "build3v3": {
+      "starPower": "Monkey Business",
+      "starPowerReason": "Roba munición al rival cada 5s con tu primer salto, impidiendo que francotiradores o escopeteros te devuelvan el golpe mientras rebotas encima.",
+      "gadget": "Presto",
+      "gadgetReason": "Alarga un 34% el siguiente salto para cerrar brechas imposibles contra Mandy, Piper o Tick sin gastar dos cargas de ataque.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Carga Gadget", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco / Supervivencia (cajas y cajas fuertes)",
+      "starPower": "Record Smash",
+      "gadget": "Clipping Scream",
+      "reason": "Record Smash duplica el daño (+100%) contra objetivos que no sean brawlers (caja de Atraco, cajas de fuerza, torretas)."
+    },
+    "howToPlay": [
+      "Nunca inicies una pelea con menos de 3 saltos listos y espera a tener la barra naranja de Monkey Business cargada.",
+      "Aprende a calcular los tiempos de caída rivales: usa tus saltos en el aire para esquivar básicos lentos de Dynamike, Grom, Piper o Frank.",
+      "Si el objetivo sobrevive tras 2 saltos, usa el 3º salto para ESCAPAR detrás de un muro, nunca te quedes sin munición pegado a él.",
+      "Evita elegirlo pronto en Draft: si el rival responde con Bull, Shelly, Stu, R-T o Hank no podrás tocar a nadie."
+    ],
+    "bestModes": ["Knockout", "Bounty", "Heist"],
+    "bestMaps": ["Belles Rock", "Layer Cake", "Flaring Phoenix", "Hot Potato", "Rockwall Brawl"],
+    "avoidMaps": ["Shooting Star", "Center Stage", "Ring Of Fire"],
+    "strongAgainst": ["Grom", "Tick", "Sprout", "Dynamike", "Mandy"],
+    "weakAgainst": ["Bull", "R-T", "Shelly", "Stu", "Hank"],
+    "difficulty": 4
+  },
+  "mina": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Luchadora de combo rítmico con ~52% de winrate competitivo en mapas con muros de Balón Brawl y Atrapagemas. Su tercer golpe en ráfaga de 3600 + dash y el huracán con raíz controlan muy bien objetivos agrupados.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies todavía; su valor competitivo recae en el tercer golpe curativo de Capoeira Combo y la defensa de Windmill.",
+    "hyperchargeName": "Triplecane",
+    "hyperchargeTip": "Dispara tres huracanes en cono que rebotan en paredes; lánzalos en diagonal en Balón Brawl o pasillos estrechos para levantar y encerrar a todo el equipo enemigo.",
+    "build3v3": {
+      "starPower": "Zum Zum Zum",
+      "starPowerReason": "El tercer ataque de viento del combo te cura el 50% del daño infligido, dándote un sustain enorme para quedarte peleando por el carril sin retroceder.",
+      "gadget": "Windmill",
+      "gadgetReason": "Levanta un muro de viento circular que bloquea proyectiles durante 1.5s, anulando Hipercargas rivales y protegiéndote mientras preparas el tercer golpe.",
+      "gearsPrimary": ["Daño", "Salud"],
+      "gearsSituational": ["Velocidad", "Escudo"]
+    },
+    "buildAlt": {
+      "modeLabel": "Balón Brawl / Combo agresivo de doble Súper",
+      "starPower": "Blown Away",
+      "gadget": "Capo-What?",
+      "reason": "Blown Away inmoviliza (root) 1.5s tras la Súper y Capo-What? recarga la Súper al instante al golpear para encadenar dos huracanes seguidos."
+    },
+    "howToPlay": [
+      "Gestiona la cadencia de 3 fases de Capoeira Combo: usa la sandalia larga (8 casillas) para pokear y guarda el tercer ataque de viento (3600 daño + dash) para rematar o reposicionar.",
+      "Activa Windmill cuando cruces una zona abierta ante tiradores o para defender tu portería de pases y tiros en Balón Brawl.",
+      "El dash del tercer golpe ocurre automáticamente en la dirección hacia la que caminas: aprovecha eso para entrar detrás de muros o esquivar justo al soltarlo.",
+      "Recuerda que cada paso del combo tiene un rango distinto (8 → 6 → 4.67): acércate progresivamente conforme avanzas en la secuencia."
+    ],
+    "bestModes": ["Brawl Ball", "Gem Grab", "Hot Zone"],
+    "bestMaps": ["Center Stage", "Sneaky Fields", "Hard Rock Mine", "Dueling Beetles", "Triple Dribble"],
+    "avoidMaps": ["Shooting Star", "Out In The Open", "Bridge Too Far"],
+    "strongAgainst": ["Frank", "Bibi", "Piper", "Colette", "Brock"],
+    "weakAgainst": ["Mandy", "Crow", "Lou", "Juju", "Stu"],
+    "difficulty": 4
+  },
+  "mr-p": {
+    "tier3v3": "A",
+    "tierSolo": "C",
+    "metaVerdict": "Explotó hasta el Tier A en noviembre-diciembre 2026 tras recibir su set de Buffies (Snowtel) y mejoras de vida a su base y porteros, manteniendo uno de los mejores winrates en Ranked pese al ajuste posterior a Porter Reinforcements.",
+    "hasBuffies": true,
+    "buffiesSummary": "Buffies nov 2026 (ajustados nov 11): Service Bell da escudo de 2140 a Mr. P y al portero sin límite de rango; Porter Reinforcements invoca 1 portero extra por rival golpeado; Handle With Care explota 2 veces; Revolving Door permite curar porteros; Super Porters! Assemble! rebota maletas 3 veces hacia atrás.",
+    "hyperchargeName": "Super Porters! Assemble!",
+    "hyperchargeTip": "Saca hasta 2 súper-porteros veloces de 4000 PS y, con su Buffie, tus maletas rebotan hasta 3 veces hacia atrás explotando múltiples veces para saturar el mapa.",
+    "build3v3": {
+      "starPower": "Handle With Care",
+      "starPowerReason": "Aumenta +40% el daño tras rebote cada 4s y, con Buffie, desencadena una segunda explosión retardada que castiga muchísimo detrás de muros y en Hipercarga.",
+      "gadget": "Service Bell",
+      "gadgetReason": "Sin límite de rango desde noviembre y con Buffie añade un escudo de 2140 PS tanto al portero como a Mr. P, permitiéndote usarlo incluso sin porteros en campo.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Salud", "Velocidad"]
+    },
+    "buildAlt": {
+      "modeLabel": "Noqueo / Contra snipers de un disparo",
+      "starPower": "Revolving Door",
+      "gadget": "Porter Reinforcements",
+      "reason": "Contra Piper, Mandy, Nani o Bea, llenar el carril con múltiples mini-porteros Buffie y porteros reforzados curables agota por completo su munición."
+    },
+    "howToPlay": [
+      "Coloca la estación de porteros siempre detrás de un muro seguro donde no puedan romperla lanzadores ni rompe-muros rápido.",
+      "Dispara al borde máximo del alcance o contra paredes de 1 casilla de grosor para golpear por encima y aprovechar la doble explosión de Handle With Care Buffie.",
+      "Tras el nerf del 11 de noviembre a Porter Reinforcements (cuesta 1 bala y 26s de CD), Service Bell te da mucha más consistencia defensiva y escudo en 1v1.",
+      "Evita sacarlo temprano frente a daño perforante en área (Carl, Penny, Amber, Mortis) que limpia tus porteros con facilidad."
+    ],
+    "bestModes": ["Bounty", "Knockout", "Gem Grab"],
+    "bestMaps": ["Layer Cake", "Belles Rock", "Out In The Open", "Hard Rock Mine", "Dry Season"],
+    "avoidMaps": ["Cavern Churn", "Pit Stop", "Snake Pit"],
+    "strongAgainst": ["Piper", "Nani", "Bea", "Gene", "Angelo"],
+    "weakAgainst": ["Mortis", "Carl", "Amber", "Kenji", "Penny"],
+    "difficulty": 2
+  },
+  "najia": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Controladora de veneno técnico muy molesta tras el aumento de rango y veneno acumulable de 2026: cada vasija permite redirigir su serpiente en pleno vuelo para doblar esquinas y castigar a tanques.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies asignados todavía; su techo de habilidad está en dirigir manualmente la segunda serpiente mientras presionas con veneno porcentual.",
+    "hyperchargeName": "Twin Snakes",
+    "hyperchargeTip": "Lanza 6 serpientes perseguidoras que además dejan estela de veneno detrás; úsala sobre Zona Restringida o pasillos para denegar cualquier avance durante segundos.",
+    "build3v3": {
+      "starPower": "Venomous",
+      "starPowerReason": "Escala el veneno según la vida actual del rival (incluidas las serpientes de la Súper tras el parche 2026), derritiendo tanques de más de 10.000 PS.",
+      "gadget": "Poison Puddles",
+      "gadgetReason": "Los rivales envenenados dejan charcos tóxicos bajo sus pies (+3.5% de winrate respecto al otro gadget), rompiendo formaciones juntas en Zona Restringida o Balón Brawl.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Salud", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Noqueo / Supervivencia defensivo",
+      "starPower": "Poisonous Protector",
+      "gadget": "Najia Jar",
+      "reason": "Najia Jar te esconde dentro de una vasija para aguantar bursts y empuja al romperse, mientras Poisonous Protector genera serpientes tras bajas."
+    },
+    "howToPlay": [
+      "Recuerda el control dual del ataque: la vasija perfora en línea recta y, mientras vuela, puedes soltar la serpiente en otra dirección para golpear detrás de muros.",
+      "El veneno de las serpientes es acumulable: encadena dos impactos seguidos sobre el mismo objetivo y activa Poison Puddles para llenar su ruta de charcos.",
+      "Tras los cambios de 2026, la segunda serpiente ya no autoapunta a escondidos en arbustos: apunta manualmente hacia esquinas o hierba sospechosa.",
+      "Evita peleas pegadas contra asesinos instantáneos (Edgar, Buzz, Mortis) porque tus serpientes tardan en hacer efecto."
+    ],
+    "bestModes": ["Hot Zone", "Gem Grab", "Brawl Ball"],
+    "bestMaps": ["Dueling Beetles", "Ring Of Fire", "Hard Rock Mine", "Parallel Plays", "Center Stage"],
+    "avoidMaps": ["Shooting Star", "Cavern Churn", "Bridge Too Far"],
+    "strongAgainst": ["Frank", "Hank", "El Primo", "Buster", "8-Bit"],
+    "weakAgainst": ["Mortis", "Kenji", "Mandy", "Piper", "Edgar"],
+    "difficulty": 4
+  },
+  "ollie": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Tanque disruptor muy popular en Ranked por su hipnosis en área de 2.5 segundos que impide atacar y arrastra rivales hacia ti. Con Ain't No Half-Supering y Regulate resulta clave para iniciar teamfights en Balón Brawl y Atrapagemas.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies todavía en diciembre 2026; su poder recae en encadenar hipnosis de Regulate + Hypnotize sin que el rival pueda responder.",
+    "hyperchargeName": "Ain't No Half-Supering",
+    "hyperchargeTip": "Aumenta distancia, velocidad y radio de la explosión hipnótica y ya NO te consume munición al cargarla: salta con tus 3 balas enteras para asegurar la baja.",
+    "build3v3": {
+      "starPower": "Renegade",
+      "starPowerReason": "Ganas un escudo decaying de 3000 PS tras cada dash de Súper, permitiéndote sobrevivir al foco de todo el equipo enemigo mientras hipnotizas.",
+      "gadget": "Regulate",
+      "gadgetReason": "Salto en hoverboard que cruza muros cortos e hipnotiza 1s al caer: excelente para iniciar, cortar Súpers o rematar antes de usar Hypnotize.",
+      "gearsPrimary": ["Salud", "Daño"],
+      "gearsSituational": ["Velocidad", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Mapas con muchos muros (Sneaky Fields / Pit Stop)",
+      "starPower": "Kick Push",
+      "gadget": "All Eyez On Me",
+      "reason": "Kick Push aporta +20% de velocidad permanente pegado a muros y All Eyez On Me hipnotiza a distancia con el siguiente básico."
+    },
+    "howToPlay": [
+      "Usa Regulate primero para saltar muros o acercarte al objetivo e hipnotizarlo 1s, y acto seguido pulsa Hypnotize para asegurar la hipnosis larga de 2.5s.",
+      "Mientras dura el sonido de carga de Hypnotize antes de la explosión, mantente cubierto o activa el escudo al dash para no morir a mitad de animación.",
+      "Durante la hipnosis de 2.5s, los enemigos caminan hacia ti sin poder disparar ni usar Gadgets: lleva al portador de gemas hacia tus compañeros.",
+      "Recuerda que su daño base es moderado (1800 por onda); juega siempre cerca de tu equipo para que rematen a los objetivos hipnotizados."
+    ],
+    "bestModes": ["Brawl Ball", "Gem Grab", "Hot Zone"],
+    "bestMaps": ["Center Stage", "Sneaky Fields", "Hard Rock Mine", "Double Swoosh", "Parallel Plays"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Safe Zone"],
+    "strongAgainst": ["Piper", "Mortis", "Mandy", "Tick", "Byron"],
+    "weakAgainst": ["Colette", "Griff", "Lou", "Frank", "Bea"],
+    "difficulty": 3
+  },
+  "otis": {
+    "tier3v3": "B",
+    "tierSolo": "B",
+    "metaVerdict": "Uno de los anti-aggro y anti-hipercarga más fiables de todo Ranked (~51% de winrate competitivo). Silenciar 4 segundos a un tanque o asesino con Buffies lo deja completamente inútil.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies asignados todavía; su silencio + aturdimiento en Silent Stunner sigue frenando en seco a cualquier brawler de asalto.",
+    "hyperchargeName": "Silent Stunner",
+    "hyperchargeTip": "Aturde 1.5s ANTES de aplicar el silencio de 3-4s; úsala sobre cualquier asesino o tanque hiper-cargado (Kenji, Mortis, Frank, Edgar) para anular su jugada entera.",
+    "build3v3": {
+      "starPower": "Ink Refills",
+      "starPowerReason": "Obligatoria en el 95% de partidas: pasa de 3 a 4 gotas por ataque (+33% daño y carga de Súper muchísimo más rápida).",
+      "gadget": "Phat Splatter",
+      "gadgetReason": "Deja un charco dañino enorme bajo el objetivo silenciado para asegurar el remate y cortar el paso en zonas estrechas.",
+      "gearsPrimary": ["Daño", "Carga Súper"],
+      "gearsSituational": ["Salud", "Escudo"]
+    },
+    "buildAlt": {
+      "modeLabel": "Noqueo / Control de arbustos y objetivos",
+      "starPower": "Stencil Glue",
+      "gadget": "Dormant Star",
+      "reason": "En duelos largos donde priorizas un silencio de 4s o trampear esquinas de arbustos con Dormant Star."
+    },
+    "howToPlay": [
+      "Nunca inicies una pelea cuerpo a cuerpo sin tu Súper cargada; con Ink Refills + Gear de Carga Súper la consigues en apenas 3 descargas limpias.",
+      "Guarda Silent Seabed exclusivamente como respuesta defensiva si hay un Mortis, Kenji, Edgar, Buzz o Frank esperando entrar.",
+      "Combina Phat Splatter justo antes de lanzar la Súper sobre enemigos agrupados o en Zona Restringida para maximizar el daño en área.",
+      "Aprende a moverte lateralmente al disparar Ink Refills: puedes concentrar las 4 gotas en una línea o abanicarlas para barrer todo un pasillo."
+    ],
+    "bestModes": ["Brawl Ball", "Gem Grab", "Hot Zone"],
+    "bestMaps": ["Center Stage", "Hard Rock Mine", "Dueling Beetles", "Ring Of Fire", "Double Swoosh"],
+    "avoidMaps": ["Shooting Star", "Cavern Churn", "Bridge Too Far"],
+    "strongAgainst": ["Mortis", "Kenji", "Edgar", "Frank", "Fang"],
+    "weakAgainst": ["Mandy", "Piper", "Mr. P", "Sprout", "Belle"],
+    "difficulty": 2
+  },
+  "r-t": {
+    "tier3v3": "A",
+    "tierSolo": "B",
+    "metaVerdict": "Uno de los brawlers más dominantes del meta de diciembre 2026 (~62.9% de winrate en ciertos modos/mapas y presencia constante en Ranked). Combina alcance de francotirador sobre el agua con la mejor defensa anti-asesinos del juego al partirse en dos.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies asignados todavía; su combinación de marca de daño, flotar sobre agua y 360-Degree Surveillance lo mantienen en Tier A.",
+    "hyperchargeName": "360-Degree Surveillance",
+    "hyperchargeTip": "Crea anillos láser dañinos alrededor tanto de R-T como de sus piernas al dividirse; usa Out Of Line + Hipercarga cuando un tanque o asesino intente rushear tu posición o la caja de Atraco.",
+    "build3v3": {
+      "starPower": "Recording",
+      "starPowerReason": "Añade un 20% adicional de reducción de daño (49% en total con la Súper) mientras estás dividido, permitiéndote sobrevivir a combos completos de asesinos y tanques.",
+      "gadget": "Out Of Line",
+      "gadgetReason": "Carga al instante tu Súper en 1 clic: convierte cualquier salto de Mortis, Edgar, Lily o Mico en su propia muerte al partirte al instante en dos.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Salud", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Caza Estelar / Noqueo puro a larga distancia",
+      "starPower": "Quick Maths",
+      "gadget": "Hacks",
+      "reason": "Contra equipos sin asesinos cuerpo a cuerpo, Quick Maths alarga las marcas 3s más y Hacks detona marcas a distancia tras esquinas para remates garantizados."
+    },
+    "howToPlay": [
+      "Explota su rasgo Overwater en Safe Zone, Bridge Too Far o Flowing Springs para mantener líneas de tiro seguras desde el agua.",
+      "En forma completa dispara con calma: aunque el proyectil es finito (0.33), viaja rapidísimo (4500) y la marca multiplica el siguiente disparo tuyo o de tus aliados.",
+      "Guarda siempre Out Of Line si ves un asesino esperando flanquear; cuando salte sobre ti, activa Gadget + Súper para deshacerlo a pulsos dobles de 2480+ de daño.",
+      "No dejes tus piernas olvidadas en medio de un pasillo abierto donde el rival pueda farmear Súper gratis pegándoles a distancia."
+    ],
+    "bestModes": ["Knockout", "Bounty", "Heist"],
+    "bestMaps": ["Shooting Star", "Out In The Open", "Safe Zone", "Belles Rock", "Flowing Springs"],
+    "avoidMaps": ["Cavern Churn", "Snake Pit", "Sneaky Fields"],
+    "strongAgainst": ["Edgar", "Mortis", "Mico", "Piper", "Angelo"],
+    "weakAgainst": ["Mr. P", "Charlie", "Grom", "Sprout", "Nani"],
+    "difficulty": 3
+  },
+  "ruffs": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Soporte de utilidad infravalorado en Ranked que brilla en mapas con muros rebotando láseres y regalando Hipercargas instantáneas a sus compañeros con The Goodest Boy.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies hasta diciembre 2026; su valor competitivo se dispara cuando acompaña a carries con Hipercargas decisivas.",
+    "hyperchargeName": "The Goodest Boy",
+    "hyperchargeTip": "La placa de mejora recarga el 100% de la Hipercarga al instante al compañero que la recoja; dásela a un carry letal (Mortis, Frank, Mandy, Amber) en mitad de la partida.",
+    "build3v3": {
+      "starPower": "Air Superiority",
+      "starPowerReason": "Aumenta +120% el daño del bombardeo y destruye muros, permitiéndote abrir el mapa en Balón Brawl o quitarle cobertura a lanzadores.",
+      "gadget": "Take Cover",
+      "gadgetReason": "Despliega tres sacos de arena frente a ti para bloquear disparos únicos de Piper, Bea, Mandy, Nani o Gene en duelos de carril.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Salud", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Noqueo / Caza Estelar pasiva",
+      "starPower": "Field Promotion",
+      "gadget": "Air Support",
+      "reason": "En mapas donde no conviene romper tus propios muros, Field Promotion escala +40 PS máximos por segundo a tus aliados mientras esperáis el cierre."
+    },
+    "howToPlay": [
+      "Usa los muros laterales como trampolín: tus láseres ganan alcance extra tras cada rebote y pueden limpiar esquinas sin exponerte.",
+      "Deja la mejora de Supply Drop en tu base o detrás de un muro seguro; recogerla suma +20% de daño y +700 PS hasta que el aliado muera.",
+      "Con The Goodest Boy no te comas tú mismo la placa si un compañero con mejor Hipercarga está vivo y listo para pelear.",
+      "Planta Take Cover justo delante de ti cuando un francotirador intente abrirte línea y avanza cubierto por los sacos."
+    ],
+    "bestModes": ["Gem Grab", "Brawl Ball", "Knockout"],
+    "bestMaps": ["Hard Rock Mine", "Center Stage", "Belles Rock", "Goldarm Gulch", "Triple Dribble"],
+    "avoidMaps": ["Cavern Churn", "Shooting Star", "Hot Potato"],
+    "strongAgainst": ["Piper", "Bea", "Tick", "Belle", "Grom"],
+    "weakAgainst": ["Mortis", "Kenji", "Hank", "Frank", "Vince"],
+    "difficulty": 3
+  },
+  "sprout": {
+    "tier3v3": "B",
+    "tierSolo": "D",
+    "metaVerdict": "Lanzador de control estratégico letal en Noqueo, Caza Estelar y Atrapagemas cuando entra como 5º o 6º pick. Sus setos siguen bloqueando carriles enteros y ahora hacen daño continuo con Thorns.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies todavía en diciembre 2026; brilla como counter de snipers y lanzadores en mapas con muros estrechos.",
+    "hyperchargeName": "Thorns",
+    "hyperchargeTip": "El seto inflige 500 de daño por segundo a cualquier rival cercano durante toda su duración; lánzalo sobre enemigos atrapados en esquinas o cerrando el paso de salida en Balón Brawl/Zona Restringida.",
+    "build3v3": {
+      "starPower": "Photosynthesis",
+      "starPowerReason": "Otorga un escudo permanente de 30% de reducción de daño al pisar arbustos (+3s al salir), imprescindible para sobrevivir a duelos largos en Noqueo.",
+      "gadget": "Transplant",
+      "gadgetReason": "Destruye tu seto activo y te recarga la Súper al 100%, permitiendo recolocar dos muros seguidos o frenar un push en Balón Brawl al instante.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Salud", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Mapas sin arbustos / Poke abierto",
+      "starPower": "Overgrowth",
+      "gadget": "Garden Mulcher",
+      "reason": "Overgrowth amplía el radio de explosión cada 5s para castigar a tiradores sin hierba cerca, aunque Photosynthesis suele ser mejor en mapas competitivos."
+    },
+    "howToPlay": [
+      "Nunca saques Sprout temprano en Draft: si el rival tiene rompe-muros o asesinos saltadores (Mico, Edgar, Kenji, Mortis) te dejarán sin juego.",
+      "Rebota las bombas en las paredes para alargar muchísimo tu alcance real y acertar a tiradores que se crean seguros fuera de rango.",
+      "Usa Transplant en el momento justo: primero coloca el seto para bloquear un gol o dividir al equipo rival y, cuando vayan a rodearlo, destrúyelo y pon otro delante.",
+      "Cierra los pasillos estrechos de Belles Rock o Goldarm Gulch para encerrar a un rival separado de sus compañeros."
+    ],
+    "bestModes": ["Knockout", "Bounty", "Gem Grab"],
+    "bestMaps": ["Belles Rock", "Goldarm Gulch", "Flaring Phoenix", "Hard Rock Mine", "Layer Cake"],
+    "avoidMaps": ["Cavern Churn", "Sneaky Fields", "Pit Stop"],
+    "strongAgainst": ["Piper", "Mandy", "Tick", "Belle", "Byron"],
+    "weakAgainst": ["Mico", "Mortis", "Kenji", "Edgar", "Brock"],
+    "difficulty": 4
+  },
+  "squeak": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Controlador muy molesto en Zona Restringida y Atrapagemas gracias a la combinación de Residue + Windup. Pese a su recarga lenta (2.1s), sus bombas pegajosas cierran carriles y revelan arbustos enteros.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies implementados todavía; su fuerza competitiva está en el control de zona de Residue y el alcance doble de Windup.",
+    "hyperchargeName": "Bouncy Blob",
+    "hyperchargeTip": "Las 6 bombas secundarias de Big Blob vuelven a rebotar y dividirse en otra oleada (12 bombas en área gigante); lánzala en Zona Restringida o pasillos para borrar equipos enteros.",
+    "build3v3": {
+      "starPower": "Chain Reaction",
+      "starPowerReason": "Suma +15% de daño por cada enemigo dentro de la explosión (incluido el objetivo pegado), convirtiendo sus bombas en ráfagas muy dolorosas en Zona Restringida.",
+      "gadget": "Windup",
+      "gadgetReason": "Duplica el rango (15.33 casillas) y sube +50% el daño de la siguiente bomba con solo 14s de cooldown, letal para rematar en Noqueo o presionar snipers.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Carga Gadget", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Atrapagemas / Control de arbustos y pasillos",
+      "starPower": "Super Sticky",
+      "gadget": "Residue",
+      "reason": "Residue crea una zona que ralentiza y revela arbustos/invisibles durante 6s para cortar rotaciones, y Super Sticky ralentiza 4s con la Súper."
+    },
+    "howToPlay": [
+      "Pega bombas en las esquinas de las paredes en lugar de intentar siempre el impacto directo: el radio explosivo atraviesa esquinas y obliga a retroceder al enemigo.",
+      "Alterna Windup cada 14s para amenazar líneas largas de Noqueo o castigar con más de 3400 de daño al rival tocado.",
+      "Con Residue, sella los cuellos de botella de Zona Restringida o protege a tus tiradores dejando el charco delante de su avance.",
+      "Debido a tu recarga lenta (2.1s), no gastes tus 3 balas a la vez o un asesino (Mortis, Kenji, Max) aprovechará para entrar sin oposición."
+    ],
+    "bestModes": ["Hot Zone", "Gem Grab", "Bounty"],
+    "bestMaps": ["Dueling Beetles", "Ring Of Fire", "Parallel Plays", "Hard Rock Mine", "Layer Cake"],
+    "avoidMaps": ["Cavern Churn", "Shooting Star", "Sneaky Fields"],
+    "strongAgainst": ["8-Bit", "Pam", "Bo", "Tick", "Jessie"],
+    "weakAgainst": ["Mortis", "Kenji", "Max", "Stu", "Edgar"],
+    "difficulty": 2
+  },
+  "starr-nova": {
+    "tier3v3": "A",
+    "tierSolo": "A",
+    "metaVerdict": "Una de las asesinas híbridas más fuertes y populares de diciembre 2026 (top winrate en trofeos y sólido pick en Ranked). Combina doble destello perforante a distancia con una forma de espada con robo de vida, teleports e invulnerabilidad en Hipercarga.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies asignados todavía; su doble forma y su Hipercarga con munición ilimitada la mantienen en el Tier A.",
+    "hyperchargeName": "Starr Nova: The Hypercharge",
+    "hyperchargeTip": "Te vuelves invulnerable durante el dash de transformación y obtienes MUNICIÓN ILIMITADA en tu forma de espada; entra sobre el equipo entero enemigo spameando espadazos mientras te curas.",
+    "build3v3": {
+      "starPower": "Power Level Maximum",
+      "starPowerReason": "Aumenta el daño de tu forma de espada tras acertar un objetivo, disparando tu capacidad para hacer teamwipes cuerpo a cuerpo nada más transformarte.",
+      "gadget": "Shining Starr Of Friendship And Justice",
+      "gadgetReason": "Lanza un proyectil que daña enemigos / cura aliados y te permite volver a pulsar para teletransportarte al instante: movilidad y sorpresa letal para entrar o salir.",
+      "gearsPrimary": ["Daño", "Salud"],
+      "gearsSituational": ["Velocidad", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Mapas con muros cerrados / Balón Brawl en equipo",
+      "starPower": "Mystical Starr Technique",
+      "gadget": "Floaty Time",
+      "reason": "Floaty Time coloca un cristal que permite a todo tu equipo volar sobre muros y agua, y Mystical Starr Technique cura aliados con tu ataque base."
+    },
+    "howToPlay": [
+      "En forma normal aprovecha tu velocidad Muy Rápida y los dos destellos perforantes para pokear, cargar Súper y pasar a través de invocaciones.",
+      "Cuando veas un hueco, lanza Shining Starr Of Friendship And Justice hacia la retaguardia rival, teletranspórtate y encadena tu Súper de dash para transformarte.",
+      "En forma de espada cada tajo en arco te cura al golpear enemigos: pelea agresivo si hay dos rivales juntos para sostenerte con el robo de vida.",
+      "No lances tu transformación a lo loco contra anti-aggro duros (Otis, Shelly, Charlie, Gale) si aún tienen su Súper o empuje listo."
+    ],
+    "bestModes": ["Brawl Ball", "Gem Grab", "Knockout"],
+    "bestMaps": ["Center Stage", "Hard Rock Mine", "Double Swoosh", "Belles Rock", "Dueling Beetles"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Safe Zone"],
+    "strongAgainst": ["Tick", "Grom", "Piper", "Mr. P", "Mandy"],
+    "weakAgainst": ["Otis", "Charlie", "Shelly", "Gale", "Hank"],
+    "difficulty": 4
+  },
+  "tara": {
+    "tier3v3": "B",
+    "tierSolo": "B",
+    "metaVerdict": "Especialista en mapas de arbustos de Atrapagemas y Balón Brawl (Double Swoosh, Snake Pit, Sneaky Fields). Su agujero negro ampliado con Supermassive y los 3 clones de Support From Beyond siguen siendo decisivos.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies asignados todavía en diciembre 2026; depende de cargar Súper con cartas perforantes y ganar partidas con un pull múltiple.",
+    "hyperchargeName": "Supermassive",
+    "hyperchargeTip": "Amplía drásticamente el radio de atracción del agujero negro; esconde tus pasos en arbustos y úsala cuando 2-3 rivales crucen el centro para sellar una remontada al instante.",
+    "build3v3": {
+      "starPower": "Healing Shade",
+      "starPowerReason": "La sombra curativa detrás de un muro da sustain constante a todo el equipo mientras presiona o fuerza que el rival desperdicie ataques para romperla.",
+      "gadget": "Support From Beyond",
+      "gadgetReason": "Invoca 3 sombras que persiguen enemigos, bloquean tiros de francotiradores (Piper, Bea, Nani, Gene) y revelan cualquier brawler escondido en arbustos.",
+      "gearsPrimary": ["Velocidad", "Daño"],
+      "gearsSituational": ["Visión", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Snake Pit / Doble tanque sin snipers únicos",
+      "starPower": "Black Portal",
+      "gadget": "Psychic Enhancer",
+      "reason": "Psychic Enhancer revela todos los arbustos e invisibles (Leon, Sandy, Kit, Alli) al equipo durante 4s y Black Portal presiona con daño extra."
+    },
+    "howToPlay": [
+      "Tus cartas perforan objetivos: en Atrapagemas y Balón Brawl alíneate para golpear varios enemigos o torretas a la vez y cargar el agujero negro rapidísimo.",
+      "No lances la Súper a un solo enemigo salvo que lleve las 10 gemas o esté a punto de marcar: el valor real de Tara es amenazar con un pull de 2-3 rivales.",
+      "Usa Support From Beyond para entrar con seguridad contra tiradores de un solo proyectil haciendo que tus sombras absorban su munición.",
+      "Cuidado con brawlers de salpicadura o perforación masiva (Amber, Sandy, Penny, Janet, Poco) que limpian tus sombras de un golpe."
+    ],
+    "bestModes": ["Gem Grab", "Brawl Ball", "Hot Zone"],
+    "bestMaps": ["Double Swoosh", "Snake Pit", "Sneaky Fields", "Center Stage", "Hard Rock Mine"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Out In The Open"],
+    "strongAgainst": ["Gene", "Piper", "Bea", "Nani", "Buster"],
+    "weakAgainst": ["Amber", "Sandy", "Janet", "Penny", "Bo"],
+    "difficulty": 3
+  },
+  "willow": {
+    "tier3v3": "B",
+    "tierSolo": "C",
+    "metaVerdict": "Lanzadora muy molesta en mapas con muros de Balón Brawl y Zona Restringida gracias a la invulnerabilidad total de Psychic Safety al controlar enemigos y a poder marcar autogoles con rivales hipnotizados.",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies todavía; su fuerza está en el control mental en Balón Brawl y el corte de recarga de Love Is Blind.",
+    "hyperchargeName": "Psychic Safety",
+    "hyperchargeTip": "Te vuelve completamente INMUNE al daño mientras controlas al rival con Hex (4s); lánzala en medio de una pelea sin miedo a que te maten mientras usas al enemigo para rematar a su propio equipo.",
+    "build3v3": {
+      "starPower": "Love Is Blind",
+      "starPowerReason": "Reduce la velocidad de recarga de cualquier rival envenenado por tus linternas, ahogando el intercambio de otros lanzadores y tanques.",
+      "gadget": "Dive",
+      "gadgetReason": "Te sumerge volviéndote inmune durante 2s cuando un asesino (Edgar, Mortis, Mico, Lily) salta sobre ti, salvando tu vida hasta que tu equipo te ayude.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Carga Gadget", "Salud"]
+    },
+    "buildAlt": {
+      "modeLabel": "Noqueo / Atraco / Daño instantáneo",
+      "starPower": "Obsession",
+      "gadget": "Spellbound",
+      "reason": "Spellbound detona todo el veneno de golpe (+480 extra y carga gigante de Súper) y Obsession acelera al enemigo controlado."
+    },
+    "howToPlay": [
+      "En Balón Brawl, controla al rival que lleva el balón o pásaale el balón al enemigo controlado para obligarle a caminar dentro de su propia portería.",
+      "Apunta tus linternas en zonas de paso: recuerda que aunque ahora inflige impacto inicial + veneno, la barra de veneno sigue cortando la regeneración durante segundos.",
+      "Para acertar Hex con seguridad, espera a que un tanque o asesino camine en línea recta hacia ti o esconde el tiro desde detrás de una esquina corta.",
+      "No controles a un rival a muy poca vida sin Psychic Safety activa: si muere de inmediato pierdes el control y quedas vendido."
+    ],
+    "bestModes": ["Brawl Ball", "Hot Zone", "Gem Grab"],
+    "bestMaps": ["Center Stage", "Triple Dribble", "Parallel Plays", "Dueling Beetles", "Pinball Dreams"],
+    "avoidMaps": ["Shooting Star", "Bridge Too Far", "Cavern Churn"],
+    "strongAgainst": ["Frank", "Hank", "Barley", "Dynamike", "Draco"],
+    "weakAgainst": ["Mico", "Kenji", "Mortis", "Brock", "Nani"],
+    "difficulty": 4
+  },
+  "ziggy": {
+    "tier3v3": "C",
+    "tierSolo": "D",
+    "metaVerdict": "Controlador de tormentas eléctricas con alto control de área en Zona Restringida y Atrapagemas, aunque penalizado en diciembre 2026 por el retardo de sus rayos contra asesinos veloces (por debajo del 45% winrate en esports).",
+    "hasBuffies": false,
+    "buffiesSummary": "Sin Buffies todavía en 2026; su impacto depende de acertar rayos encadenados con The Great Ziggini y guiar su tormenta gigante.",
+    "hyperchargeName": "The Grand Vortex",
+    "hyperchargeTip": "La tormenta eléctrica regresa hacia Ziggy al terminar su recorrido o tiempo, duplicando su duración efectiva (hasta 16s); lánzala en línea larga a través de Zona Restringida para barrer ida y vuelta.",
+    "build3v3": {
+      "starPower": "Thunderstruck",
+      "starPowerReason": "Ralentiza un 20% a todo brawler dañado por tu tormenta eléctrica, haciendo que permanezca mucho más tiempo atrapado dentro del área y facilitando tus rayos siguientes.",
+      "gadget": "Electric Shuffle",
+      "gadgetReason": "Lanza rayos automáticos cada segundo durante 5s sobre el enemigo más cercano SIN gastar munición, defendiendo contra dives y cargando Súper gratis.",
+      "gearsPrimary": ["Daño", "Escudo"],
+      "gearsSituational": ["Salud", "Carga Gadget"]
+    },
+    "buildAlt": {
+      "modeLabel": "Noqueo / Escape o sorpresa",
+      "starPower": "The Great Ziggini",
+      "gadget": "Now You See Me...",
+      "reason": "The Great Ziggini potencia +18% tu siguiente rayo tras acertar y Now You See Me... te teletransporta al punto de impacto para escapar o rematar."
+    },
+    "howToPlay": [
+      "Sus rayos caen en una zona concreta con ligero retardo (como un lanzador de cielo): apunta siempre por delante de hacia dónde escapa el rival.",
+      "Recuerda que Ziggy's Fantastical Storm se frena a la mitad de velocidad cuando hay un enemigo dentro: lánzala en medio de grupos para maximizar el daño continuo.",
+      "Activa Electric Shuffle en cuanto un asesino (Mortis, Edgar, Kenji) cruce la línea para castigarlo con rayos sin gastar tus cargas lentas.",
+      "Úsalo principalmente en mapas con carriles estrechos o zonas fijas (Dueling Beetles, Ring Of Fire); sufre muchísimo en campo abierto contra movilidad."
+    ],
+    "bestModes": ["Hot Zone", "Gem Grab", "Brawl Ball"],
+    "bestMaps": ["Dueling Beetles", "Ring Of Fire", "Parallel Plays", "Hard Rock Mine", "Pinball Dreams"],
+    "avoidMaps": ["Shooting Star", "Cavern Churn", "Bridge Too Far"],
+    "strongAgainst": ["8-Bit", "Pam", "Hank", "Bo", "Jessie"],
+    "weakAgainst": ["Mortis", "Kenji", "Stu", "Max", "Vince"],
+    "difficulty": 3
   }
 }
