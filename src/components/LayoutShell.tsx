@@ -14,6 +14,7 @@ interface LayoutShellProps {
   activeTab: AppTab;
   onSelectTab: (tab: AppTab) => void;
   maxedCount: number;
+  hasUnreadUpdates?: boolean;
   children: ReactNode;
 }
 
@@ -30,6 +31,7 @@ export function LayoutShell({
   activeTab,
   onSelectTab,
   maxedCount,
+  hasUnreadUpdates = false,
   children,
 }: LayoutShellProps) {
   return (
@@ -67,12 +69,13 @@ export function LayoutShell({
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
+              const showBadge = item.id === 'patches' && hasUnreadUpdates;
               return (
                 <button
                   key={item.id}
                   type="button"
                   onClick={() => onSelectTab(item.id)}
-                  className={`flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                  className={`relative flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
                     isActive
                       ? 'bg-[#F5B800] text-[#080C14]'
                       : 'text-slate-300 hover:bg-[#162033] hover:text-white'
@@ -80,6 +83,12 @@ export function LayoutShell({
                 >
                   <Icon className="h-4 w-4" />
                   <span>{item.label}</span>
+                  {showBadge && (
+                    <span
+                      className="h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[#080C14]"
+                      aria-label="Novedades sin leer"
+                    />
+                  )}
                 </button>
               );
             })}
@@ -112,22 +121,31 @@ export function LayoutShell({
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
+            const showBadge = item.id === 'patches' && hasUnreadUpdates;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-colors active:scale-95 ${
+                className={`relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-colors active:scale-95 ${
                   isActive
                     ? 'bg-[#F5B800]/15 text-[#FFD43B]'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                <Icon
-                  className={`h-[18px] w-[18px] ${
-                    isActive ? 'stroke-[2.4]' : 'stroke-[1.9]'
-                  }`}
-                />
+                <div className="relative">
+                  <Icon
+                    className={`h-[18px] w-[18px] ${
+                      isActive ? 'stroke-[2.4]' : 'stroke-[1.9]'
+                    }`}
+                  />
+                  {showBadge && (
+                    <span
+                      className="absolute -right-1.5 -top-1 h-2.5 w-2.5 rounded-full bg-rose-500 ring-2 ring-[#0B111D]"
+                      aria-label="Novedades sin leer"
+                    />
+                  )}
+                </div>
                 <span className="truncate text-[10px] font-bold leading-tight">
                   {item.shortLabel}
                 </span>

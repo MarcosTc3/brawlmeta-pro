@@ -9,6 +9,7 @@ import {
   normalizeKey,
   sanitizeMetaEntry,
   slugifyBrawler,
+  validateAutoUpdateLog,
   validateMetaDataset,
   validateMetaEntry,
   validatePatchHistory,
@@ -17,6 +18,7 @@ import {
 const ROOT = process.cwd();
 const META_PATH = path.join(ROOT, 'src', 'data', 'metaBuilds.json');
 const PATCH_PATH = path.join(ROOT, 'src', 'data', 'patchHistory.json');
+const AUTO_UPDATE_LOG_PATH = path.join(ROOT, 'src', 'data', 'autoUpdateLog.json');
 const MATCH_PATH = path.join(ROOT, 'src', 'utils', 'brawlerMatch.ts');
 
 const DEFAULT_MODEL = 'gemini-3.8-flash';
@@ -393,6 +395,210 @@ function buildNextPatchHistory(currentPatchHistory, discovery, missingBrawlers, 
   };
 }
 
+const TIER_RANK = { S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
+const SPANISH_MONTHS = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+];
+
+export function formatSpanishDate(isoDate) {
+  const match = String(isoDate ?? '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return String(isoDate || getTodayUtc());
+  const year = Number(match[1]);
+  const monthIdx = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const monthName = SPANISH_MONTHS[monthIdx];
+  if (!monthName || day < 1 || day > 31) return String(isoDate);
+  return `${day} de ${monthName} de ${year}`;
+}
+
+export function generateNextUpdateId(todayUtc, existingUpdates = []) {
+  const escaped = todayUtc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`^${escaped}-v(\\d+)$`);
+  let maxVersion = 0;
+  for (const entry of existingUpdates) {
+    if (typeof entry?.id !== 'string') continue;
+    const m = entry.id.trim().match(pattern);
+    if (m) {
+      maxVersion = Math.max(maxVersion, Number(m[1]));
+    }
+  }
+  return `${todayUtc}-v${maxVersion + 1}`;
+}
+
+export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
+  const discoveryBySlug = new Map();
+  for (const ch of discovery?.changes ?? []) {
+    if (ch?.brawler) {
+      discoveryBySlug.set(slugifyBrawler(ch.brawler), ch);
+    }
+  }
+
+  const diffChanges = [];
+
+  for (const [slug, nextEntry] of Object.entries(nextMeta)) {
+    const prevEntry = currentMeta[slug];
+    const apiBrawler = ctx?.brawlerBySlug?.get(slug);
+    const brawlerName = apiBrawler?.name ?? ctx?.brawlerNameByNorm?.get(normalizeKey(slug)) ?? slug;
+    const patchInfo = discoveryBySlug.get(slug);
+
+    if (!prevEntry) {
+      diffChanges.push({
+        brawler: brawlerName,
+        changeType: 'new_brawler',
+        detail: `Nuevo en Tier ${nextEntry.tier3v3} (${nextEntry.build3v3.starPower} + ${nextEntry.build3v3.gadget})`,
+        reason: patchInfo?.impact?.trim() || nextEntry.metaVerdict,
+      });
+      continue;
+    }
+
+    if (JSON.stringify(prevEntry) === JSON.stringify(nextEntry)) {
+      continue;
+    }
+
+    let emitted = false;
+
+    if (nextEntry.tier3v3 !== prevEntry.tier3v3) {
+      const diff = (TIER_RANK[nextEntry.tier3v3] ?? 0) - (TIER_RANK[prevEntry.tier3v3] ?? 0);
+      diffChanges.push({
+        brawler: brawlerName,
+        changeType: diff > 0 ? 'tier_up' : 'tier_down',
+        detail: `${diff > 0 ? 'Subió' : 'Bajó'} de Tier ${prevEntry.tier3v3} a Tier ${nextEntry.tier3v3} (3v3 Ranked)`,
+        reason: patchInfo?.impact?.trim() || nextEntry.metaVerdict,
+      });
+      emitted = true;
+    } else if (nextEntry.tierSolo !== prevEntry.tierSolo) {
+      const diff = (TIER_RANK[nextEntry.tierSolo] ?? 0) - (TIER_RANK[prevEntry.tierSolo] ?? 0);
+      diffChanges.push({
+        brawler: brawlerName,
+        changeType: diff > 0 ? 'tier_up' : 'tier_down',
+        detail: `${diff > 0 ? 'Subió' : 'Bajó'} de Tier ${prevEntry.tierSolo} a Tier ${nextEntry.tierSolo} (Supervivencia/Duelos)`,
+        reason: patchInfo?.impact?.trim() || nextEntry.metaVerdict,
+      });
+      emitted = true;
+    }
+
+    const buildParts = [];
+    if (prevEntry.build3v3?.starPower !== nextEntry.build3v3?.starPower) {
+      buildParts.push(`Estelar: ${prevEntry.build3v3?.starPower} → ${nextEntry.build3v3?.starPower}`);
+    }
+    if (prevEntry.build3v3?.gadget !== nextEntry.build3v3?.gadget) {
+      buildParts.push(`Gadget: ${prevEntry.build3v3?.gadget} → ${nextEntry.build3v3?.gadget}`);
+    }
+    if (
+      JSON.stringify(prevEntry.build3v3?.gearsPrimary ?? []) !==
+      JSON.stringify(nextEntry.build3v3?.gearsPrimary ?? [])
+    ) {
+      buildParts.push(`Gears: ${nextEntry.build3v3.gearsPrimary.join(' + ')}`);
+    }
+    if (
+      prevEntry.buildAlt?.starPower !== nextEntry.buildAlt?.starPower ||
+      prevEntry.buildAlt?.gadget !== nextEntry.buildAlt?.gadget
+    ) {
+      buildParts.push(
+        `Build Alt (${nextEntry.buildAlt.modeLabel}): ${nextEntry.buildAlt.starPower} + ${nextEntry.buildAlt.gadget}`
+      );
+    }
+    if (!prevEntry.hasBuffies && nextEntry.hasBuffies) {
+      buildParts.push('Estrena Buffies activos');
+    }
+
+    if (buildParts.length > 0) {
+      diffChanges.push({
+        brawler: brawlerName,
+        changeType: 'build_change',
+        detail: buildParts.join(' · '),
+        reason:
+          patchInfo?.impact?.trim() ||
+          nextEntry.build3v3?.gadgetReason ||
+          nextEntry.build3v3?.starPowerReason ||
+          nextEntry.metaVerdict,
+      });
+      emitted = true;
+    }
+
+    if (!emitted) {
+      const fallbackType =
+        patchInfo?.type === 'buff' || patchInfo?.type === 'nerf' || patchInfo?.type === 'rework'
+          ? patchInfo.type
+          : 'rework';
+      diffChanges.push({
+        brawler: brawlerName,
+        changeType: fallbackType,
+        detail:
+          patchInfo?.tierChange?.trim() && patchInfo.tierChange.trim() !== 'Ajuste Meta'
+            ? `Ajuste de balance (${patchInfo.tierChange.trim()})`
+            : `Actualización de análisis y trucos (Tier ${nextEntry.tier3v3})`,
+        reason: patchInfo?.impact?.trim() || nextEntry.metaVerdict,
+      });
+    }
+  }
+
+  return diffChanges;
+}
+
+export function buildNextAutoUpdateLog(currentLog, currentMeta, nextMeta, discovery, ctx, todayUtc) {
+  const existingUpdates = Array.isArray(currentLog?.updates) ? currentLog.updates : [];
+  const diffChanges = buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx);
+
+  if (diffChanges.length === 0) {
+    return { updates: existingUpdates };
+  }
+
+  const newBrawlersCount = diffChanges.filter((c) => c.changeType === 'new_brawler').length;
+  const tierChangesCount = diffChanges.filter(
+    (c) => c.changeType === 'tier_up' || c.changeType === 'tier_down'
+  ).length;
+  const buildChangesCount = diffChanges.filter((c) => c.changeType === 'build_change').length;
+
+  const id = generateNextUpdateId(todayUtc, existingUpdates);
+  const date = formatSpanishDate(todayUtc);
+
+  const title =
+    discovery?.hasNewPatch && typeof discovery?.seasonName === 'string' && discovery.seasonName.trim()
+      ? discovery.seasonName.trim()
+      : newBrawlersCount > 0
+        ? `Nuevo brawler + revisión automática (${date})`
+        : `Revisión automática del meta (${date})`;
+
+  const statsSummary = [
+    newBrawlersCount > 0 ? `${newBrawlersCount} brawler(s) nuevo(s)` : '',
+    tierChangesCount > 0 ? `${tierChangesCount} cambio(s) de Tier` : '',
+    buildChangesCount > 0 ? `${buildChangesCount} ajuste(s) de Build` : '',
+  ]
+    .filter(Boolean)
+    .join(', ');
+
+  const summary =
+    typeof discovery?.summary === 'string' && discovery.summary.trim() && discovery?.hasNewPatch
+      ? discovery.summary.trim()
+      : `El robot detectó ${diffChanges.length} actualización(es) competitiva(s)${
+          statsSummary ? ` (${statsSummary})` : ''
+        } tras analizar Brawlify API y el meta actual.`;
+
+  const newEntry = {
+    id,
+    date,
+    title,
+    summary,
+    changes: diffChanges,
+  };
+
+  return {
+    updates: [newEntry, ...existingUpdates].slice(0, 50),
+  };
+}
+
 function writeAtomicJson(targetPath, serializedContent) {
   JSON.parse(serializedContent);
   const tmpPath = `${targetPath}.tmp`;
@@ -405,6 +611,7 @@ async function runSelfTest() {
   console.log('=== Auto-Update Meta: Self-Test (sin API key ni escritura en disco) ===');
   const currentMeta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   const currentPatch = JSON.parse(fs.readFileSync(PATCH_PATH, 'utf8'));
+  const currentLog = JSON.parse(fs.readFileSync(AUTO_UPDATE_LOG_PATH, 'utf8'));
   const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
 
   const validGears = extractValidGears(matchSource);
@@ -413,10 +620,16 @@ async function runSelfTest() {
   const ctx = await fetchBrawlifyContext('BrawlMetaPro-SelfTest/1.0');
   const datasetCheck = validateMetaDataset(currentMeta, ctx, validGears);
   const patchCheck = validatePatchHistory(currentPatch);
+  const logCheck = validateAutoUpdateLog(currentLog, ctx);
 
-  if (datasetCheck.missingFromMeta.length > 0 || datasetCheck.errors.length > 0 || patchCheck.length > 0) {
+  if (
+    datasetCheck.missingFromMeta.length > 0 ||
+    datasetCheck.errors.length > 0 ||
+    patchCheck.length > 0 ||
+    logCheck.length > 0
+  ) {
     throw new Error(
-      `El dataset actual tiene errores: missing=${datasetCheck.missingFromMeta.length}, metaErrors=${datasetCheck.errors.length}, patchErrors=${patchCheck.length}`
+      `El dataset actual tiene errores: missing=${datasetCheck.missingFromMeta.length}, metaErrors=${datasetCheck.errors.length}, patchErrors=${patchCheck.length}, logErrors=${logCheck.length}`
     );
   }
   console.log(`Brawlify conectado OK (${ctx.brawlers.length} brawlers, 0 faltantes, 0 errores actuales).`);
@@ -468,6 +681,50 @@ async function runSelfTest() {
     throw new Error('validatePatchHistory no rechazó correctamente el caso inválido.');
   }
   console.log(`validatePatchHistory (caso inválido rechazado con ${badPatchErrors.length} errores) OK.`);
+
+  // Test autoUpdateLog helpers + validator
+  if (formatSpanishDate('2026-12-12') !== '12 de diciembre de 2026') {
+    throw new Error('formatSpanishDate devolvió un formato inesperado.');
+  }
+  if (generateNextUpdateId('2026-12-12', currentLog.updates) !== '2026-12-12-v2') {
+    throw new Error('generateNextUpdateId no incrementó versión correctamente.');
+  }
+  const simPrev = { shelly: currentMeta.shelly };
+  const simNext = {
+    shelly: {
+      ...currentMeta.shelly,
+      tier3v3: 'B',
+      build3v3: { ...currentMeta.shelly.build3v3, gadget: 'Fast Forward' },
+    },
+    surge: currentMeta.surge,
+  };
+  const simLog = buildNextAutoUpdateLog(
+    currentLog,
+    simPrev,
+    simNext,
+    { hasNewPatch: true, seasonName: 'Parche Test', summary: 'Resumen test', changes: [] },
+    ctx,
+    '2026-12-12'
+  );
+  const simLogTypes = simLog.updates[0].changes.map((c) => c.changeType);
+  if (
+    simLog.updates[0].id !== '2026-12-12-v2' ||
+    !simLogTypes.includes('new_brawler') ||
+    !simLogTypes.includes('build_change')
+  ) {
+    throw new Error(`buildNextAutoUpdateLog no generó los tipos esperados: ${simLogTypes.join(',')}`);
+  }
+  if (validateAutoUpdateLog(simLog, ctx).length > 0) {
+    throw new Error('validateAutoUpdateLog rechazó un log simulado válido.');
+  }
+  const badLogErrors = validateAutoUpdateLog(
+    { updates: [{ id: '', date: '', title: '', summary: '', changes: [{ brawler: 'FakeBrawler', changeType: 'bad', detail: '', reason: '' }] }] },
+    ctx
+  );
+  if (badLogErrors.length < 6) {
+    throw new Error('validateAutoUpdateLog no rechazó el caso inválido.');
+  }
+  console.log(`autoUpdateLog helpers + validador (${badLogErrors.length} errores inválidos detectados) OK.`);
   console.log('SELF-TEST COMPLETADO CON ÉXITO: Todos los validadores responden correctamente.');
 }
 
@@ -480,8 +737,10 @@ async function main() {
   const todayUtc = getTodayUtc();
   const rawCurrentMetaText = fs.readFileSync(META_PATH, 'utf8');
   const rawCurrentPatchText = fs.readFileSync(PATCH_PATH, 'utf8');
+  const rawCurrentAutoLogText = fs.readFileSync(AUTO_UPDATE_LOG_PATH, 'utf8');
   const currentMeta = JSON.parse(rawCurrentMetaText);
   const currentPatchHistory = JSON.parse(rawCurrentPatchText);
+  const currentAutoUpdateLog = JSON.parse(rawCurrentAutoLogText);
   const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
   const validGears = extractValidGears(matchSource);
 
@@ -645,47 +904,64 @@ async function main() {
     ctx,
     todayUtc
   );
+  const nextAutoUpdateLog = buildNextAutoUpdateLog(
+    currentAutoUpdateLog,
+    currentMeta,
+    nextMeta,
+    discovery,
+    ctx,
+    todayUtc
+  );
 
   const finalDatasetCheck = validateMetaDataset(nextMeta, ctx, validGears);
   const finalPatchCheck = validatePatchHistory(nextPatchHistory);
+  const finalAutoLogCheck = validateAutoUpdateLog(nextAutoUpdateLog, ctx);
 
   if (finalDatasetCheck.missingFromMeta.length > 0) {
     throw new Error(
       `Validación global fallida: faltan ${finalDatasetCheck.missingFromMeta.length} brawlers (${finalDatasetCheck.missingFromMeta.map((m) => m.name).join(', ')}).`
     );
   }
-  if (finalDatasetCheck.errors.length > 0 || finalPatchCheck.length > 0) {
-    const allErrors = [...finalDatasetCheck.errors, ...finalPatchCheck];
+  if (
+    finalDatasetCheck.errors.length > 0 ||
+    finalPatchCheck.length > 0 ||
+    finalAutoLogCheck.length > 0
+  ) {
+    const allErrors = [...finalDatasetCheck.errors, ...finalPatchCheck, ...finalAutoLogCheck];
     throw new Error(`Validación global fallida (${allErrors.length} errores):\n * ${allErrors.join('\n * ')}`);
   }
 
   const nextMetaText = `${JSON.stringify(nextMeta, null, 2)}\n`;
   const nextPatchText = `${JSON.stringify(nextPatchHistory, null, 2)}\n`;
+  const nextAutoLogText = `${JSON.stringify(nextAutoUpdateLog, null, 2)}\n`;
 
   // Verify strict JSON roundtrip before considering write
   JSON.parse(nextMetaText);
   JSON.parse(nextPatchText);
+  JSON.parse(nextAutoLogText);
 
   const metaChanged = nextMetaText !== rawCurrentMetaText;
   const patchChanged = nextPatchText !== rawCurrentPatchText;
+  const autoLogChanged = nextAutoLogText !== rawCurrentAutoLogText;
 
-  if (!metaChanged && !patchChanged) {
+  if (!metaChanged && !patchChanged && !autoLogChanged) {
     console.log('Sin diferencias materiales tras la validación; no se modifican los archivos JSON.');
     return;
   }
 
   if (DRY_RUN) {
     console.log(
-      `[DRY-RUN] Validación superada con 0 errores. Cambios detectados -> metaBuilds.json: ${metaChanged}, patchHistory.json: ${patchChanged}. No se escribió en disco.`
+      `[DRY-RUN] Validación superada con 0 errores. Cambios detectados -> metaBuilds.json: ${metaChanged}, patchHistory.json: ${patchChanged}, autoUpdateLog.json: ${autoLogChanged}. No se escribió en disco.`
     );
     return;
   }
 
   if (metaChanged) writeAtomicJson(META_PATH, nextMetaText);
   if (patchChanged) writeAtomicJson(PATCH_PATH, nextPatchText);
+  if (autoLogChanged) writeAtomicJson(AUTO_UPDATE_LOG_PATH, nextAutoLogText);
 
   console.log(
-    `OK: Actualización completada (${Object.keys(updatedEntries).length} fichas actualizadas, ${Object.keys(nextMeta).length} totales, 0 errores).`
+    `OK: Actualización completada (${Object.keys(updatedEntries).length} fichas actualizadas, ${Object.keys(nextMeta).length} totales, ${nextAutoUpdateLog.updates.length} entradas en autoUpdateLog.json, 0 errores).`
   );
 }
 

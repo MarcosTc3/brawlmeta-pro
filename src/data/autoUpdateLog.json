@@ -1,0 +1,78 @@
+{
+  "updates": [
+    {
+      "id": "2026-12-12-v1",
+      "date": "12 de diciembre de 2026",
+      "title": "Temporada 57: Brawlidays · 109/109 brawlers al día",
+      "summary": "Sincronización completa de los 109 brawlers oficiales contra Brawlify API tras el parche V70, la nueva oleada de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry) y la actualización de builds competitivas 3v3.",
+      "changes": [
+        {
+          "brawler": "Vince",
+          "changeType": "new_brawler",
+          "detail": "Incorporado en Tier S con Hipercarga Bug Swarm (Bug Bandage + Metamothosis)",
+          "reason": "Domina el meta competitivo actual pese al ajuste de 6 a 4 orugas en su Hipercarga."
+        },
+        {
+          "brawler": "Cosmo",
+          "changeType": "tier_up",
+          "detail": "Subió de Tier A a Tier S (3v3 Ranked)",
+          "reason": "Su nueva Hipercarga Cosmic Capture (inmoviliza 2s) y la subida de salud a 3600 dispararon su presencia."
+        },
+        {
+          "brawler": "Lou",
+          "changeType": "build_change",
+          "detail": "Gadget recomendado: Avalanche · Estelar: Hypothermia (+ Buffies activos)",
+          "reason": "El rework de Avalanche crea suelo helado con Buffies y el anillo congelante de Hypothermia lidera Zona Restringida."
+        },
+        {
+          "brawler": "Gale",
+          "changeType": "tier_up",
+          "detail": "Subió de Tier B a Tier S (3v3 Ranked)",
+          "reason": "Estrena set completo de Buffies junto a Blustery Blow y Twister, consolidándose como el mejor anti-aggro."
+        },
+        {
+          "brawler": "Melodie",
+          "changeType": "buff",
+          "detail": "Subió de Tier B a Tier A · Buff de daño básico (460→500) y notas (920→1000)",
+          "reason": "Conserva las cargas de Súper sin usar al morir, recuperando su dominio en Atraco."
+        },
+        {
+          "brawler": "Surge",
+          "changeType": "rework",
+          "detail": "Build ajustada: Serve Ice Cold + Power Shield (cooldown reducido 22s→18s)",
+          "reason": "Aunque Stage 5 ya no sube directo al nivel 5, dispara más rápido (470→400 ms) y resiste mejor."
+        },
+        {
+          "brawler": "Chester",
+          "changeType": "build_change",
+          "detail": "Gears principales actualizados: Daño + Escudo · Buffies activos en Crunch/Single Bellomania",
+          "reason": "Los Buffies de noviembre potencian el cuarto disparo de 8 cascabeles y dan +30% carga Súper."
+        },
+        {
+          "brawler": "Wendy",
+          "changeType": "tier_down",
+          "detail": "Bajó de Tier S a Tier A · Reorientada a apoyo con Solar Shield",
+          "reason": "Recibió nerf en daño base (1000→800), ancho de proyectil y alcance del salto, compensado con escudo del 38%."
+        },
+        {
+          "brawler": "Amber",
+          "changeType": "nerf",
+          "detail": "Bajó de Tier S a Tier A · Menor daño (2100→1800) y radio de Hipercarga",
+          "reason": "El recorte numérico reduce su burst inicial, aunque mantiene un alto control con Buffies."
+        },
+        {
+          "brawler": "Shade",
+          "changeType": "tier_down",
+          "detail": "Bajó de Tier S a Tier B (3v3 Ranked)",
+          "reason": "Fuerte ajuste general: salud a 3400, duración de Súper de 6s a 4s y menor escudo en Hardened Hoodie."
+        },
+        {
+          "brawler": "Gus",
+          "changeType": "tier_down",
+          "detail": "Bajó de Tier S a Tier B (3v3 Ranked)",
+          "reason": "Límite de espíritus reducido de 10 a 3 y mayor cooldown en Kooky Popper / Knockback Spirit."
+        }
+      ]
+    }
+  ]
+}

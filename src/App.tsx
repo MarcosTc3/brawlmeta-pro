@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertCircle, Loader2, RefreshCw } from 'lucide-react';
 import metaBuildsJson from './data/metaBuilds.json';
+import { AutoUpdateModal } from './components/AutoUpdateModal';
 import { BrawlerDetailModal } from './components/BrawlerDetailModal';
 import { BrawlersView } from './components/BrawlersView';
 import { DraftView } from './components/DraftView';
@@ -9,6 +10,7 @@ import { LayoutShell } from './components/LayoutShell';
 import { LiveEventsView } from './components/LiveEventsView';
 import { PatchesView } from './components/PatchesView';
 import { TierListView } from './components/TierListView';
+import { useAutoUpdateNotice } from './hooks/useAutoUpdateNotice';
 import { useGarage } from './hooks/useGarage';
 import { fetchLiveBrawlData, refreshLiveEventsOnly } from './services/brawlApi';
 import type {
@@ -44,6 +46,16 @@ export default function App() {
     importGarageJson,
     stats,
   } = useGarage();
+
+  const {
+    updates: autoUpdates,
+    latestUpdate,
+    hasUnreadUpdates,
+    isModalOpen: isUpdateModalOpen,
+    markAsSeen,
+    dismissModal,
+    openPreviewModal,
+  } = useAutoUpdateNotice();
 
   const loadData = useCallback(async (force = false) => {
     setLoading(true);
@@ -118,6 +130,7 @@ export default function App() {
       activeTab={activeTab}
       onSelectTab={handleSelectTab}
       maxedCount={stats.maxedCount}
+      hasUnreadUpdates={hasUnreadUpdates}
     >
       {loading && apiBrawlers.length === 0 ? (
         <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
@@ -198,6 +211,10 @@ export default function App() {
           {activeTab === 'patches' && (
             <PatchesView
               brawlers={enrichedBrawlers}
+              updates={autoUpdates}
+              hasUnreadUpdates={hasUnreadUpdates}
+              onMarkUpdatesSeen={markAsSeen}
+              onPreviewUpdateModal={openPreviewModal}
               onSelectBrawler={setSelectedSlug}
             />
           )}
@@ -210,6 +227,19 @@ export default function App() {
         onClose={() => setSelectedSlug(null)}
         onSelectBrawler={(slug) => setSelectedSlug(slug)}
         onToggleGarage={toggleField}
+      />
+
+      <AutoUpdateModal
+        isOpen={isUpdateModalOpen && apiBrawlers.length > 0}
+        update={latestUpdate}
+        brawlers={enrichedBrawlers}
+        onClose={dismissModal}
+        onConfirm={markAsSeen}
+        onViewHistory={() => {
+          markAsSeen();
+          handleSelectTab('patches');
+        }}
+        onSelectBrawler={(slug) => setSelectedSlug(slug)}
       />
     </LayoutShell>
   );

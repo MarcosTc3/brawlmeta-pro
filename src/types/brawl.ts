@@ -158,6 +158,34 @@ export interface PatchHistoryData {
   changes: PatchChange[];
 }
 
+export type AutoUpdateChangeType =
+  | 'tier_up'
+  | 'tier_down'
+  | 'build_change'
+  | 'new_brawler'
+  | 'buff'
+  | 'nerf'
+  | 'rework';
+
+export interface AutoUpdateChange {
+  brawler: string;
+  changeType: AutoUpdateChangeType;
+  detail: string;
+  reason: string;
+}
+
+export interface AutoUpdateEntry {
+  id: string;
+  date: string;
+  title: string;
+  summary: string;
+  changes: AutoUpdateChange[];
+}
+
+export interface AutoUpdateLogData {
+  updates: AutoUpdateEntry[];
+}
+
 export interface GarageEntry {
   level11: boolean;
   hypercharge: boolean;

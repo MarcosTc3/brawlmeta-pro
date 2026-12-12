@@ -3,6 +3,15 @@ export const BRAWLIFY_MAPS_URL = 'https://api.brawlapi.com/v1/maps';
 
 export const VALID_TIERS = new Set(['S', 'A', 'B', 'C', 'D', 'F']);
 export const VALID_PATCH_TYPES = new Set(['buff', 'nerf', 'rework', 'new']);
+export const VALID_AUTO_UPDATE_CHANGE_TYPES = new Set([
+  'tier_up',
+  'tier_down',
+  'build_change',
+  'new_brawler',
+  'buff',
+  'nerf',
+  'rework',
+]);
 
 export const MODE_ALIASES = {
   'Gem Grab': ['Atrapagemas'],
@@ -623,6 +632,78 @@ export function validatePatchHistory(patchData) {
       }
     });
   }
+
+  return errors;
+}
+
+export function validateAutoUpdateLog(logData, ctx = null) {
+  const errors = [];
+  if (!logData || typeof logData !== 'object' || Array.isArray(logData)) {
+    return ['autoUpdateLog.json debe ser un objeto JSON válido'];
+  }
+
+  if (!Array.isArray(logData.updates) || logData.updates.length === 0) {
+    errors.push('autoUpdateLog.updates debe ser un array con al menos 1 actualización');
+    return errors;
+  }
+
+  const seenIds = new Set();
+
+  logData.updates.forEach((entry, entryIdx) => {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(`autoUpdateLog.updates[${entryIdx}] debe ser un objeto`);
+      return;
+    }
+
+    if (!isNonEmptyString(entry.id)) {
+      errors.push(`autoUpdateLog.updates[${entryIdx}].id está vacío`);
+    } else {
+      const idTrimmed = entry.id.trim();
+      if (seenIds.has(idTrimmed)) {
+        errors.push(`autoUpdateLog.updates[${entryIdx}].id duplicado: "${idTrimmed}"`);
+      }
+      seenIds.add(idTrimmed);
+    }
+
+    if (!isNonEmptyString(entry.date)) {
+      errors.push(`autoUpdateLog.updates[${entryIdx}].date está vacío`);
+    }
+    if (!isNonEmptyString(entry.title)) {
+      errors.push(`autoUpdateLog.updates[${entryIdx}].title está vacío`);
+    }
+    if (!isNonEmptyString(entry.summary)) {
+      errors.push(`autoUpdateLog.updates[${entryIdx}].summary está vacío`);
+    }
+
+    if (!Array.isArray(entry.changes) || entry.changes.length === 0) {
+      errors.push(`autoUpdateLog.updates[${entryIdx}].changes debe tener al menos 1 cambio`);
+    } else {
+      entry.changes.forEach((change, chIdx) => {
+        if (!change || typeof change !== 'object' || Array.isArray(change)) {
+          errors.push(`autoUpdateLog.updates[${entryIdx}].changes[${chIdx}] debe ser un objeto`);
+          return;
+        }
+        if (!isNonEmptyString(change.brawler)) {
+          errors.push(`autoUpdateLog.updates[${entryIdx}].changes[${chIdx}].brawler está vacío`);
+        } else if (ctx && !ctx.brawlerNames.has(change.brawler)) {
+          errors.push(
+            `autoUpdateLog.updates[${entryIdx}].changes[${chIdx}].brawler "${change.brawler}" no existe en Brawlify API`
+          );
+        }
+        if (!VALID_AUTO_UPDATE_CHANGE_TYPES.has(change.changeType)) {
+          errors.push(
+            `autoUpdateLog.updates[${entryIdx}].changes[${chIdx}].changeType inválido: "${change.changeType}"`
+          );
+        }
+        if (!isNonEmptyString(change.detail)) {
+          errors.push(`autoUpdateLog.updates[${entryIdx}].changes[${chIdx}].detail está vacío`);
+        }
+        if (!isNonEmptyString(change.reason)) {
+          errors.push(`autoUpdateLog.updates[${entryIdx}].changes[${chIdx}].reason está vacío`);
+        }
+      });
+    }
+  });
 
   return errors;
 }
