@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111A2E" />
+      <stop offset="100%" stop-color="#080C14" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="120" y1="84" x2="392" y2="428" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD43B" />
+      <stop offset="100%" stop-color="#F59F00" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="176" y1="140" x2="336" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#1FA8FF" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <rect x="20" y="20" width="472" height="472" rx="96" stroke="#1F2D45" stroke-width="6" />
+  <!-- Shield base -->
+  <path d="M256 76L404 134V258C404 348 338 416 256 440C174 416 108 348 108 258V134L256 76Z" fill="#0F1624" stroke="url(#goldGrad)" stroke-width="18" stroke-linejoin="round" />
+  <!-- Inner tactical shield -->
+  <path d="M256 116L368 160V256C368 326 318 378 256 398C194 378 144 326 144 256V160L256 116Z" fill="#131E33" stroke="#1FA8FF" stroke-width="6" stroke-opacity="0.45" />
+  <!-- Competitive Star / Crown emblem -->
+  <path d="M256 148L285 212L354 220L302 268L316 336L256 302L196 336L210 268L158 220L227 212L256 148Z" fill="url(#goldGrad)" stroke="#080C14" stroke-width="8" stroke-linejoin="round" />
+  <!-- Center electric gem -->
+  <circle cx="256" cy="250" r="24" fill="url(#blueGrad)" stroke="#080C14" stroke-width="6" />
+</svg>

@@ -1,0 +1,139 @@
+{
+  "lastUpdated": "2026-12-12",
+  "seasonName": "Temporada 57: Brawlidays (Parche V70 + Hotfix Pre-Mundial)",
+  "summary": "El competitivo exige ahora Nivel 11 en todos los rangos de Ranked y 12 brawlers desde Diamante. Llegaron 6 nuevos sets de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry), los nuevos brawlers Thunder Frogs, Rey y Ruby, y ajustes clave tras los últimos nerfs a Vince, Wendy, Amber, Shade y Gus.",
+  "changes": [
+    {
+      "brawler": "Thunder Frogs",
+      "type": "new",
+      "tierChange": "Nuevo → Tier S",
+      "impact": "Artillero Legendario que ataca en triángulo electrificado y se fusiona en Frogzilla con 3 saltos. Pese al recorte previo en curación, domina todos los modos 3v3."
+    },
+    {
+      "brawler": "Rey",
+      "type": "new",
+      "tierChange": "Nuevo → Tier A",
+      "impact": "Francotirador Mítico con sinergia Power Couple junto a Ruby. Marca rivales a distancia y su Súper Endgame dispara a todos los enemigos visibles."
+    },
+    {
+      "brawler": "Ruby",
+      "type": "new",
+      "tierChange": "Nuevo → Tier A",
+      "impact": "Destructora Mítica que lanza palos de póker en patrón en ocho y su Súper Royal Flush fija al suelo e inflige daño porcentual por vida máxima."
+    },
+    {
+      "brawler": "Lou",
+      "type": "rework",
+      "tierChange": "A → S",
+      "impact": "Recibió su set completo de Buffies (Avalanche con suelo helado, Cold Snap explosivo y anillo congelante en Hypothermia). Líder absoluto en Zona Restringida."
+    },
+    {
+      "brawler": "Gale",
+      "type": "rework",
+      "tierChange": "B → S",
+      "impact": "Estrena Buffies junto al nuevo gadget North Wind Wall (desvía balas y acelera proyectiles aliados). Mejor anti-aggro del juego en Brawl Ball y Ranked."
+    },
+    {
+      "brawler": "Melodie",
+      "type": "buff",
+      "tierChange": "B → A",
+      "impact": "Subida de daño básico (460→500), notas orbitales (920→1000) y ya no pierde cargas de Súper al morir. Vuelve a reinar en Atraco."
+    },
+    {
+      "brawler": "Surge",
+      "type": "rework",
+      "tierChange": "A → A",
+      "impact": "Su Hipercarga ya no sube directo al nivel 5, pero a cambio dispara más rápido (470→400 ms) y Power Shield baja su cooldown de 22s a 18s."
+    },
+    {
+      "brawler": "Cosmo",
+      "type": "rework",
+      "tierChange": "A → S",
+      "impact": "Estrena Hipercarga Cosmic Capture (inmoviliza 2s) y sube su salud a 3600, compensando el pequeño recorte de área a Telescope Trap."
+    },
+    {
+      "brawler": "Vince",
+      "type": "nerf",
+      "tierChange": "S+ → S",
+      "impact": "Recibió su Hipercarga Bug Swarm y un ajuste rápido reduciendo de 6 a 4 las orugas del Súper Hipercargado. Sigue siendo top 2 del juego."
+    },
+    {
+      "brawler": "Wendy",
+      "type": "nerf",
+      "tierChange": "S → A",
+      "impact": "Reequilibrada hacia apoyo puro: daño base reducido (1000→800), ancho de bala -20% y salto recortado (15→10), pero el escudo ganado sube al 38%."
+    },
+    {
+      "brawler": "Amber",
+      "type": "nerf",
+      "tierChange": "S → A",
+      "impact": "Recorte de daño (2100→1800), menor radio de Hipercarga (1600→1200) y más cooldown en sus gadgets, aunque sigue muy fuerte con Buffies."
+    },
+    {
+      "brawler": "Shade",
+      "type": "nerf",
+      "tierChange": "S → B",
+      "impact": "Fuerte nerf general: salud bajada a 3400, Súper acortado de 6s a 4s y reducción de escudo en Jump Scare y Hardened Hoodie."
+    },
+    {
+      "brawler": "Gus",
+      "type": "nerf",
+      "tierChange": "S → B",
+      "impact": "Límite de espíritus activos reducido de 10 a 3, mayor cooldown en Knockback Spirit (18s→26s) y menor curación de Health Bonanza."
+    },
+    {
+      "brawler": "Hank",
+      "type": "buff",
+      "tierChange": "B → A",
+      "impact": "Subida de vida base de 5500 a 6000 que lo consolida como tanque dominante en mapas cerrados y Atraco."
+    },
+    {
+      "brawler": "Draco",
+      "type": "buff",
+      "tierChange": "C → B",
+      "impact": "Daño del Súper aumentado drásticamente (1120→1620) con reducción de daño al 25% y aplicación de fuego más consistente."
+    },
+    {
+      "brawler": "Chuck",
+      "type": "buff",
+      "tierChange": "C → A",
+      "impact": "Recarga más rápida (2000→1800 ms) y mantiene las cargas de Súper sin usar al morir, mejorando su desempeño fuera de Atraco."
+    },
+    {
+      "brawler": "Brock",
+      "type": "nerf",
+      "tierChange": "S → A",
+      "impact": "Carga de Hipercarga reducida un 28% y el disparo largo del Buffie de Rocket No. 4 pasa de 6s a 8s."
+    },
+    {
+      "brawler": "Rico",
+      "type": "nerf",
+      "tierChange": "S → A",
+      "impact": "Ralentización del Buffie de Multiball reducida de 30% a 20% y velocidad de Robo Retreat ajustada a 25% (40% con Buffie)."
+    },
+    {
+      "brawler": "Ash",
+      "type": "nerf",
+      "tierChange": "A → B",
+      "impact": "Menor carga de Súper general (-15%) y -40% en la carga obtenida a través de sus propias ratas."
+    },
+    {
+      "brawler": "Nori",
+      "type": "nerf",
+      "tierChange": "S → A",
+      "impact": "Daño del Súper por pez reducido de 4% a 3% en estándar, equilibrando su potencial explosivo tras su Hipercarga."
+    },
+    {
+      "brawler": "Colette",
+      "type": "nerf",
+      "tierChange": "A → B",
+      "impact": "La carga de Súper del segundo proyectil de su Hipercarga Buffied se redujo en un 75% para frenar ciclos infinitos."
+    },
+    {
+      "brawler": "Shelly",
+      "type": "buff",
+      "tierChange": "F → C",
+      "impact": "Aumento de daño por perdigón tanto en ataque básico (300→340) como en Súper (320→360) para castigar más a los tanques."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+export type TierGrade = 'S' | 'A' | 'B' | 'C' | 'D' | 'F';
+
+export interface ApiStarPower {
+  id: number;
+  name: string;
+  path: string;
+  version: number;
+  description: string;
+  descriptionHtml?: string;
+  imageUrl: string;
+  released: boolean;
+}
+
+export interface ApiGadget {
+  id: number;
+  name: string;
+  path: string;
+  version: number;
+  description: string;
+  descriptionHtml?: string;
+  imageUrl: string;
+  released: boolean;
+}
+
+export interface ApiBrawler {
+  id: number;
+  avatarId?: number;
+  name: string;
+  hash: string;
+  path: string;
+  fankit?: string;
+  released: boolean;
+  version?: number;
+  link?: string;
+  imageUrl: string;
+  imageUrl2: string;
+  imageUrl3?: string;
+  class: {
+    id: number;
+    name: string;
+  };
+  rarity: {
+    id: number;
+    name: string;
+    color: string;
+  };
+  unlock?: number | null;
+  description: string;
+  descriptionHtml?: string;
+  starPowers: ApiStarPower[];
+  gadgets: ApiGadget[];
+}
+
+export interface ApiGameMode {
+  id: number;
+  scId?: number;
+  name: string;
+  hash: string;
+  version?: number;
+  color: string;
+  bgColor?: string;
+  link?: string;
+  imageUrl: string;
+}
+
+export interface ApiMap {
+  id: number;
+  new?: boolean;
+  disabled: boolean;
+  name: string;
+  hash: string;
+  version?: number;
+  link?: string;
+  imageUrl: string;
+  credit?: string | null;
+  environment?: {
+    id: number;
+    name: string;
+    imageUrl?: string;
+  };
+  gameMode: ApiGameMode;
+  lastActive?: number;
+  dataUpdated?: number;
+}
+
+export interface ApiEventSlot {
+  slot?: {
+    id: number;
+    name: string;
+    emoji?: string;
+    hash?: string;
+    listAlone?: boolean;
+    hideable?: boolean;
+    hideForSlot?: number;
+    background?: string | null;
+  };
+  predicted?: boolean;
+  startTime: string;
+  endTime: string;
+  reward?: number;
+  map: ApiMap;
+  modifier?: unknown;
+}
+
+export interface ApiEventsResponse {
+  active: ApiEventSlot[];
+  upcoming: ApiEventSlot[];
+}
+
+export interface Build3v3 {
+  starPower: string;
+  starPowerReason: string;
+  gadget: string;
+  gadgetReason: string;
+  gearsPrimary: string[];
+  gearsSituational: string[];
+}
+
+export interface BuildAlt {
+  modeLabel: string;
+  starPower: string;
+  gadget: string;
+  reason: string;
+}
+
+export interface MetaBuildEntry {
+  tier3v3: TierGrade;
+  tierSolo: TierGrade;
+  metaVerdict: string;
+  hasBuffies: boolean;
+  buffiesSummary: string;
+  hyperchargeName: string;
+  hyperchargeTip: string;
+  build3v3: Build3v3;
+  buildAlt: BuildAlt;
+  howToPlay: string[];
+  bestModes: string[];
+  bestMaps: string[];
+  avoidMaps: string[];
+  strongAgainst: string[];
+  weakAgainst: string[];
+  difficulty: 1 | 2 | 3 | 4 | 5;
+}
+
+export type MetaBuildsMap = Record<string, MetaBuildEntry>;
+
+export interface PatchChange {
+  brawler: string;
+  type: 'buff' | 'nerf' | 'rework' | 'new';
+  tierChange: string;
+  impact: string;
+}
+
+export interface PatchHistoryData {
+  lastUpdated: string;
+  seasonName: string;
+  summary: string;
+  changes: PatchChange[];
+}
+
+export interface GarageEntry {
+  level11: boolean;
+  hypercharge: boolean;
+  buffies: boolean;
+}
+
+export type GarageState = Record<string, GarageEntry>;
+
+export interface EnrichedBrawler {
+  slug: string;
+  api: ApiBrawler;
+  meta: MetaBuildEntry | null;
+  garage: GarageEntry;
+}
+
+export type AppTab = 'brawlers' | 'tiers' | 'today' | 'draft' | 'garage' | 'patches';
