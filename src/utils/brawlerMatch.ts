@@ -190,4 +190,5 @@ export const GEAR_STYLES: Record<string, { label: string; color: string }> = {
   'Murciélagos Rápidos': { label: 'Mítico (Súper)', color: 'border-[#F5B800]/50 bg-[#F5B800]/15 text-[#FFD43B]' },
   'Humo Persistente': { label: 'Mítico (Humo)', color: 'border-[#F5B800]/50 bg-[#F5B800]/15 text-[#FFD43B]' },
   'Hielo Extra': { label: 'Mítico (Frío)', color: 'border-[#F5B800]/50 bg-[#F5B800]/15 text-[#FFD43B]' },
+  'Enduring Toxins': { label: 'Mítico (Veneno)', color: 'border-[#F5B800]/50 bg-[#F5B800]/15 text-[#FFD43B]' },
 };
