@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-15T14:35:00.000Z",
-  "lastCheckStatus": "Revisados 24 mapas 3v3 de Brawlify, 10 canales pros en YouTube RSS, Supercell Blog ES y Wiki EN/ES.",
+  "lastCheckedAt": "2026-12-15T19:21:24.261Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales tras el 2026-12-12 y sin desviaciones críticas de tiers en los creadores pro, con el meta concentrado en la recta final de subida a rango Pro.",
   "trending": {
     "rising": [
       {
-        "brawler": "Mandy",
-        "metric": "Buffies + Ranked",
-        "reason": "Destacada por BobbyBS («NEVER Leave Mandy Open») y potenciación de Buffies en mapas abiertos."
+        "brawler": "Lou",
+        "metric": "S-Tier control",
+        "reason": "Indiscutible primera elección y ban en Zona Restringida apoyado en su kit completo de Buffies heladas."
+      },
+      {
+        "brawler": "Gale",
+        "metric": "Anti-aggro #1",
+        "reason": "Pilar defensivo imprescindible en Balón Brawl y Ranked para neutralizar composiciones agresivas con North Wind Wall."
       },
       {
         "brawler": "Cosmo",
-        "metric": "Tier S · Ban Ranked",
-        "reason": "Protagonista en Pro Rank (BobbyBS); su Hipercarga Cosmic Capture (2s) mantiene prioridad máxima."
-      },
-      {
-        "brawler": "Berry",
-        "metric": "S-Tier Noqueo + Buffies",
-        "reason": "Señalado por BobbyBS como S-Tier en Noqueo gracias a su control de área, curación y Buffies."
-      },
-      {
-        "brawler": "Griff",
-        "metric": "Subida en Ranked",
-        "reason": "Destacado por Drage («Gamechanger in high level Ranked») por su burst anti-tanques y Buffies."
+        "metric": "1 canal pro (BobbyBS)",
+        "reason": "Sigue ganando presencia competitiva gracias al bloqueo de 2 segundos que aporta su nueva Hipercarga Cosmic Capture."
       },
       {
         "brawler": "Janet",
-        "metric": "Sleeper · Road to Pro",
-        "reason": "Señalada por Drage como pick infravalorado («Under the Radar») para control de mid en 3v3."
+        "metric": "1 canal(es) pro(s)",
+        "reason": "Fuerte foco en Ranked esta semana (Drage)."
+      },
+      {
+        "brawler": "Kit",
+        "metric": "1 canal(es) pro(s)",
+        "reason": "Fuerte foco en Ranked esta semana (BobbyBS)."
       }
     ],
     "falling": [
       {
-        "brawler": "Shade",
-        "metric": "Tier S → Tier B",
-        "reason": "Los recortes de salud (3400), duración de Súper (4s) y escudo redujeron su presencia en drafts."
-      },
-      {
-        "brawler": "Gus",
-        "metric": "Tier S → Tier B",
-        "reason": "El límite de 3 espíritus y mayor cooldown de Gadget redujeron su prioridad competitiva."
+        "brawler": "Amber",
+        "metric": "Reducción de daño (-300)",
+        "reason": "Siente la pérdida de presión por el recorte de daño básico y menor ciclado de su Súper."
       },
       {
         "brawler": "Wendy",
-        "metric": "Tier S → Tier A",
-        "reason": "El nerf al daño base (1000→800) y alcance del salto la desplazó frente a opciones más explosivas."
+        "metric": "Caída en Noqueo",
+        "reason": "El reajuste de su daño principal reduce su letalidad como asesina, desplazándola a un rol de soporte con escudo."
+      },
+      {
+        "brawler": "Vince",
+        "metric": "Nerf a Súper Hipercargado",
+        "reason": "La reducción a 4 orugas y mayor tasa de decaimiento han limitado su capacidad de snowball instantáneo."
       }
     ]
   },
