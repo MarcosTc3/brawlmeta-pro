@@ -3,6 +3,11 @@ export const BRAWLIFY_MAPS_URL = 'https://api.brawlapi.com/v1/maps';
 
 export const VALID_TIERS = new Set(['S', 'A', 'B', 'C', 'D', 'F']);
 export const VALID_PATCH_TYPES = new Set(['buff', 'nerf', 'rework', 'new']);
+export const VALID_AUTO_UPDATE_CATEGORIES = new Set([
+  'patch',
+  'meta_shift',
+  'new_brawler',
+]);
 export const VALID_AUTO_UPDATE_CHANGE_TYPES = new Set([
   'tier_up',
   'tier_down',
@@ -170,6 +175,7 @@ export async function fetchBrawlifyContext(userAgent = 'BrawlMetaPro-Validator/1
   const maps = Array.isArray(mapsRes?.list) ? mapsRes.list : [];
 
   const brawlerBySlug = new Map();
+  const brawlerById = new Map();
   const brawlerNames = new Set();
   const brawlerNameByNorm = new Map();
 
@@ -177,6 +183,9 @@ export async function fetchBrawlifyContext(userAgent = 'BrawlMetaPro-Validator/1
     if (!b?.name) continue;
     const slug = slugifyBrawler(b.name);
     brawlerBySlug.set(slug, b);
+    if (Number.isFinite(Number(b.id))) {
+      brawlerById.set(Number(b.id), b);
+    }
     brawlerNames.add(b.name);
     brawlerNameByNorm.set(normalizeKey(b.name), b.name);
   }
@@ -199,8 +208,10 @@ export async function fetchBrawlifyContext(userAgent = 'BrawlMetaPro-Validator/1
   return {
     brawlers,
     brawlerBySlug,
+    brawlerById,
     brawlerNames,
     brawlerNameByNorm,
+    maps,
     enabledMaps,
     enabledMapByNorm,
     mapsByMode,
@@ -854,6 +865,55 @@ export function validateAutoUpdateLog(logData, ctx = null) {
     return ['autoUpdateLog.json debe ser un objeto JSON válido'];
   }
 
+  if (logData.lastCheckedAt !== undefined) {
+    if (!isNonEmptyString(logData.lastCheckedAt) || Number.isNaN(Date.parse(logData.lastCheckedAt))) {
+      errors.push(`autoUpdateLog.lastCheckedAt inválido (ISO esperado): "${logData.lastCheckedAt}"`);
+    }
+  }
+
+  if (logData.lastCheckStatus !== undefined && !isNonEmptyString(logData.lastCheckStatus)) {
+    errors.push('autoUpdateLog.lastCheckStatus no puede estar vacío si se define');
+  }
+
+  if (logData.trending !== undefined) {
+    const tr = logData.trending;
+    if (!tr || typeof tr !== 'object' || Array.isArray(tr)) {
+      errors.push('autoUpdateLog.trending debe ser un objeto con rising y falling');
+    } else {
+      const validateTrendingList = (list, listName, maxItems) => {
+        if (!Array.isArray(list)) {
+          errors.push(`autoUpdateLog.trending.${listName} debe ser un array`);
+          return;
+        }
+        if (list.length > maxItems) {
+          errors.push(`autoUpdateLog.trending.${listName} supera el máximo de ${maxItems} elementos (${list.length})`);
+        }
+        list.forEach((item, idx) => {
+          if (!item || typeof item !== 'object' || Array.isArray(item)) {
+            errors.push(`autoUpdateLog.trending.${listName}[${idx}] debe ser un objeto`);
+            return;
+          }
+          if (!isNonEmptyString(item.brawler)) {
+            errors.push(`autoUpdateLog.trending.${listName}[${idx}].brawler está vacío`);
+          } else if (ctx && !ctx.brawlerNames.has(item.brawler)) {
+            errors.push(
+              `autoUpdateLog.trending.${listName}[${idx}].brawler "${item.brawler}" no existe en Brawlify API`
+            );
+          }
+          if (!isNonEmptyString(item.reason)) {
+            errors.push(`autoUpdateLog.trending.${listName}[${idx}].reason está vacío`);
+          }
+          if (item.metric !== undefined && typeof item.metric !== 'string') {
+            errors.push(`autoUpdateLog.trending.${listName}[${idx}].metric debe ser string`);
+          }
+        });
+      };
+
+      validateTrendingList(tr.rising, 'rising', 5);
+      validateTrendingList(tr.falling, 'falling', 3);
+    }
+  }
+
   if (!Array.isArray(logData.updates) || logData.updates.length === 0) {
     errors.push('autoUpdateLog.updates debe ser un array con al menos 1 actualización');
     return errors;
@@ -875,6 +935,12 @@ export function validateAutoUpdateLog(logData, ctx = null) {
         errors.push(`autoUpdateLog.updates[${entryIdx}].id duplicado: "${idTrimmed}"`);
       }
       seenIds.add(idTrimmed);
+    }
+
+    if (entry.category !== undefined && !VALID_AUTO_UPDATE_CATEGORIES.has(entry.category)) {
+      errors.push(
+        `autoUpdateLog.updates[${entryIdx}].category inválido: "${entry.category}"`
+      );
     }
 
     if (!isNonEmptyString(entry.date)) {
@@ -916,6 +982,51 @@ export function validateAutoUpdateLog(logData, ctx = null) {
       });
     }
   });
+
+  return errors;
+}
+
+export function validateMetaStatsSnapshot(snapshot) {
+  const errors = [];
+  if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) {
+    return ['metaStatsSnapshot.json debe ser un objeto JSON válido'];
+  }
+
+  if (!isNonEmptyString(snapshot.lastCheckedAt) || Number.isNaN(Date.parse(snapshot.lastCheckedAt))) {
+    errors.push(`metaStatsSnapshot.lastCheckedAt inválido: "${snapshot.lastCheckedAt}"`);
+  }
+
+  if (!Number.isInteger(snapshot.mapsSampled) || snapshot.mapsSampled < 0) {
+    errors.push(`metaStatsSnapshot.mapsSampled debe ser entero >= 0 (${snapshot.mapsSampled})`);
+  }
+
+  if (!Number.isInteger(snapshot.mapsWithStats) || snapshot.mapsWithStats < 0) {
+    errors.push(`metaStatsSnapshot.mapsWithStats debe ser entero >= 0 (${snapshot.mapsWithStats})`);
+  }
+
+  if (!snapshot.brawlers || typeof snapshot.brawlers !== 'object' || Array.isArray(snapshot.brawlers)) {
+    errors.push('metaStatsSnapshot.brawlers debe ser un objeto indexado por slug');
+    return errors;
+  }
+
+  for (const [slug, stat] of Object.entries(snapshot.brawlers)) {
+    if (!stat || typeof stat !== 'object' || Array.isArray(stat)) {
+      errors.push(`metaStatsSnapshot.brawlers["${slug}"] debe ser un objeto`);
+      continue;
+    }
+    if (!isNonEmptyString(stat.name)) {
+      errors.push(`metaStatsSnapshot.brawlers["${slug}"].name está vacío`);
+    }
+    if (typeof stat.winRate !== 'number' || Number.isNaN(stat.winRate) || stat.winRate < 0 || stat.winRate > 100) {
+      errors.push(`metaStatsSnapshot.brawlers["${slug}"].winRate inválido: ${stat.winRate}`);
+    }
+    if (typeof stat.useRate !== 'number' || Number.isNaN(stat.useRate) || stat.useRate < 0 || stat.useRate > 100) {
+      errors.push(`metaStatsSnapshot.brawlers["${slug}"].useRate inválido: ${stat.useRate}`);
+    }
+    if (!Number.isInteger(stat.mapsCount) || stat.mapsCount < 0) {
+      errors.push(`metaStatsSnapshot.brawlers["${slug}"].mapsCount inválido: ${stat.mapsCount}`);
+    }
+  }
 
   return errors;
 }

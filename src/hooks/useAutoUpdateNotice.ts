@@ -33,13 +33,19 @@ export function useAutoUpdateNotice() {
     readStoredUpdateId()
   );
 
+  const hasLatestWithChanges = Boolean(
+    latestUpdate && Array.isArray(latestUpdate.changes) && latestUpdate.changes.length > 0
+  );
+
   const hasUnreadUpdates = Boolean(
-    latestUpdate && lastSeenUpdateId !== latestUpdate.id
+    hasLatestWithChanges && latestUpdate && lastSeenUpdateId !== latestUpdate.id
   );
 
   const [isModalOpen, setIsModalOpen] = useState<boolean>(() => {
     const latest = updates[0] ?? null;
-    if (!latest) return false;
+    if (!latest || !Array.isArray(latest.changes) || latest.changes.length === 0) {
+      return false;
+    }
     return readStoredUpdateId() !== latest.id;
   });
 
@@ -65,6 +71,9 @@ export function useAutoUpdateNotice() {
     updates,
     latestUpdate,
     lastSeenUpdateId,
+    lastCheckedAt: logData?.lastCheckedAt,
+    lastCheckStatus: logData?.lastCheckStatus,
+    trending: logData?.trending ?? null,
     hasUnreadUpdates,
     isModalOpen,
     markAsSeen,

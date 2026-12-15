@@ -1,9 +1,9 @@
-name: Auto-actualizar Meta de Brawl Stars
+name: Radar Diario del Meta de Brawl Stars
 
 on:
   schedule:
-    # Todos los lunes a las 08:00 UTC
-    - cron: '0 8 * * 1'
+    # Todos los días a las 07:00 UTC
+    - cron: '0 7 * * *'
   workflow_dispatch:
     inputs:
       model:
@@ -81,15 +81,15 @@ jobs:
       - name: Hacer commit y push automático si hay cambios
         if: ${{ inputs.dry_run != true }}
         run: |
-          if git diff --quiet -- src/data/metaBuilds.json src/data/patchHistory.json src/data/autoUpdateLog.json; then
-            echo "Sin cambios en metaBuilds.json, patchHistory.json ni autoUpdateLog.json. Nada que publicar."
+          if git diff --quiet -- src/data/metaBuilds.json src/data/patchHistory.json src/data/autoUpdateLog.json src/data/metaStatsSnapshot.json; then
+            echo "Sin cambios en metaBuilds.json, patchHistory.json, autoUpdateLog.json ni metaStatsSnapshot.json. Nada que publicar."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add src/data/metaBuilds.json src/data/patchHistory.json src/data/autoUpdateLog.json
-          git commit -m "chore(meta): actualización automática del meta ($(date -u +%Y-%m-%d))"
+          git add src/data/metaBuilds.json src/data/patchHistory.json src/data/autoUpdateLog.json src/data/metaStatsSnapshot.json
+          git commit -m "chore(meta): radar diario del meta ($(date -u +%Y-%m-%d))"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

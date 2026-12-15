@@ -1,7 +1,56 @@
 {
+  "lastCheckedAt": "2026-12-15T14:35:00.000Z",
+  "lastCheckStatus": "Revisados 24 mapas 3v3 de Brawlify, 10 canales pros en YouTube RSS, Supercell Blog ES y Wiki EN/ES.",
+  "trending": {
+    "rising": [
+      {
+        "brawler": "Mandy",
+        "metric": "Buffies + Ranked",
+        "reason": "Destacada por BobbyBS («NEVER Leave Mandy Open») y potenciación de Buffies en mapas abiertos."
+      },
+      {
+        "brawler": "Cosmo",
+        "metric": "Tier S · Ban Ranked",
+        "reason": "Protagonista en Pro Rank (BobbyBS); su Hipercarga Cosmic Capture (2s) mantiene prioridad máxima."
+      },
+      {
+        "brawler": "Berry",
+        "metric": "S-Tier Noqueo + Buffies",
+        "reason": "Señalado por BobbyBS como S-Tier en Noqueo gracias a su control de área, curación y Buffies."
+      },
+      {
+        "brawler": "Griff",
+        "metric": "Subida en Ranked",
+        "reason": "Destacado por Drage («Gamechanger in high level Ranked») por su burst anti-tanques y Buffies."
+      },
+      {
+        "brawler": "Janet",
+        "metric": "Sleeper · Road to Pro",
+        "reason": "Señalada por Drage como pick infravalorado («Under the Radar») para control de mid en 3v3."
+      }
+    ],
+    "falling": [
+      {
+        "brawler": "Shade",
+        "metric": "Tier S → Tier B",
+        "reason": "Los recortes de salud (3400), duración de Súper (4s) y escudo redujeron su presencia en drafts."
+      },
+      {
+        "brawler": "Gus",
+        "metric": "Tier S → Tier B",
+        "reason": "El límite de 3 espíritus y mayor cooldown de Gadget redujeron su prioridad competitiva."
+      },
+      {
+        "brawler": "Wendy",
+        "metric": "Tier S → Tier A",
+        "reason": "El nerf al daño base (1000→800) y alcance del salto la desplazó frente a opciones más explosivas."
+      }
+    ]
+  },
   "updates": [
     {
       "id": "2026-12-12-v1",
+      "category": "patch",
       "date": "12 de diciembre de 2026",
       "title": "Temporada 57: Brawlidays · 109/109 brawlers al día",
       "summary": "Sincronización completa de los 109 brawlers oficiales contra Brawlify API tras el parche V70, la nueva oleada de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry) y la actualización de builds competitivas 3v3.",

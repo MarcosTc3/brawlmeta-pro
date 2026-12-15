@@ -5,6 +5,7 @@ import {
   fetchBrawlifyContext,
   validateAutoUpdateLog,
   validateMetaDataset,
+  validateMetaStatsSnapshot,
   validatePatchHistory,
 } from './lib/meta-validator.mjs';
 
@@ -12,12 +13,16 @@ const ROOT = process.cwd();
 const metaPath = path.join(ROOT, 'src', 'data', 'metaBuilds.json');
 const patchPath = path.join(ROOT, 'src', 'data', 'patchHistory.json');
 const autoUpdateLogPath = path.join(ROOT, 'src', 'data', 'autoUpdateLog.json');
+const statsSnapshotPath = path.join(ROOT, 'src', 'data', 'metaStatsSnapshot.json');
 const matchPath = path.join(ROOT, 'src', 'utils', 'brawlerMatch.ts');
 
 async function main() {
   const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
   const patchHistory = JSON.parse(fs.readFileSync(patchPath, 'utf8'));
   const autoUpdateLog = JSON.parse(fs.readFileSync(autoUpdateLogPath, 'utf8'));
+  const statsSnapshot = fs.existsSync(statsSnapshotPath)
+    ? JSON.parse(fs.readFileSync(statsSnapshotPath, 'utf8'))
+    : null;
   const matchSource = fs.readFileSync(matchPath, 'utf8');
 
   const validGears = extractValidGears(matchSource);
@@ -29,7 +34,8 @@ async function main() {
   );
   const patchErrors = validatePatchHistory(patchHistory);
   const logErrors = validateAutoUpdateLog(autoUpdateLog, ctx);
-  const errors = [...metaErrors, ...patchErrors, ...logErrors];
+  const snapshotErrors = statsSnapshot ? validateMetaStatsSnapshot(statsSnapshot) : [];
+  const errors = [...metaErrors, ...patchErrors, ...logErrors, ...snapshotErrors];
 
   console.log('=== Verificación BrawlMeta Pro vs Brawlify API ===');
   console.log(`Brawlers en API: ${ctx.brawlers.length}`);
@@ -55,7 +61,9 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('OK: 100% de los brawlers, patchHistory.json y autoUpdateLog.json verificados con 0 errores.');
+  console.log(
+    'OK: 100% de los brawlers, patchHistory.json, autoUpdateLog.json y metaStatsSnapshot.json verificados con 0 errores.'
+  );
 }
 
 main().catch((err) => {

@@ -50,6 +50,9 @@ export default function App() {
   const {
     updates: autoUpdates,
     latestUpdate,
+    lastCheckedAt,
+    lastCheckStatus,
+    trending,
     hasUnreadUpdates,
     isModalOpen: isUpdateModalOpen,
     markAsSeen,
@@ -131,6 +134,7 @@ export default function App() {
       onSelectTab={handleSelectTab}
       maxedCount={stats.maxedCount}
       hasUnreadUpdates={hasUnreadUpdates}
+      lastCheckedAt={lastCheckedAt}
     >
       {loading && apiBrawlers.length === 0 ? (
         <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 text-center">
@@ -212,6 +216,9 @@ export default function App() {
             <PatchesView
               brawlers={enrichedBrawlers}
               updates={autoUpdates}
+              lastCheckedAt={lastCheckedAt}
+              lastCheckStatus={lastCheckStatus}
+              trending={trending}
               hasUnreadUpdates={hasUnreadUpdates}
               onMarkUpdatesSeen={markAsSeen}
               onPreviewUpdateModal={openPreviewModal}

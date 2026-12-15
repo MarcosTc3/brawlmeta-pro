@@ -178,6 +178,8 @@ export type AutoUpdateChangeType =
   | 'nerf'
   | 'rework';
 
+export type AutoUpdateCategory = 'patch' | 'meta_shift' | 'new_brawler';
+
 export interface AutoUpdateChange {
   brawler: string;
   changeType: AutoUpdateChangeType;
@@ -187,13 +189,28 @@ export interface AutoUpdateChange {
 
 export interface AutoUpdateEntry {
   id: string;
+  category?: AutoUpdateCategory;
   date: string;
   title: string;
   summary: string;
   changes: AutoUpdateChange[];
 }
 
+export interface TrendingBrawlerItem {
+  brawler: string;
+  metric?: string;
+  reason: string;
+}
+
+export interface MetaTrendingData {
+  rising: TrendingBrawlerItem[];
+  falling: TrendingBrawlerItem[];
+}
+
 export interface AutoUpdateLogData {
+  lastCheckedAt?: string;
+  lastCheckStatus?: string;
+  trending?: MetaTrendingData;
   updates: AutoUpdateEntry[];
 }
 

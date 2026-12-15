@@ -1,8 +1,31 @@
 import { useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { BellRing, Calendar, ChevronRight, History, Sparkles, X } from 'lucide-react';
-import type { AutoUpdateChangeType, AutoUpdateEntry, EnrichedBrawler } from '../types/brawl';
+import type {
+  AutoUpdateCategory,
+  AutoUpdateChangeType,
+  AutoUpdateEntry,
+  EnrichedBrawler,
+} from '../types/brawl';
 import { slugifyBrawler } from '../utils/brawlerMatch';
+
+export const AUTO_UPDATE_CATEGORY_META: Record<
+  AutoUpdateCategory,
+  { label: string; badgeClass: string }
+> = {
+  meta_shift: {
+    label: '🔥 Tendencia Competitiva',
+    badgeClass: 'border-orange-500/45 bg-orange-500/15 text-orange-300',
+  },
+  patch: {
+    label: '🛠️ Parche Oficial',
+    badgeClass: 'border-[#1FA8FF]/45 bg-[#1FA8FF]/15 text-[#38BDF8]',
+  },
+  new_brawler: {
+    label: '🆕 Nuevo Brawler',
+    badgeClass: 'border-[#F5B800]/50 bg-[#F5B800]/15 text-[#FFD43B]',
+  },
+};
 
 export const AUTO_UPDATE_BADGES: Record<
   AutoUpdateChangeType,
@@ -76,6 +99,10 @@ export function AutoUpdateModal({
 
   if (!isOpen || !update) return null;
 
+  const categoryMeta =
+    AUTO_UPDATE_CATEGORY_META[update.category ?? 'patch'] ??
+    AUTO_UPDATE_CATEGORY_META.patch;
+
   return createPortal(
     <div
       className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4 animate-fade-in"
@@ -98,7 +125,12 @@ export function AutoUpdateModal({
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="inline-flex items-center gap-1 rounded-md bg-[#F5B800] px-1.5 py-0.5 text-[10px] font-extrabold uppercase text-[#080C14]">
                   <Sparkles className="h-2.5 w-2.5" />
-                  Auto-Actualización
+                  Radar Diario
+                </span>
+                <span
+                  className={`rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold ${categoryMeta.badgeClass}`}
+                >
+                  {categoryMeta.label}
                 </span>
                 <span className="flex items-center gap-1 text-[11px] font-semibold text-slate-300">
                   <Calendar className="h-3 w-3 text-[#1FA8FF]" />

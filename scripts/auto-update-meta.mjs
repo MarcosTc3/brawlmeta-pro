@@ -2,11 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GoogleGenAI } from '@google/genai';
 import {
+  aggregateBrawlifyMapStats,
   collectPublicMetaSources,
+  computeMetaStatsDiff,
+  fetchYouTubeProRadar,
   formatBatchSourcesContext,
   formatDiscoverySourcesContext,
 } from './lib/public-sources.mjs';
 import {
+  VALID_AUTO_UPDATE_CATEGORIES,
   VALID_MODES,
   VALID_PATCH_TYPES,
   extractValidGears,
@@ -17,6 +21,7 @@ import {
   validateAutoUpdateLog,
   validateMetaDataset,
   validateMetaEntry,
+  validateMetaStatsSnapshot,
   validatePatchHistory,
 } from './lib/meta-validator.mjs';
 
@@ -24,6 +29,7 @@ const ROOT = process.cwd();
 const META_PATH = path.join(ROOT, 'src', 'data', 'metaBuilds.json');
 const PATCH_PATH = path.join(ROOT, 'src', 'data', 'patchHistory.json');
 const AUTO_UPDATE_LOG_PATH = path.join(ROOT, 'src', 'data', 'autoUpdateLog.json');
+const STATS_SNAPSHOT_PATH = path.join(ROOT, 'src', 'data', 'metaStatsSnapshot.json');
 const MATCH_PATH = path.join(ROOT, 'src', 'utils', 'brawlerMatch.ts');
 
 export const DEFAULT_MODEL = 'gemini-3.8-flash';
@@ -38,6 +44,19 @@ const FETCH_SOURCES_ONLY = args.has('--fetch-sources');
 
 function getTodayUtc() {
   return new Date().toISOString().slice(0, 10);
+}
+
+function getTodayIso() {
+  return new Date().toISOString();
+}
+
+function readJsonIfExists(filePath, fallback = null) {
+  try {
+    if (!fs.existsSync(filePath)) return fallback;
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch {
+    return fallback;
+  }
 }
 
 function isValidIsoDate(str) {
@@ -372,15 +391,15 @@ export function buildDiscoveryPrompt({
   useSearch = false,
   compactLevel = 0,
 }) {
-  const sourceBudget = compactLevel === 0 ? 14000 : compactLevel === 1 ? 7500 : 4000;
+  const sourceBudget = compactLevel === 0 ? 15000 : compactLevel === 1 ? 8000 : 4200;
   const changesSliceLimit = compactLevel === 0 ? 8 : compactLevel === 1 ? 5 : 3;
   const sourcesText = formatDiscoverySourcesContext(publicSources, sourceBudget);
   const newlyBuffied = publicSources?.newlyBuffiedInWiki ?? [];
   const searchNote = useSearch
     ? 'y adicionalmente contrastando con Google Search'
-    : 'basándote ESTRICTAMENTE en estas fuentes públicas oficiales descargadas hoy (NO inventes parches ni notas que no aparezcan en las fuentes adjuntas o en las diferencias de Brawlify API)';
+    : 'basándote ESTRICTAMENTE en estas fuentes públicas oficiales y del radar diario descargadas hoy (NO inventes parches ni cambios que no tengan respaldo real en los datos adjuntos)';
 
-  return `Eres un analista competitivo experto de Brawl Stars (3v3 Ranked, Supervivencia y Duelos) que escribe en español de España/competitivo.
+  return `Eres un analista competitivo experto de Brawl Stars (3v3 Ranked, Supervivencia y Duelos) que opera el Radar Diario del Meta en español de España/competitivo.
 
 Fecha actual UTC: ${todayUtc}
 Último parche registrado en nuestra base de datos:
@@ -398,31 +417,48 @@ ${reworkedInApi.length > 0 ? JSON.stringify(reworkedInApi.map((r) => ({ name: r.
 Brawlers con Buffies activos en Wiki pero hasBuffies=false en nuestra base de datos:
 ${newlyBuffied.length > 0 ? JSON.stringify(newlyBuffied.map((b) => b.name)) : 'Ninguno'}
 
-FUENTES PÚBLICAS RECOPILADAS EN VIVO HOY (${todayUtc}):
+RADAR DIARIO RECOPILADO EN VIVO HOY (${todayUtc}):
 ${sourcesText}
 
-TAREA (analiza las fuentes oficiales adjuntas —Blog oficial de Supercell, Brawl Stars Wiki EN/ES y lista de Buffies— ${searchNote}):
-1. Comprueba si desde ${currentPatchHistory.lastUpdated} hasta ${todayUtc} figura algún parche oficial de balance, mantenimiento/hotfix, rework, nueva ronda de Buffies, nueva Hipercarga o nuevo brawler jugable en Brawl Stars que aún no esté cubierto en el último parche registrado (${currentPatchHistory.lastUpdated}).
-2. Si NO ha habido ningún parche nuevo posterior a ${currentPatchHistory.lastUpdated} y no hay novedades competitivas reales que requieran cambiar fichas, responde con "hasNewPatch": false, "affectedBrawlers": [], "changes": [].
-3. Si SÍ hubo un parche nuevo posterior a ${currentPatchHistory.lastUpdated} (o mantenimiento de balance relevante no cubierto), indica la fecha exacta del parche ("patchDate"), el nombre actualizado de temporada/parche ("seasonName"), un resumen profesional en español ("summary", 1-2 frases), la lista EXACTA en inglés de los nombres de brawlers afectados ("affectedBrawlers") y los cambios concretos ("changes").
+TAREA (analiza TODAS las señales adjuntas —Estadísticas 3v3 de Brawlify y diferencias vs snapshot anterior, títulos recientes de pros en YouTube RSS, comunidad competitiva, Blog Oficial de Supercell y Wiki EN/ES— ${searchNote}):
+1. Comprueba si hay:
+   a) Un parche oficial de balance, hotfix, rework, nuevos Buffies o nuevo brawler posterior a ${currentPatchHistory.lastUpdated} ("hasNewPatch": true, "updateCategory": "patch" o "new_brawler").
+   b) O una TENDENCIA COMPETITIVA REAL entre parches ("hasMetaShift": true, "updateCategory": "meta_shift"): por ejemplo subida/bajada fuerte y clara de Use Rate o Win Rate en Ranked/Brawlify, consenso entre varios pros de YouTube sobre un brawler que domina o ha caído, counter nuevo descubierto o cambio claro de Star Power/Gadget/Gears de moda.
+2. CRITERIO ESTRICTO ANTI-RUIDO: si NO hay ningún parche nuevo posterior a ${currentPatchHistory.lastUpdated} Y el meta está estable sin evidencia sólida de cambio real de tier o build, responde con "hasNewPatch": false, "hasMetaShift": false, "affectedBrawlers": [], "changes": []. JAMÁS inventes cambios aleatorios diarios sin base real.
+3. SIEMPRE rellena:
+   - "checkSummary": 1 frase breve en español resumiendo qué revisó hoy el radar y su conclusión.
+   - "trending": objeto con hasta 5 brawlers "rising" (En subida 📈) y hasta 3 "falling" (En bajada 📉) basados EXCLUSIVAMENTE en datos reales de las estadísticas 3v3 de Brawlify, menciones recientes de pros en YouTube y contexto del último parche. Todos los nombres en "trending" deben ser nombres oficiales EXACTOS en inglés de Brawlify API.
 
 DEVUELVE ÚNICAMENTE UN OBJETO JSON VÁLIDO (sin texto fuera del JSON, sin markdown si es posible) con esta estructura exacta:
 {
   "hasNewPatch": false,
+  "hasMetaShift": false,
+  "updateCategory": "meta_shift",
   "patchDate": "${todayUtc}",
   "seasonName": "${currentPatchHistory.seasonName}",
   "summary": "...",
+  "checkSummary": "Radar revisado hoy: ...",
   "affectedBrawlers": ["BrawlerName"],
   "changes": [
     {
       "brawler": "BrawlerName",
       "type": "buff",
       "tierChange": "B → A",
-      "impact": "Explicación concreta del cambio numérico o mecánico en español."
+      "impact": "Explicación concreta en español del cambio o tendencia competitiva."
     }
-  ]
+  ],
+  "trending": {
+    "rising": [
+      { "brawler": "BrawlerName", "metric": "3 canales pros / +1.4% Use", "reason": "Motivo concreto en español." }
+    ],
+    "falling": [
+      { "brawler": "BrawlerName", "metric": "-1.8% WR", "reason": "Motivo concreto en español." }
+    ]
+  }
 }
-Reglas para "changes[].type": solo "buff", "nerf", "rework" o "new".`;
+Reglas:
+- "updateCategory": solo "patch", "meta_shift" o "new_brawler".
+- "changes[].type": solo "buff", "nerf", "rework" o "new".`;
 }
 
 export function buildBatchPrompt({
@@ -785,12 +821,163 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
   return diffChanges;
 }
 
-export function buildNextAutoUpdateLog(currentLog, currentMeta, nextMeta, discovery, ctx, todayUtc) {
+function buildFallbackTrendingFromSources(publicSources, currentLog, ctx) {
+  const existingTrending = currentLog?.trending ?? { rising: [], falling: [] };
+  const rising = [];
+  const falling = [];
+  const seenRising = new Set();
+  const seenFalling = new Set();
+
+  const pushUnique = (list, seen, rawItem) => {
+    const rawName = String(rawItem?.brawler ?? '').trim();
+    const canonical = ctx?.brawlerNameByNorm?.get(normalizeKey(rawName)) ?? rawName;
+    if (!canonical || (ctx && !ctx.brawlerNames.has(canonical))) return;
+    if (seen.has(canonical)) return;
+    const reason = String(rawItem?.reason ?? '').trim();
+    if (!reason) return;
+    seen.add(canonical);
+    list.push({
+      brawler: canonical,
+      ...(typeof rawItem?.metric === 'string' && rawItem.metric.trim()
+        ? { metric: rawItem.metric.trim() }
+        : {}),
+      reason,
+    });
+  };
+
+  for (const r of publicSources?.brawlifyStats?.diff?.risers ?? []) {
+    if (rising.length >= 5) break;
+    pushUnique(rising, seenRising, {
+      brawler: r.name,
+      metric: `${r.useRateDelta >= 0 ? '+' : ''}${r.useRateDelta}% Uso · ${r.winRateDelta >= 0 ? '+' : ''}${r.winRateDelta}% WR`,
+      reason: `Subida estadística en mapas 3v3 activos (${r.useRate}% Use Rate / ${r.winRate}% Win Rate).`,
+    });
+  }
+
+  for (const m of publicSources?.youtubePro?.brawlerMentions ?? []) {
+    if (rising.length >= 5) break;
+    pushUnique(rising, seenRising, {
+      brawler: m.brawler,
+      metric: `${m.channelCount} canal(es) pro(s)`,
+      reason: `Fuerte foco en Ranked esta semana (${m.channels.slice(0, 3).join(', ')}).`,
+    });
+  }
+
+  for (const f of publicSources?.brawlifyStats?.diff?.fallers ?? []) {
+    if (falling.length >= 3) break;
+    pushUnique(falling, seenFalling, {
+      brawler: f.name,
+      metric: `${f.useRateDelta}% Uso · ${f.winRateDelta}% WR`,
+      reason: `Descenso en mapas 3v3 de Brawlify (${f.useRate}% Use Rate / ${f.winRate}% Win Rate).`,
+    });
+  }
+
+  for (const item of existingTrending.rising ?? []) {
+    if (rising.length >= 5) break;
+    if (!seenFalling.has(item?.brawler)) {
+      pushUnique(rising, seenRising, item);
+    }
+  }
+
+  for (const item of existingTrending.falling ?? []) {
+    if (falling.length >= 3) break;
+    if (!seenRising.has(item?.brawler)) {
+      pushUnique(falling, seenFalling, item);
+    }
+  }
+
+  return {
+    rising: rising.slice(0, 5),
+    falling: falling.slice(0, 3),
+  };
+}
+
+export function sanitizeTrendingBlock(rawTrending, ctx, fallbackTrending = { rising: [], falling: [] }) {
+  const sanitizeSide = (rawList, fallbackList, maxItems, blockedSet = new Set()) => {
+    const result = [];
+    const seen = new Set();
+
+    const addItem = (item) => {
+      if (!item || typeof item !== 'object') return;
+      const rawName = String(item.brawler ?? '').trim();
+      const canonical = ctx?.brawlerNameByNorm?.get(normalizeKey(rawName)) ?? rawName;
+      if (!canonical || (ctx && !ctx.brawlerNames.has(canonical))) return;
+      if (seen.has(canonical) || blockedSet.has(canonical)) return;
+      const reason = String(item.reason ?? '').trim();
+      if (!reason) return;
+      seen.add(canonical);
+      result.push({
+        brawler: canonical,
+        ...(typeof item.metric === 'string' && item.metric.trim()
+          ? { metric: item.metric.trim() }
+          : {}),
+        reason,
+      });
+    };
+
+    if (Array.isArray(rawList)) {
+      for (const item of rawList) {
+        if (result.length >= maxItems) break;
+        addItem(item);
+      }
+    }
+    if (Array.isArray(fallbackList)) {
+      for (const item of fallbackList) {
+        if (result.length >= maxItems) break;
+        addItem(item);
+      }
+    }
+
+    return result.slice(0, maxItems);
+  };
+
+  const rising = sanitizeSide(rawTrending?.rising, fallbackTrending?.rising, 5);
+  const risingNames = new Set(rising.map((r) => r.brawler));
+  const falling = sanitizeSide(rawTrending?.falling, fallbackTrending?.falling, 3, risingNames);
+
+  return { rising, falling };
+}
+
+function buildDefaultCheckStatus(discovery, publicSources, diffChangesLength) {
+  if (typeof discovery?.checkSummary === 'string' && discovery.checkSummary.trim()) {
+    return discovery.checkSummary.trim();
+  }
+  const yt = publicSources?.youtubePro;
+  const bs = publicSources?.brawlifyStats;
+  const ytText = yt?.ok ? `${yt.channelsOk} canales pros YT (${yt.recentVideos.length} vídeos)` : 'YouTube RSS';
+  const bsText = bs?.hasLiveStats
+    ? `${bs.mapsWithStats} mapas Brawlify 3v3`
+    : `${bs?.fetchedCount ?? 0} mapas Brawlify`;
+  const verdict =
+    diffChangesLength > 0
+      ? `detectadas ${diffChangesLength} actualización(es) competitiva(s)`
+      : 'meta competitivo estable sin cambios necesarios';
+  return `Revisados ${bsText}, ${ytText}, Supercell Blog y Wiki: ${verdict}.`;
+}
+
+export function buildNextAutoUpdateLog(
+  currentLog,
+  currentMeta,
+  nextMeta,
+  discovery,
+  ctx,
+  todayUtc,
+  options = {}
+) {
+  const { todayIso = getTodayIso(), publicSources = null } = options;
   const existingUpdates = Array.isArray(currentLog?.updates) ? currentLog.updates : [];
   const diffChanges = buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx);
+  const fallbackTrending = buildFallbackTrendingFromSources(publicSources, currentLog, ctx);
+  const trending = sanitizeTrendingBlock(discovery?.trending, ctx, fallbackTrending);
+  const lastCheckStatus = buildDefaultCheckStatus(discovery, publicSources, diffChanges.length);
 
   if (diffChanges.length === 0) {
-    return { updates: existingUpdates };
+    return {
+      lastCheckedAt: todayIso,
+      lastCheckStatus,
+      trending,
+      updates: existingUpdates,
+    };
   }
 
   const newBrawlersCount = diffChanges.filter((c) => c.changeType === 'new_brawler').length;
@@ -799,15 +986,29 @@ export function buildNextAutoUpdateLog(currentLog, currentMeta, nextMeta, discov
   ).length;
   const buildChangesCount = diffChanges.filter((c) => c.changeType === 'build_change').length;
 
+  let category = 'meta_shift';
+  if (discovery?.hasNewPatch || discovery?.updateCategory === 'patch') {
+    category = 'patch';
+  } else if (
+    discovery?.updateCategory === 'new_brawler' ||
+    (newBrawlersCount > 0 && newBrawlersCount === diffChanges.length)
+  ) {
+    category = 'new_brawler';
+  } else if (VALID_AUTO_UPDATE_CATEGORIES.has(discovery?.updateCategory)) {
+    category = discovery.updateCategory;
+  }
+
   const id = generateNextUpdateId(todayUtc, existingUpdates);
   const date = formatSpanishDate(todayUtc);
 
   const title =
-    discovery?.hasNewPatch && typeof discovery?.seasonName === 'string' && discovery.seasonName.trim()
+    category === 'patch' && typeof discovery?.seasonName === 'string' && discovery.seasonName.trim()
       ? discovery.seasonName.trim()
       : newBrawlersCount > 0
-        ? `Nuevo brawler + revisión automática (${date})`
-        : `Revisión automática del meta (${date})`;
+        ? `Nuevo brawler + revisión del radar (${date})`
+        : category === 'meta_shift'
+          ? `Tendencia competitiva detectada (${date})`
+          : `Revisión automática del meta (${date})`;
 
   const statsSummary = [
     newBrawlersCount > 0 ? `${newBrawlersCount} brawler(s) nuevo(s)` : '',
@@ -818,14 +1019,17 @@ export function buildNextAutoUpdateLog(currentLog, currentMeta, nextMeta, discov
     .join(', ');
 
   const summary =
-    typeof discovery?.summary === 'string' && discovery.summary.trim() && discovery?.hasNewPatch
+    typeof discovery?.summary === 'string' &&
+    discovery.summary.trim() &&
+    (discovery?.hasNewPatch || discovery?.hasMetaShift)
       ? discovery.summary.trim()
-      : `El robot detectó ${diffChanges.length} actualización(es) competitiva(s)${
+      : `El radar detectó ${diffChanges.length} actualización(es) competitiva(s)${
           statsSummary ? ` (${statsSummary})` : ''
-        } tras analizar Brawlify API y el meta actual.`;
+        } tras analizar métricas de Brawlify, pros en YouTube y notas oficiales.`;
 
   const newEntry = {
     id,
+    category,
     date,
     title,
     summary,
@@ -833,6 +1037,9 @@ export function buildNextAutoUpdateLog(currentLog, currentMeta, nextMeta, discov
   };
 
   return {
+    lastCheckedAt: todayIso,
+    lastCheckStatus,
+    trending,
     updates: [newEntry, ...existingUpdates].slice(0, 50),
   };
 }
@@ -847,8 +1054,10 @@ function writeAtomicJson(targetPath, serializedContent) {
 
 async function runFetchSourcesOnly() {
   const todayUtc = getTodayUtc();
-  console.log(`=== Auto-Update Meta: Prueba de Fuentes Públicas Gratuitas (${todayUtc}) ===`);
+  const todayIso = getTodayIso();
+  console.log(`=== Radar Diario del Meta: Prueba de Fuentes Públicas Gratuitas (${todayUtc}) ===`);
   const currentMeta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+  const previousSnapshot = readJsonIfExists(STATS_SNAPSHOT_PATH, null);
   const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
   const validGears = extractValidGears(matchSource);
 
@@ -858,27 +1067,40 @@ async function runFetchSourcesOnly() {
   const reworkedInApi = preCheck.reworkedInApi;
 
   console.log(
-    `[OK] Brawlify API: ${ctx.brawlers.length} brawlers | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget: ${reworkedInApi.length}`
+    `[OK] Brawlify API: ${ctx.brawlers.length} brawlers | ${ctx.maps.length} mapas | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget: ${reworkedInApi.length}`
   );
 
   const sources = await collectPublicMetaSources({
     ctx,
     currentMeta,
+    previousSnapshot,
     todayUtc,
+    todayIso,
     missingBrawlers,
     reworkedInApi,
     userAgent: 'BrawlMetaPro-SourcesTest/1.0',
   });
 
   for (const st of sources.statuses) {
-    console.log(`[${st.ok ? 'OK' : 'FAIL'}] ${st.name}: ${st.detail}`);
+    const tag = st.ok ? 'OK' : st.optional ? 'OPCIONAL-BLOCK' : 'FAIL';
+    console.log(`[${tag}] ${st.name}: ${st.detail}`);
   }
   console.log(
-    `Resumen fuentes: ${sources.okCount}/${sources.totalCount} operativas | Buffies Wiki: ${sources.buffiesRoster.length} | Nuevos Buffies detectados: ${sources.newlyBuffiedInWiki.map((b) => b.name).join(', ') || 'Ninguno'}`
+    `Resumen fuentes clave: ${sources.okCount}/${sources.totalCount} operativas | Buffies Wiki: ${sources.buffiesRoster.length} | Nuevos Buffies detectados: ${sources.newlyBuffiedInWiki.map((b) => b.name).join(', ') || 'Ninguno'}`
   );
 
-  const preview = formatDiscoverySourcesContext(sources, 2500);
-  console.log('\n--- Vista previa de notas reales recopiladas (máx 2500 chars) ---');
+  if (sources.youtubePro?.brawlerMentions?.length > 0) {
+    console.log(
+      'Top menciones pros YouTube (10 días):',
+      sources.youtubePro.brawlerMentions
+        .slice(0, 8)
+        .map((m) => `${m.brawler} (${m.channelCount}ch/${m.videoCount}v)`)
+        .join(', ')
+    );
+  }
+
+  const preview = formatDiscoverySourcesContext(sources, 3200);
+  console.log('\n--- Vista previa del paquete del Radar Diario (máx 3200 chars) ---');
   console.log(preview);
   console.log('--- Fin vista previa ---');
 
@@ -888,10 +1110,11 @@ async function runFetchSourcesOnly() {
 }
 
 async function runSelfTest() {
-  console.log('=== Auto-Update Meta: Self-Test (sin API key ni escritura en disco) ===');
+  console.log('=== Auto-Update Meta + Radar Diario: Self-Test (sin API key ni escritura en disco) ===');
   const currentMeta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
   const currentPatch = JSON.parse(fs.readFileSync(PATCH_PATH, 'utf8'));
   const currentLog = JSON.parse(fs.readFileSync(AUTO_UPDATE_LOG_PATH, 'utf8'));
+  const currentSnapshot = readJsonIfExists(STATS_SNAPSHOT_PATH, null);
   const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
 
   const validGears = extractValidGears(matchSource);
@@ -901,15 +1124,17 @@ async function runSelfTest() {
   const datasetCheck = validateMetaDataset(currentMeta, ctx, validGears);
   const patchCheck = validatePatchHistory(currentPatch);
   const logCheck = validateAutoUpdateLog(currentLog, ctx);
+  const snapshotCheck = currentSnapshot ? validateMetaStatsSnapshot(currentSnapshot) : [];
 
   if (
     datasetCheck.missingFromMeta.length > 0 ||
     datasetCheck.errors.length > 0 ||
     patchCheck.length > 0 ||
-    logCheck.length > 0
+    logCheck.length > 0 ||
+    snapshotCheck.length > 0
   ) {
     throw new Error(
-      `El dataset actual tiene errores: missing=${datasetCheck.missingFromMeta.length}, metaErrors=${datasetCheck.errors.length}, patchErrors=${patchCheck.length}, logErrors=${logCheck.length}`
+      `El dataset actual tiene errores: missing=${datasetCheck.missingFromMeta.length}, metaErrors=${datasetCheck.errors.length}, patchErrors=${patchCheck.length}, logErrors=${logCheck.length}, snapshotErrors=${snapshotCheck.length}`
     );
   }
   console.log(`Brawlify conectado OK (${ctx.brawlers.length} brawlers, 0 faltantes, 0 errores actuales).`);
@@ -934,18 +1159,63 @@ async function runSelfTest() {
   }
   console.log(`Grounding off por defecto y cadena de fallback (${defaultChain.join(' → ')}) OK.`);
 
-  // Test recolección en vivo de fuentes públicas y compactación de prompts
+  // Test motor matemático de estadísticas Brawlify (winRate / useRate / deltas)
+  const shellyApi = ctx.brawlerBySlug.get('shelly');
+  const coltApi = ctx.brawlerBySlug.get('colt');
+  const simPrevAgg = aggregateBrawlifyMapStats(
+    [
+      { gameMode: { name: 'Gem Grab' }, stats: [{ brawler: shellyApi.id, winRate: 50, useRate: 2.0 }, { brawler: coltApi.id, winRate: 53, useRate: 4.0 }] },
+      { gameMode: { name: 'Brawl Ball' }, stats: [{ brawler: shellyApi.id, winRate: 52, useRate: 3.0 }, { brawler: coltApi.id, winRate: 51, useRate: 3.0 }] },
+    ],
+    ctx
+  );
+  const simCurrAgg = aggregateBrawlifyMapStats(
+    [
+      { gameMode: { name: 'Gem Grab' }, stats: [{ brawler: shellyApi.id, winRate: 56, useRate: 4.2 }, { brawler: coltApi.id, winRate: 48, useRate: 2.1 }] },
+      { gameMode: { name: 'Brawl Ball' }, stats: [{ brawler: shellyApi.id, winRate: 54, useRate: 4.8 }, { brawler: coltApi.id, winRate: 50, useRate: 1.9 }] },
+    ],
+    ctx
+  );
+  const simDiff = computeMetaStatsDiff(
+    { brawlers: simPrevAgg.brawlers },
+    { brawlers: simCurrAgg.brawlers }
+  );
+  if (
+    simCurrAgg.mapsWithStats !== 2 ||
+    simCurrAgg.brawlers.shelly.winRate !== 55 ||
+    simCurrAgg.brawlers.shelly.useRate !== 4.5 ||
+    !simDiff.hasBaseline ||
+    simDiff.risers[0]?.slug !== 'shelly' ||
+    simDiff.risers[0]?.useRateDelta !== 2 ||
+    simDiff.fallers[0]?.slug !== 'colt' ||
+    simDiff.fallers[0]?.useRateDelta !== -1.5
+  ) {
+    throw new Error('aggregateBrawlifyMapStats o computeMetaStatsDiff devolvieron métricas inesperadas.');
+  }
+  console.log('Motor matemático de Win Rate / Use Rate y deltas OK.');
+
+  // Test recolección en vivo de fuentes públicas (incluyendo Radar YouTube RSS) y compactación de prompts
   const todayUtc = getTodayUtc();
+  const todayIso = getTodayIso();
   const sources = await collectPublicMetaSources({
     ctx,
     currentMeta,
+    previousSnapshot: currentSnapshot,
     todayUtc,
+    todayIso,
     userAgent: 'BrawlMetaPro-SelfTest/1.0',
   });
   const formattedSources = formatDiscoverySourcesContext(sources, 10000);
-  if (sources.okCount < 2 || sources.buffiesRoster.length < 20 || formattedSources.length < 500) {
+  if (
+    sources.okCount < 4 ||
+    !sources.youtubePro?.ok ||
+    sources.youtubePro.channelsOk < 6 ||
+    sources.youtubePro.recentVideos.length < 3 ||
+    sources.buffiesRoster.length < 20 ||
+    formattedSources.length < 500
+  ) {
     throw new Error(
-      `collectPublicMetaSources insuficiente: ok=${sources.okCount}/${sources.totalCount}, buffies=${sources.buffiesRoster.length}, chars=${formattedSources.length}`
+      `collectPublicMetaSources insuficiente: ok=${sources.okCount}/${sources.totalCount}, yt=${sources.youtubePro?.channelsOk}/${sources.youtubePro?.channelsTotal} (${sources.youtubePro?.recentVideos?.length}v), buffies=${sources.buffiesRoster.length}`
     );
   }
 
@@ -982,7 +1252,7 @@ async function runSelfTest() {
     );
   }
   console.log(
-    `Fuentes públicas en vivo OK (${sources.okCount}/${sources.totalCount} fuentes, ${sources.buffiesRoster.length} Buffies, discovery=${discoveryP0.length}/${discoveryP1.length}/${discoveryP2.length} chars).`
+    `Radar en vivo OK (${sources.okCount}/${sources.totalCount} fuentes clave, YT=${sources.youtubePro.channelsOk}/${sources.youtubePro.channelsTotal} canales / ${sources.youtubePro.recentVideos.length} vídeos, ${sources.buffiesRoster.length} Buffies, discovery=${discoveryP0.length}/${discoveryP1.length}/${discoveryP2.length} chars).`
   );
 
   // Test simulado de callGeminiWithFallback (429 -> 503 -> éxito + compactación + auth fatal)
@@ -1001,7 +1271,7 @@ async function runSelfTest() {
         if (req.model === 'gemini-3.5-flash-lite') {
           throw new Error('503 UNAVAILABLE: model overloaded');
         }
-        return { text: '{"hasNewPatch": false}' };
+        return { text: '{"hasNewPatch": false, "hasMetaShift": false}' };
       },
     },
   };
@@ -1135,7 +1405,7 @@ async function runSelfTest() {
   }
   console.log(`validatePatchHistory (caso inválido rechazado con ${badPatchErrors.length} errores) OK.`);
 
-  // Test autoUpdateLog helpers + validator
+  // Test autoUpdateLog helpers (con cambios meta_shift Y día estable sin cambios) + validator
   if (formatSpanishDate('2026-12-12') !== '12 de diciembre de 2026') {
     throw new Error('formatSpanishDate devolvió un formato inesperado.');
   }
@@ -1155,30 +1425,82 @@ async function runSelfTest() {
     currentLog,
     simPrev,
     simNext,
-    { hasNewPatch: true, seasonName: 'Parche Test', summary: 'Resumen test', changes: [] },
+    {
+      hasNewPatch: false,
+      hasMetaShift: true,
+      updateCategory: 'meta_shift',
+      seasonName: 'Tendencia Test',
+      summary: 'Resumen meta shift test',
+      checkSummary: 'Radar test OK.',
+      changes: [],
+      trending: {
+        rising: [{ brawler: 'Shelly', metric: '+2.0% Uso', reason: 'Subida test' }],
+        falling: [{ brawler: 'Colt', metric: '-1.5% Uso', reason: 'Bajada test' }],
+      },
+    },
     ctx,
-    '2026-12-12'
+    '2026-12-12',
+    { todayIso, publicSources: sources }
   );
   const simLogTypes = simLog.updates[0].changes.map((c) => c.changeType);
   if (
     simLog.updates[0].id !== '2026-12-12-v2' ||
+    simLog.updates[0].category !== 'meta_shift' ||
     !simLogTypes.includes('new_brawler') ||
-    !simLogTypes.includes('build_change')
+    !simLogTypes.includes('build_change') ||
+    simLog.lastCheckedAt !== todayIso
   ) {
-    throw new Error(`buildNextAutoUpdateLog no generó los tipos esperados: ${simLogTypes.join(',')}`);
+    throw new Error(`buildNextAutoUpdateLog no generó la estructura meta_shift esperada: ${simLogTypes.join(',')}`);
   }
   if (validateAutoUpdateLog(simLog, ctx).length > 0) {
     throw new Error('validateAutoUpdateLog rechazó un log simulado válido.');
   }
+
+  // Verificar regla anti-spam del modal: si no hay cambios, updates[0].id NO cambia
+  const stableLog = buildNextAutoUpdateLog(
+    currentLog,
+    currentMeta,
+    currentMeta,
+    {
+      hasNewPatch: false,
+      hasMetaShift: false,
+      checkSummary: 'Día estable test.',
+      trending: { rising: [{ brawler: 'Shelly', reason: 'Estable arriba' }], falling: [] },
+    },
+    ctx,
+    todayUtc,
+    { todayIso, publicSources: sources }
+  );
+  if (
+    stableLog.updates.length !== currentLog.updates.length ||
+    stableLog.updates[0]?.id !== currentLog.updates[0]?.id ||
+    stableLog.lastCheckStatus !== 'Día estable test.'
+  ) {
+    throw new Error('buildNextAutoUpdateLog alteró updates[] en un día sin cambios.');
+  }
+
   const badLogErrors = validateAutoUpdateLog(
-    { updates: [{ id: '', date: '', title: '', summary: '', changes: [{ brawler: 'FakeBrawler', changeType: 'bad', detail: '', reason: '' }] }] },
+    {
+      lastCheckedAt: 'fecha-mala',
+      trending: { rising: [{ brawler: 'FakeBrawler', reason: '' }], falling: 'bad' },
+      updates: [
+        {
+          id: '',
+          category: 'bad_cat',
+          date: '',
+          title: '',
+          summary: '',
+          changes: [{ brawler: 'FakeBrawler', changeType: 'bad', detail: '', reason: '' }],
+        },
+      ],
+    },
     ctx
   );
-  if (badLogErrors.length < 6) {
-    throw new Error('validateAutoUpdateLog no rechazó el caso inválido.');
+  if (badLogErrors.length < 10) {
+    throw new Error(`validateAutoUpdateLog no rechazó todos los errores inválidos (${badLogErrors.length}).`);
   }
-  console.log(`autoUpdateLog helpers + validador (${badLogErrors.length} errores inválidos detectados) OK.`);
-  console.log('SELF-TEST COMPLETADO CON ÉXITO: Todos los validadores y fuentes públicas responden correctamente.');
+  console.log(`autoUpdateLog helpers + regla modal-safe + validador (${badLogErrors.length} errores detectados) OK.`);
+  console.log('SELF-TEST COMPLETADO CON ÉXITO: Radar diario, métricas, validadores y fallbacks verificados.');
 }
 
 async function main() {
@@ -1192,12 +1514,17 @@ async function main() {
   }
 
   const todayUtc = getTodayUtc();
+  const todayIso = getTodayIso();
   const rawCurrentMetaText = fs.readFileSync(META_PATH, 'utf8');
   const rawCurrentPatchText = fs.readFileSync(PATCH_PATH, 'utf8');
   const rawCurrentAutoLogText = fs.readFileSync(AUTO_UPDATE_LOG_PATH, 'utf8');
+  const rawCurrentSnapshotText = fs.existsSync(STATS_SNAPSHOT_PATH)
+    ? fs.readFileSync(STATS_SNAPSHOT_PATH, 'utf8')
+    : '';
   const currentMeta = JSON.parse(rawCurrentMetaText);
   const currentPatchHistory = JSON.parse(rawCurrentPatchText);
   const currentAutoUpdateLog = JSON.parse(rawCurrentAutoLogText);
+  const previousSnapshot = rawCurrentSnapshotText ? JSON.parse(rawCurrentSnapshotText) : null;
   const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
   const validGears = extractValidGears(matchSource);
 
@@ -1209,7 +1536,7 @@ async function main() {
   const reworkedInApi = preCheck.reworkedInApi;
 
   console.log(
-    `Brawlify API: ${ctx.brawlers.length} brawlers | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget en API: ${reworkedInApi.length}`
+    `Brawlify API: ${ctx.brawlers.length} brawlers | ${ctx.maps.length} mapas | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget en API: ${reworkedInApi.length}`
   );
   if (missingBrawlers.length > 0) {
     console.log('Nuevos brawlers detectados:', missingBrawlers.map((m) => m.name).join(', '));
@@ -1218,17 +1545,20 @@ async function main() {
     console.log('Reworks detectados en API:', reworkedInApi.map((r) => r.name).join(', '));
   }
 
-  console.log('[2/5] Recolectando fuentes públicas gratuitas (Supercell Blog ES/EN, Brawl Stars Wiki EN/ES y Buffies)...');
+  console.log('[2/5] Recolectando Radar Diario gratuito (Brawlify Stats 3v3, YouTube Pros RSS, Reddit, Supercell y Wiki)...');
   const publicSources = await collectPublicMetaSources({
     ctx,
     currentMeta,
+    previousSnapshot,
     todayUtc,
+    todayIso,
     missingBrawlers,
     reworkedInApi,
     userAgent: 'BrawlMetaPro-AutoUpdate/1.0',
   });
   for (const st of publicSources.statuses) {
-    console.log(` - [${st.ok ? 'OK' : 'WARN'}] ${st.name}: ${st.detail}`);
+    const label = st.ok ? 'OK' : st.optional ? 'OPT' : 'WARN';
+    console.log(` - [${label}] ${st.name}: ${st.detail}`);
   }
   const newlyBuffiedInWiki = publicSources.newlyBuffiedInWiki ?? [];
   if (newlyBuffiedInWiki.length > 0) {
@@ -1237,6 +1567,15 @@ async function main() {
       newlyBuffiedInWiki.map((b) => b.name).join(', ')
     );
   }
+
+  const nextStatsSnapshot = publicSources.brawlifyStats?.snapshotToSave ?? {
+    lastCheckedAt: todayIso,
+    updatedAt: previousSnapshot?.updatedAt ?? null,
+    sourceStatus: 'unavailable',
+    mapsSampled: 0,
+    mapsWithStats: 0,
+    brawlers: previousSnapshot?.brawlers ?? {},
+  };
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
@@ -1252,7 +1591,7 @@ async function main() {
   const useSearch = isSearchGroundingEnabled();
   const ai = new GoogleGenAI({ apiKey });
   console.log(
-    `[3/5] Analizando novedades y cambios del meta con Gemini Free Tier (${modelChain.join(' → ')}, searchGrounding=${useSearch})...`
+    `[3/5] Analizando radar diario y tendencias del meta con Gemini Free Tier (${modelChain.join(' → ')}, searchGrounding=${useSearch})...`
   );
 
   const discoveryRes = await callGeminiWithFallback(
@@ -1274,14 +1613,51 @@ async function main() {
   const discovery = extractJsonFromResponse(discoveryRes.text);
 
   const hasNewPatch = Boolean(discovery?.hasNewPatch);
-  if (
-    !hasNewPatch &&
-    missingBrawlers.length === 0 &&
-    reworkedInApi.length === 0 &&
-    newlyBuffiedInWiki.length === 0
-  ) {
+  const hasMetaShift = Boolean(discovery?.hasMetaShift);
+  const hasTargetUpdates =
+    hasNewPatch ||
+    hasMetaShift ||
+    missingBrawlers.length > 0 ||
+    reworkedInApi.length > 0 ||
+    newlyBuffiedInWiki.length > 0;
+
+  if (!hasTargetUpdates) {
     console.log(
-      `Sin novedades: no hay brawlers nuevos, reworks ni nuevos parches desde ${currentPatchHistory.lastUpdated}.`
+      `Meta estable hoy (${todayUtc}): sin parches ni cambios significativos en el radar. Se refrescan lastCheckedAt, trending y snapshot sin disparar modal.`
+    );
+    const stableAutoLog = buildNextAutoUpdateLog(
+      currentAutoUpdateLog,
+      currentMeta,
+      currentMeta,
+      discovery,
+      ctx,
+      todayUtc,
+      { todayIso, publicSources }
+    );
+    const stableLogErrors = validateAutoUpdateLog(stableAutoLog, ctx);
+    const stableSnapshotErrors = validateMetaStatsSnapshot(nextStatsSnapshot);
+    if (stableLogErrors.length > 0 || stableSnapshotErrors.length > 0) {
+      throw new Error(
+        `Validación fallida al actualizar estado del radar:\n * ${[...stableLogErrors, ...stableSnapshotErrors].join('\n * ')}`
+      );
+    }
+
+    const nextAutoLogText = `${JSON.stringify(stableAutoLog, null, 2)}\n`;
+    const nextSnapshotText = `${JSON.stringify(nextStatsSnapshot, null, 2)}\n`;
+    const autoLogChanged = nextAutoLogText !== rawCurrentAutoLogText;
+    const snapshotChanged = nextSnapshotText !== rawCurrentSnapshotText;
+
+    if (DRY_RUN) {
+      console.log(
+        `[DRY-RUN] Radar verificado OK (meta estable). Cambios -> autoUpdateLog.json: ${autoLogChanged}, metaStatsSnapshot.json: ${snapshotChanged}. No se escribió en disco.`
+      );
+      return;
+    }
+
+    if (autoLogChanged) writeAtomicJson(AUTO_UPDATE_LOG_PATH, nextAutoLogText);
+    if (snapshotChanged) writeAtomicJson(STATS_SNAPSHOT_PATH, nextSnapshotText);
+    console.log(
+      `OK: Radar diario actualizado sin cambios de fichas (autoUpdateLog=${autoLogChanged}, snapshot=${snapshotChanged}).`
     );
     return;
   }
@@ -1307,7 +1683,7 @@ async function main() {
     if (matchedName) {
       targetSlugSet.add(slugifyBrawler(matchedName));
     } else {
-      console.warn(`Aviso: "${nameOrSlug}" mencionado en el parche aún no existe en Brawlify API; se omite.`);
+      console.warn(`Aviso: "${nameOrSlug}" mencionado en el radar aún no existe en Brawlify API; se omite.`);
     }
   }
 
@@ -1316,7 +1692,7 @@ async function main() {
     .filter(Boolean);
 
   console.log(
-    `[4/5] Actualizando ${targetBrawlers.length} brawler(s): ${targetBrawlers.map((b) => b.name).join(', ') || 'ninguno'}`
+    `[4/5] Actualizando ${targetBrawlers.length} brawler(s) (${hasNewPatch ? 'Parche Oficial' : hasMetaShift ? 'Tendencia Competitiva' : 'Sincronización'}): ${targetBrawlers.map((b) => b.name).join(', ') || 'ninguno'}`
   );
 
   const updatedEntries = {};
@@ -1415,27 +1791,33 @@ async function main() {
 
   console.log('[5/5] Mezclando y ejecutando validación estricta global...');
   const nextMeta = { ...currentMeta, ...updatedEntries };
-  const nextPatchHistory = buildNextPatchHistory(
-    currentPatchHistory,
-    discovery,
-    missingBrawlers,
-    reworkedInApi,
-    nextMeta,
-    ctx,
-    todayUtc
-  );
+  const shouldUpdatePatchHistory =
+    hasNewPatch || missingBrawlers.length > 0 || reworkedInApi.length > 0;
+  const nextPatchHistory = shouldUpdatePatchHistory
+    ? buildNextPatchHistory(
+        currentPatchHistory,
+        discovery,
+        missingBrawlers,
+        reworkedInApi,
+        nextMeta,
+        ctx,
+        todayUtc
+      )
+    : currentPatchHistory;
   const nextAutoUpdateLog = buildNextAutoUpdateLog(
     currentAutoUpdateLog,
     currentMeta,
     nextMeta,
     discovery,
     ctx,
-    todayUtc
+    todayUtc,
+    { todayIso, publicSources }
   );
 
   const finalDatasetCheck = validateMetaDataset(nextMeta, ctx, validGears);
   const finalPatchCheck = validatePatchHistory(nextPatchHistory);
   const finalAutoLogCheck = validateAutoUpdateLog(nextAutoUpdateLog, ctx);
+  const finalSnapshotCheck = validateMetaStatsSnapshot(nextStatsSnapshot);
 
   if (finalDatasetCheck.missingFromMeta.length > 0) {
     throw new Error(
@@ -1445,33 +1827,42 @@ async function main() {
   if (
     finalDatasetCheck.errors.length > 0 ||
     finalPatchCheck.length > 0 ||
-    finalAutoLogCheck.length > 0
+    finalAutoLogCheck.length > 0 ||
+    finalSnapshotCheck.length > 0
   ) {
-    const allErrors = [...finalDatasetCheck.errors, ...finalPatchCheck, ...finalAutoLogCheck];
+    const allErrors = [
+      ...finalDatasetCheck.errors,
+      ...finalPatchCheck,
+      ...finalAutoLogCheck,
+      ...finalSnapshotCheck,
+    ];
     throw new Error(`Validación global fallida (${allErrors.length} errores):\n * ${allErrors.join('\n * ')}`);
   }
 
   const nextMetaText = `${JSON.stringify(nextMeta, null, 2)}\n`;
   const nextPatchText = `${JSON.stringify(nextPatchHistory, null, 2)}\n`;
   const nextAutoLogText = `${JSON.stringify(nextAutoUpdateLog, null, 2)}\n`;
+  const nextSnapshotText = `${JSON.stringify(nextStatsSnapshot, null, 2)}\n`;
 
   // Verify strict JSON roundtrip before considering write
   JSON.parse(nextMetaText);
   JSON.parse(nextPatchText);
   JSON.parse(nextAutoLogText);
+  JSON.parse(nextSnapshotText);
 
   const metaChanged = nextMetaText !== rawCurrentMetaText;
   const patchChanged = nextPatchText !== rawCurrentPatchText;
   const autoLogChanged = nextAutoLogText !== rawCurrentAutoLogText;
+  const snapshotChanged = nextSnapshotText !== rawCurrentSnapshotText;
 
-  if (!metaChanged && !patchChanged && !autoLogChanged) {
+  if (!metaChanged && !patchChanged && !autoLogChanged && !snapshotChanged) {
     console.log('Sin diferencias materiales tras la validación; no se modifican los archivos JSON.');
     return;
   }
 
   if (DRY_RUN) {
     console.log(
-      `[DRY-RUN] Validación superada con 0 errores. Cambios detectados -> metaBuilds.json: ${metaChanged}, patchHistory.json: ${patchChanged}, autoUpdateLog.json: ${autoLogChanged}. No se escribió en disco.`
+      `[DRY-RUN] Validación superada con 0 errores. Cambios detectados -> metaBuilds.json: ${metaChanged}, patchHistory.json: ${patchChanged}, autoUpdateLog.json: ${autoLogChanged}, metaStatsSnapshot.json: ${snapshotChanged}. No se escribió en disco.`
     );
     return;
   }
@@ -1479,6 +1870,7 @@ async function main() {
   if (metaChanged) writeAtomicJson(META_PATH, nextMetaText);
   if (patchChanged) writeAtomicJson(PATCH_PATH, nextPatchText);
   if (autoLogChanged) writeAtomicJson(AUTO_UPDATE_LOG_PATH, nextAutoLogText);
+  if (snapshotChanged) writeAtomicJson(STATS_SNAPSHOT_PATH, nextSnapshotText);
 
   console.log(
     `OK: Actualización completada (${Object.keys(updatedEntries).length} fichas actualizadas, ${Object.keys(nextMeta).length} totales, ${nextAutoUpdateLog.updates.length} entradas en autoUpdateLog.json, 0 errores).`

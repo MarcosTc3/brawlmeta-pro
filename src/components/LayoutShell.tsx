@@ -9,12 +9,14 @@ import {
   Users,
 } from 'lucide-react';
 import type { AppTab } from '../types/brawl';
+import { formatRelativeRadarTime } from '../utils/relativeTime';
 
 interface LayoutShellProps {
   activeTab: AppTab;
   onSelectTab: (tab: AppTab) => void;
   maxedCount: number;
   hasUnreadUpdates?: boolean;
+  lastCheckedAt?: string;
   children: ReactNode;
 }
 
@@ -32,37 +34,57 @@ export function LayoutShell({
   onSelectTab,
   maxedCount,
   hasUnreadUpdates = false,
+  lastCheckedAt,
   children,
 }: LayoutShellProps) {
+  const radarTime = formatRelativeRadarTime(lastCheckedAt);
+
   return (
     <div className="min-h-screen bg-[#080C14] text-slate-100 flex flex-col">
       {/* Top App Header */}
       <header className="sticky top-0 z-30 border-b border-[#1F2D45] bg-[#080C14]/95 backdrop-blur-md pt-safe">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3.5 py-2.5 sm:px-6">
-          <button
-            type="button"
-            onClick={() => onSelectTab('brawlers')}
-            className="flex items-center gap-2.5 text-left focus:outline-none"
-          >
-            <img
-              src="/icons/icon.svg"
-              alt="BrawlMeta Pro"
-              className="h-9 w-9 shrink-0 rounded-xl border border-[#1F2D45]"
-            />
-            <div className="leading-none">
-              <div className="flex items-center gap-1.5">
-                <span className="font-display text-xl font-extrabold tracking-wide text-white">
-                  BRAWLMETA
-                </span>
-                <span className="rounded bg-[#F5B800] px-1.5 py-0.5 font-display text-xs font-extrabold text-[#080C14]">
-                  PRO
-                </span>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onSelectTab('brawlers')}
+              className="flex items-center gap-2.5 text-left focus:outline-none"
+            >
+              <img
+                src="/icons/icon.svg"
+                alt="BrawlMeta Pro"
+                className="h-9 w-9 shrink-0 rounded-xl border border-[#1F2D45]"
+              />
+              <div className="leading-none">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-display text-xl font-extrabold tracking-wide text-white">
+                    BRAWLMETA
+                  </span>
+                  <span className="rounded bg-[#F5B800] px-1.5 py-0.5 font-display text-xs font-extrabold text-[#080C14]">
+                    PRO
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] font-medium text-slate-400">
+                  Meta T57 · Brawlidays
+                </p>
               </div>
-              <p className="mt-0.5 text-[11px] font-medium text-slate-400">
-                Meta T57 · Brawlidays
-              </p>
-            </div>
-          </button>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onSelectTab('patches')}
+              title={`Radar diario: revisado ${radarTime.relative} (${radarTime.exact})`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] font-bold text-emerald-300 transition hover:border-emerald-400/60 hover:bg-emerald-500/15 active:scale-95"
+            >
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="sm:hidden truncate max-w-[115px]">
+                Radar: {radarTime.relative}
+              </span>
+              <span className="hidden sm:inline">
+                Radar diario: revisado {radarTime.relative}
+              </span>
+            </button>
+          </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-1 md:flex" aria-label="Navegación principal">

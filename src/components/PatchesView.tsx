@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  Activity,
   ArrowDownRight,
   ArrowUpRight,
   BellRing,
@@ -11,20 +12,27 @@ import {
   ChevronUp,
   RefreshCw,
   Sparkles,
+  TrendingDown,
+  TrendingUp,
 } from 'lucide-react';
 import patchHistoryJson from '../data/patchHistory.json';
 import type {
   AutoUpdateEntry,
   EnrichedBrawler,
+  MetaTrendingData,
   PatchChange,
   PatchHistoryData,
 } from '../types/brawl';
 import { slugifyBrawler } from '../utils/brawlerMatch';
-import { AUTO_UPDATE_BADGES } from './AutoUpdateModal';
+import { formatRelativeRadarTime } from '../utils/relativeTime';
+import { AUTO_UPDATE_BADGES, AUTO_UPDATE_CATEGORY_META } from './AutoUpdateModal';
 
 interface PatchesViewProps {
   brawlers: EnrichedBrawler[];
   updates: AutoUpdateEntry[];
+  lastCheckedAt?: string;
+  lastCheckStatus?: string;
+  trending?: MetaTrendingData | null;
   hasUnreadUpdates: boolean;
   onMarkUpdatesSeen: () => void;
   onPreviewUpdateModal: () => void;
@@ -62,6 +70,9 @@ const TYPE_META: Record<
 export function PatchesView({
   brawlers,
   updates,
+  lastCheckedAt,
+  lastCheckStatus,
+  trending,
   hasUnreadUpdates,
   onMarkUpdatesSeen,
   onPreviewUpdateModal,
@@ -70,6 +81,11 @@ export function PatchesView({
   const [filterType, setFilterType] = useState<'ALL' | PatchChange['type']>('ALL');
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>(() =>
     updates[0] ? { [updates[0].id]: true } : {}
+  );
+
+  const radarTime = useMemo(
+    () => formatRelativeRadarTime(lastCheckedAt),
+    [lastCheckedAt]
   );
 
   const brawlerMap = useMemo(() => {
@@ -92,16 +108,20 @@ export function PatchesView({
     }));
   };
 
+  const hasTrending =
+    Boolean(trending) &&
+    ((trending?.rising?.length ?? 0) > 0 || (trending?.falling?.length ?? 0) > 0);
+
   return (
     <section className="space-y-5 animate-fade-in">
       {/* Header + Subtle Preview Button */}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
-            NOVEDADES Y PARCHES
+            RADAR DEL META Y PARCHES
           </h1>
           <p className="text-xs text-slate-400">
-            Registro automático de revisiones del robot y balance oficial de Brawl Stars.
+            Vigilancia diaria de tendencias Ranked, métricas Brawlify, pros y parches oficiales.
           </p>
         </div>
 
@@ -114,6 +134,159 @@ export function PatchesView({
           <span>Probar aviso de novedades</span>
         </button>
       </div>
+
+      {/* Live Radar Status Banner */}
+      <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-[#0F1624] to-[#1FA8FF]/10 p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            </span>
+            <Activity className="h-4 w-4 text-emerald-400" />
+            <span className="text-xs font-extrabold text-white sm:text-sm">
+              Radar diario: revisado {radarTime.relative}
+            </span>
+          </div>
+          <span className="text-[11px] font-semibold text-emerald-300/90">
+            {radarTime.exact}
+          </span>
+        </div>
+        {lastCheckStatus && (
+          <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+            {lastCheckStatus}
+          </p>
+        )}
+      </div>
+
+      {/* Tendencias del Meta Ahora */}
+      {hasTrending && (
+        <div className="rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5 sm:p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#F5B800]" />
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
+                Tendencias del Meta Ahora
+              </h2>
+            </div>
+            <span className="text-[11px] font-semibold text-slate-400">
+              Toca un brawler para abrir su ficha
+            </span>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-2">
+            {/* Rising */}
+            <div className="space-y-2 rounded-xl border border-emerald-500/25 bg-[#080C14]/70 p-2.5 sm:p-3">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
+                <TrendingUp className="h-4 w-4" />
+                <span>En subida 📈 ({trending?.rising?.length ?? 0})</span>
+              </div>
+              <div className="space-y-2">
+                {(trending?.rising ?? []).map((item) => {
+                  const slug = slugifyBrawler(item.brawler);
+                  const match = brawlerMap.get(slug);
+                  return (
+                    <button
+                      key={`rising-${item.brawler}`}
+                      type="button"
+                      onClick={() => match && onSelectBrawler(match.slug)}
+                      disabled={!match}
+                      className="flex w-full items-start gap-2.5 rounded-xl border border-[#1F2D45] bg-[#162033]/65 p-2.5 text-left transition hover:border-emerald-400/50 active:scale-[0.99] disabled:cursor-default"
+                    >
+                      {match ? (
+                        <img
+                          src={match.api.imageUrl2 || match.api.imageUrl}
+                          alt={item.brawler}
+                          loading="lazy"
+                          className="h-10 w-10 shrink-0 rounded-lg border border-[#1F2D45] bg-[#080C14] p-0.5 object-contain"
+                        />
+                      ) : (
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1F2D45] bg-[#080C14] font-display text-sm font-extrabold text-emerald-300">
+                          {item.brawler.slice(0, 2).toUpperCase()}
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-1">
+                          <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-white">
+                            {item.brawler}
+                            {match && <ChevronRight className="h-3 w-3 text-slate-400" />}
+                          </span>
+                          {item.metric && (
+                            <span className="rounded border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300">
+                              {item.metric}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                          {item.reason}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Falling */}
+            <div className="space-y-2 rounded-xl border border-rose-500/25 bg-[#080C14]/70 p-2.5 sm:p-3">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-rose-300">
+                <TrendingDown className="h-4 w-4" />
+                <span>En bajada 📉 ({trending?.falling?.length ?? 0})</span>
+              </div>
+              {(trending?.falling?.length ?? 0) === 0 ? (
+                <p className="rounded-xl border border-[#1F2D45] bg-[#162033]/40 p-3 text-xs text-slate-400">
+                  Sin caídas pronunciadas detectadas en la revisión de hoy.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {(trending?.falling ?? []).map((item) => {
+                    const slug = slugifyBrawler(item.brawler);
+                    const match = brawlerMap.get(slug);
+                    return (
+                      <button
+                        key={`falling-${item.brawler}`}
+                        type="button"
+                        onClick={() => match && onSelectBrawler(match.slug)}
+                        disabled={!match}
+                        className="flex w-full items-start gap-2.5 rounded-xl border border-[#1F2D45] bg-[#162033]/65 p-2.5 text-left transition hover:border-rose-400/50 active:scale-[0.99] disabled:cursor-default"
+                      >
+                        {match ? (
+                          <img
+                            src={match.api.imageUrl2 || match.api.imageUrl}
+                            alt={item.brawler}
+                            loading="lazy"
+                            className="h-10 w-10 shrink-0 rounded-lg border border-[#1F2D45] bg-[#080C14] p-0.5 object-contain"
+                          />
+                        ) : (
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1F2D45] bg-[#080C14] font-display text-sm font-extrabold text-rose-300">
+                            {item.brawler.slice(0, 2).toUpperCase()}
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-1">
+                            <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-white">
+                              {item.brawler}
+                              {match && <ChevronRight className="h-3 w-3 text-slate-400" />}
+                            </span>
+                            {item.metric && (
+                              <span className="rounded border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-300">
+                                {item.metric}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                            {item.reason}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Historial de Auto-Actualizaciones (Collapsible by date) */}
       <div className="space-y-2.5">
@@ -152,6 +325,9 @@ export function PatchesView({
             {updates.map((entry, idx) => {
               const isOpen = Boolean(expandedIds[entry.id]);
               const isLatestUnread = idx === 0 && hasUnreadUpdates;
+              const categoryMeta =
+                AUTO_UPDATE_CATEGORY_META[entry.category ?? 'patch'] ??
+                AUTO_UPDATE_CATEGORY_META.patch;
 
               return (
                 <div
@@ -170,6 +346,11 @@ export function PatchesView({
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${categoryMeta.badgeClass}`}
+                        >
+                          {categoryMeta.label}
+                        </span>
                         <span className="inline-flex items-center gap-1 rounded-md bg-[#162033] px-2 py-0.5 text-[10px] font-bold text-[#38BDF8]">
                           <Calendar className="h-3 w-3" />
                           {entry.date}
