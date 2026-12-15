@@ -33,7 +33,15 @@ const STATS_SNAPSHOT_PATH = path.join(ROOT, 'src', 'data', 'metaStatsSnapshot.js
 const MATCH_PATH = path.join(ROOT, 'src', 'utils', 'brawlerMatch.ts');
 
 export const DEFAULT_MODEL = 'gemini-3.8-flash';
-export const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+export const FALLBACK_MODELS = [
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.6-flash',
+  'gemini-3.1-flash-lite',
+  'gemini-4-hydrogen',
+];
+const DEFAULT_RETRY_DELAYS_MS = [5000, 15000, 30000];
+const DEFAULT_SECOND_ROUND_DELAY_MS = 45000;
 const BATCH_SIZE = 4;
 const INTER_BATCH_DELAY_MS = 2500;
 
@@ -194,6 +202,13 @@ function formatGeminiError(err, model, useSearch) {
   return `Error consultando Gemini (${model}, searchGrounding=${useSearch}): ${msg}`;
 }
 
+export function isGeminiSaturationError(err) {
+  if (!err) return false;
+  if (err.code === 'GEMINI_SATURATED') return true;
+  const msg = err?.message || String(err);
+  return /503|UNAVAILABLE|429|RESOURCE_EXHAUSTED|overloaded|saturad/i.test(msg);
+}
+
 export async function callGeminiWithFallback(
   ai,
   modelChain,
@@ -201,106 +216,157 @@ export async function callGeminiWithFallback(
   label,
   options = {}
 ) {
-  const models = Array.isArray(modelChain) && modelChain.length > 0 ? modelChain : FALLBACK_MODELS;
+  const baseModels =
+    Array.isArray(modelChain) && modelChain.length > 0 ? modelChain : FALLBACK_MODELS;
   const {
     useSearch = isSearchGroundingEnabled(),
-    retryDelayMs = 3000,
+    retryDelaysMs = DEFAULT_RETRY_DELAYS_MS,
+    secondRoundDelayMs = DEFAULT_SECOND_ROUND_DELAY_MS,
+    maxAttemptsPerModel = 4,
   } = options;
 
   let attemptUseSearch = Boolean(useSearch);
   const errors = [];
+  const unavailableModels = new Set();
+  let sawSaturation = false;
+  let lastCompactLevel = 0;
 
-  for (let modelIdx = 0; modelIdx < models.length; modelIdx += 1) {
-    const model = models[modelIdx];
-    const compactLevel = Math.min(modelIdx, 2);
-    const hasNextModel = modelIdx < models.length - 1;
-    const prompt =
-      typeof promptOrBuilder === 'function'
-        ? promptOrBuilder({ compactLevel, model, useSearch: attemptUseSearch })
-        : promptOrBuilder;
+  for (let round = 1; round <= 2; round += 1) {
+    const modelsThisRound = baseModels.filter((m) => !unavailableModels.has(m));
+    if (modelsThisRound.length === 0) break;
 
-    const maxAttempts = 2;
-    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-      try {
-        const request = {
-          model,
-          contents: prompt,
-          ...(attemptUseSearch ? { config: { tools: [{ googleSearch: {} }] } } : {}),
-        };
-        const response = await ai.models.generateContent(request);
-        if (attemptUseSearch) {
-          logGroundingSources(response, label);
-        }
-        const text = getResponseText(response);
-        if (!text) {
-          throw new Error('La respuesta de Gemini llegó vacía.');
-        }
-        if (modelIdx > 0) {
-          console.log(
-            `[Gemini ${label}] Recuperado usando modelo fallback: ${model} (compactLevel=${compactLevel}, searchGrounding=${attemptUseSearch}).`
-          );
-        }
-        return { text, modelUsed: model, compactLevel };
-      } catch (err) {
-        const msg = err?.message || String(err);
-        const isGroundingMsg = /grounding|google_search/i.test(msg);
-        const isQuotaOrRateMsg = /429|RESOURCE_EXHAUSTED|quota|rate.?limit|TPM/i.test(msg);
-        const isAuthFatal =
-          !isGroundingMsg &&
-          !isQuotaOrRateMsg &&
-          /401|API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(msg);
+    if (round === 2) {
+      console.warn(
+        `[Gemini ${label}] Saturación temporal en toda la cadena (${modelsThisRound.join(' → ')}). Esperando ${Math.round(
+          secondRoundDelayMs / 1000
+        )}s para segunda vuelta...`
+      );
+      await sleep(secondRoundDelayMs);
+    }
 
-        if (isAuthFatal) {
-          throw new Error(formatGeminiError(err, model, attemptUseSearch));
-        }
+    for (let i = 0; i < modelsThisRound.length; i += 1) {
+      const model = modelsThisRound[i];
+      const originalIdx = Math.max(0, baseModels.indexOf(model));
+      const compactLevel = round === 2 ? 2 : Math.min(originalIdx, 2);
+      lastCompactLevel = compactLevel;
+      const hasNextModel = i < modelsThisRound.length - 1;
+      const prompt =
+        typeof promptOrBuilder === 'function'
+          ? promptOrBuilder({ compactLevel, model, useSearch: attemptUseSearch, round })
+          : promptOrBuilder;
 
-        const isImmediateFallback =
-          isQuotaOrRateMsg ||
-          isGroundingMsg ||
-          /404|NOT_FOUND|not found|too large|context length|token limit/i.test(msg);
-
-        const isTransient =
-          /503|UNAVAILABLE|ETIMEDOUT|ECONNRESET|fetch failed|overloaded|vacía/i.test(msg);
-
-        if (isImmediateFallback) {
-          errors.push(`${model}: ${msg}`);
-          if (isGroundingMsg) {
-            attemptUseSearch = false;
+      for (let attempt = 1; attempt <= maxAttemptsPerModel; attempt += 1) {
+        try {
+          const request = {
+            model,
+            contents: prompt,
+            ...(attemptUseSearch ? { config: { tools: [{ googleSearch: {} }] } } : {}),
+          };
+          const response = await ai.models.generateContent(request);
+          if (attemptUseSearch) {
+            logGroundingSources(response, label);
           }
-          if (hasNextModel) {
+          const text = getResponseText(response);
+          if (!text) {
+            throw new Error('La respuesta de Gemini llegó vacía.');
+          }
+          if (originalIdx > 0 || round > 1 || attempt > 1) {
+            console.log(
+              `[Gemini ${label}] Respuesta OK con "${model}" (ronda=${round}, intento=${attempt}, compactLevel=${compactLevel}, searchGrounding=${attemptUseSearch}).`
+            );
+          }
+          return { text, modelUsed: model, compactLevel, round, attempt };
+        } catch (err) {
+          const msg = err?.message || String(err);
+          const isGroundingMsg = /grounding|google_search/i.test(msg);
+          const isNotFoundMsg = /404|NOT_FOUND|not found/i.test(msg);
+          const isRateOrQuotaMsg = /429|RESOURCE_EXHAUSTED|quota|rate.?limit|TPM/i.test(msg);
+          const isAuthFatal =
+            !isGroundingMsg &&
+            !isRateOrQuotaMsg &&
+            /401|API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(msg);
+
+          if (isAuthFatal) {
+            throw new Error(formatGeminiError(err, model, attemptUseSearch));
+          }
+
+          if (isGroundingMsg) {
+            errors.push(`${model}: ${msg}`);
+            attemptUseSearch = false;
             console.warn(
-              `[Gemini ${label}] "${model}" devolvió cuota/modelo/grounding (${msg}). Cambiando a "${models[modelIdx + 1]}" (compactLevel=${Math.min(modelIdx + 1, 2)})...`
+              `[Gemini ${label}] "${model}" rechazó Search Grounding (${msg}). Cambiando sin grounding...`
             );
             break;
           }
-          throw new Error(formatGeminiError(err, model, attemptUseSearch));
-        }
 
-        if (isTransient && attempt < maxAttempts) {
-          console.warn(
-            `[Gemini ${label}] Error temporal en "${model}" (${msg}). Reintentando en ${Math.round(retryDelayMs / 1000)}s...`
-          );
-          await sleep(retryDelayMs);
-          continue;
-        }
+          if (isNotFoundMsg) {
+            errors.push(`${model}: ${msg}`);
+            unavailableModels.add(model);
+            console.warn(
+              `[Gemini ${label}] "${model}" devolvió 404 NOT_FOUND (${msg}). Saltando de inmediato al siguiente modelo...`
+            );
+            break;
+          }
 
-        errors.push(`${model}: ${msg}`);
-        if (hasNextModel) {
-          console.warn(
-            `[Gemini ${label}] Fallo en "${model}" (${msg}). Probando modelo fallback "${models[modelIdx + 1]}"...`
-          );
+          const isContextTooLarge = /too large|context length|token limit/i.test(msg);
+          if (isContextTooLarge) {
+            errors.push(`${model}: ${msg}`);
+            console.warn(
+              `[Gemini ${label}] "${model}" superó tamaño/tokens (${msg}). Saltando a siguiente modelo con mayor compactación...`
+            );
+            break;
+          }
+
+          const isRetryableSpike =
+            isRateOrQuotaMsg ||
+            /503|UNAVAILABLE|ETIMEDOUT|ECONNRESET|fetch failed|overloaded|vacía/i.test(msg);
+
+          if (isRetryableSpike) {
+            sawSaturation = true;
+            if (attempt < maxAttemptsPerModel) {
+              const waitMs =
+                retryDelaysMs[Math.min(attempt - 1, retryDelaysMs.length - 1)] ?? 5000;
+              console.warn(
+                `[Gemini ${label}] Pico temporal en "${model}" (${msg}). Reintentando (${attempt}/${maxAttemptsPerModel - 1}) en ${Math.round(
+                  waitMs / 1000
+                )}s...`
+              );
+              await sleep(waitMs);
+              continue;
+            }
+            errors.push(`${model} (ronda ${round}): ${msg}`);
+            if (hasNextModel) {
+              console.warn(
+                `[Gemini ${label}] "${model}" agotó reintentos por saturación/cuota. Cambiando a "${modelsThisRound[i + 1]}"...`
+              );
+            }
+            break;
+          }
+
+          errors.push(`${model}: ${msg}`);
+          if (hasNextModel) {
+            console.warn(
+              `[Gemini ${label}] Fallo en "${model}" (${msg}). Probando modelo fallback "${modelsThisRound[i + 1]}"...`
+            );
+          }
           break;
         }
-        throw new Error(
-          `Todos los modelos de la cadena (${models.join(' → ')}) fallaron en ${label}:\n - ${errors.join('\n - ')}`
-        );
       }
+    }
+
+    if (!sawSaturation || round === 2) {
+      break;
     }
   }
 
-  throw new Error(
-    `Todos los modelos de la cadena (${models.join(' → ')}) fallaron en ${label}:\n - ${errors.join('\n - ')}`
+  const finalError = new Error(
+    `Todos los modelos de la cadena (${baseModels.join(' → ')}) fallaron en ${label}:\n - ${errors.join('\n - ')}`
   );
+  if (sawSaturation) {
+    finalError.code = 'GEMINI_SATURATED';
+    finalError.compactLevel = lastCompactLevel;
+  }
+  throw finalError;
 }
 
 function chunkArray(arr, size) {
@@ -1152,12 +1218,19 @@ async function runSelfTest() {
   const customChain = buildModelChain('gemini-custom-test');
   if (
     JSON.stringify(defaultChain) !== JSON.stringify(FALLBACK_MODELS) ||
-    JSON.stringify(midChain) !== JSON.stringify(['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']) ||
+    defaultChain.includes('gemini-2.5-flash-lite') ||
+    JSON.stringify(midChain) !==
+      JSON.stringify([
+        'gemini-3.5-flash-lite',
+        'gemini-3.6-flash',
+        'gemini-3.1-flash-lite',
+        'gemini-4-hydrogen',
+      ]) ||
     JSON.stringify(customChain) !== JSON.stringify(['gemini-custom-test', ...FALLBACK_MODELS])
   ) {
     throw new Error('buildModelChain no construyó el orden esperado de fallback.');
   }
-  console.log(`Grounding off por defecto y cadena de fallback (${defaultChain.join(' → ')}) OK.`);
+  console.log(`Grounding off por defecto y cadena activa (${defaultChain.join(' → ')}) OK.`);
 
   // Test motor matemático de estadísticas Brawlify (winRate / useRate / deltas)
   const shellyApi = ctx.brawlerBySlug.get('shelly');
@@ -1255,8 +1328,10 @@ async function runSelfTest() {
     `Radar en vivo OK (${sources.okCount}/${sources.totalCount} fuentes clave, YT=${sources.youtubePro.channelsOk}/${sources.youtubePro.channelsTotal} canales / ${sources.youtubePro.recentVideos.length} vídeos, ${sources.buffiesRoster.length} Buffies, discovery=${discoveryP0.length}/${discoveryP1.length}/${discoveryP2.length} chars).`
   );
 
-  // Test simulado de callGeminiWithFallback (429 -> 503 -> éxito + compactación + auth fatal)
+  // Test simulado de callGeminiWithFallback:
+  // 1) reintentos progresivos ante 503/429 + salto inmediato en 404 + segunda vuelta tras saturación + auth fast-fail
   const fallbackCalls = [];
+  let flash31Attempts = 0;
   const mockFallbackAi = {
     models: {
       generateContent: async (req) => {
@@ -1266,10 +1341,20 @@ async function runSelfTest() {
           promptLen: String(req.contents ?? '').length,
         });
         if (req.model === 'gemini-3.8-flash') {
-          throw new Error('429 RESOURCE_EXHAUSTED: Search Grounding / Quota exceeded');
+          throw new Error('503 UNAVAILABLE: model overloaded');
         }
         if (req.model === 'gemini-3.5-flash-lite') {
-          throw new Error('503 UNAVAILABLE: model overloaded');
+          throw new Error('404 NOT_FOUND: model retired or not found');
+        }
+        if (req.model === 'gemini-3.6-flash') {
+          throw new Error('429 RESOURCE_EXHAUSTED: rate limit');
+        }
+        if (req.model === 'gemini-3.1-flash-lite') {
+          flash31Attempts += 1;
+          if (flash31Attempts < 2) {
+            throw new Error('503 UNAVAILABLE: spike');
+          }
+          return { text: '{"hasNewPatch": false, "hasMetaShift": false}' };
         }
         return { text: '{"hasNewPatch": false, "hasMetaShift": false}' };
       },
@@ -1290,25 +1375,68 @@ async function runSelfTest() {
         compactLevel,
       }),
     'SelfTest-Fallback',
-    { useSearch: false, retryDelayMs: 10 }
+    {
+      useSearch: false,
+      retryDelaysMs: [5, 5, 5],
+      secondRoundDelayMs: 5,
+      maxAttemptsPerModel: 3,
+    }
   );
 
   const recordedModels = fallbackCalls.map((c) => c.model);
+  const expectedSequence = [
+    'gemini-3.8-flash',
+    'gemini-3.8-flash',
+    'gemini-3.8-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.6-flash',
+    'gemini-3.6-flash',
+    'gemini-3.6-flash',
+    'gemini-3.1-flash-lite',
+    'gemini-3.1-flash-lite',
+  ];
   if (
-    fallbackRes.modelUsed !== 'gemini-2.5-flash-lite' ||
+    fallbackRes.modelUsed !== 'gemini-3.1-flash-lite' ||
     fallbackRes.compactLevel !== 2 ||
     fallbackCalls.some((c) => c.hasTools) ||
-    JSON.stringify(recordedModels) !==
-      JSON.stringify([
-        'gemini-3.8-flash',
-        'gemini-3.5-flash-lite',
-        'gemini-3.5-flash-lite',
-        'gemini-2.5-flash-lite',
-      ]) ||
-    !(fallbackCalls[0].promptLen > fallbackCalls[1].promptLen && fallbackCalls[1].promptLen > fallbackCalls[3].promptLen)
+    JSON.stringify(recordedModels) !== JSON.stringify(expectedSequence) ||
+    !(fallbackCalls[0].promptLen > fallbackCalls[3].promptLen && fallbackCalls[3].promptLen > fallbackCalls[4].promptLen)
   ) {
     throw new Error(
       `callGeminiWithFallback simulado no se comportó según lo esperado: models=${recordedModels.join(',')}`
+    );
+  }
+
+  // Test segunda vuelta ante saturación 503 total + error GEMINI_SATURATED
+  const round2Calls = [];
+  const mockSaturatedAi = {
+    models: {
+      generateContent: async (req) => {
+        round2Calls.push(req.model);
+        if (req.model === 'gemini-3.5-flash-lite') {
+          throw new Error('404 NOT_FOUND');
+        }
+        throw new Error('503 UNAVAILABLE');
+      },
+    },
+  };
+  let caughtSaturated = false;
+  try {
+    await callGeminiWithFallback(mockSaturatedAi, buildModelChain(), 'hola', 'SelfTest-Sat', {
+      useSearch: false,
+      retryDelaysMs: [2, 2, 2],
+      secondRoundDelayMs: 5,
+      maxAttemptsPerModel: 2,
+    });
+  } catch (satErr) {
+    caughtSaturated =
+      isGeminiSaturationError(satErr) &&
+      round2Calls.filter((m) => m === 'gemini-3.5-flash-lite').length === 1 &&
+      round2Calls.filter((m) => m === 'gemini-4-hydrogen').length === 4;
+  }
+  if (!caughtSaturated) {
+    throw new Error(
+      `callGeminiWithFallback no ejecutó segunda vuelta ni marcó GEMINI_SATURATED: calls=${round2Calls.join(',')}`
     );
   }
 
@@ -1325,7 +1453,8 @@ async function runSelfTest() {
   try {
     await callGeminiWithFallback(mockAuthAi, buildModelChain(), 'hola', 'SelfTest-Auth', {
       useSearch: false,
-      retryDelayMs: 10,
+      retryDelaysMs: [5, 5, 5],
+      secondRoundDelayMs: 5,
     });
   } catch (authErr) {
     authFailedFast = authCalls === 1 && /autenticación/i.test(authErr.message);
@@ -1333,7 +1462,7 @@ async function runSelfTest() {
   if (!authFailedFast) {
     throw new Error(`callGeminiWithFallback no detuvo rápido un error 401 (authCalls=${authCalls}).`);
   }
-  console.log('Simulación callGeminiWithFallback (429 → 503 → 2.5-flash-lite + auth fast-fail) OK.');
+  console.log('Simulación callGeminiWithFallback (reintentos 503/429, salto 404, 2ª vuelta y auth fast-fail) OK.');
 
   // Test extractJsonFromResponse con ruido markdown
   const parsedSample = extractJsonFromResponse(
@@ -1405,7 +1534,7 @@ async function runSelfTest() {
   }
   console.log(`validatePatchHistory (caso inválido rechazado con ${badPatchErrors.length} errores) OK.`);
 
-  // Test autoUpdateLog helpers (con cambios meta_shift Y día estable sin cambios) + validator
+  // Test autoUpdateLog helpers (con cambios meta_shift, día estable y modo degradado 503) + validator
   if (formatSpanishDate('2026-12-12') !== '12 de diciembre de 2026') {
     throw new Error('formatSpanishDate devolvió un formato inesperado.');
   }
@@ -1479,6 +1608,18 @@ async function runSelfTest() {
     throw new Error('buildNextAutoUpdateLog alteró updates[] en un día sin cambios.');
   }
 
+  // Verificar modo degradado ante saturación 503
+  const degradedLog = buildDegradedRadarLog(currentLog, currentMeta, ctx, sources, todayUtc, todayIso);
+  if (
+    degradedLog.updates.length !== currentLog.updates.length ||
+    degradedLog.updates[0]?.id !== currentLog.updates[0]?.id ||
+    degradedLog.lastCheckedAt !== todayIso ||
+    !/saturad|503/i.test(degradedLog.lastCheckStatus) ||
+    validateAutoUpdateLog(degradedLog, ctx).length > 0
+  ) {
+    throw new Error('buildDegradedRadarLog no conservó updates[] o generó un log inválido.');
+  }
+
   const badLogErrors = validateAutoUpdateLog(
     {
       lastCheckedAt: 'fecha-mala',
@@ -1499,8 +1640,86 @@ async function runSelfTest() {
   if (badLogErrors.length < 10) {
     throw new Error(`validateAutoUpdateLog no rechazó todos los errores inválidos (${badLogErrors.length}).`);
   }
-  console.log(`autoUpdateLog helpers + regla modal-safe + validador (${badLogErrors.length} errores detectados) OK.`);
-  console.log('SELF-TEST COMPLETADO CON ÉXITO: Radar diario, métricas, validadores y fallbacks verificados.');
+  console.log(`autoUpdateLog helpers + modo degradado + validador (${badLogErrors.length} errores detectados) OK.`);
+  console.log('SELF-TEST COMPLETADO CON ÉXITO: Radar diario, cadena activa, reintentos y validadores verificados.');
+}
+
+export function buildDegradedRadarLog(
+  currentLog,
+  currentMeta,
+  ctx,
+  publicSources,
+  todayUtc,
+  todayIso
+) {
+  const statusText = `Radar revisado (${todayUtc}): ${publicSources?.okCount ?? 0}/${
+    publicSources?.totalCount ?? 0
+  } fuentes recopiladas OK, pero Gemini estuvo saturado temporalmente (503/429). Fichas conservadas sin cambios para reintentar mañana.`;
+
+  return buildNextAutoUpdateLog(
+    currentLog,
+    currentMeta,
+    currentMeta,
+    {
+      hasNewPatch: false,
+      hasMetaShift: false,
+      checkSummary: statusText,
+    },
+    ctx,
+    todayUtc,
+    { todayIso, publicSources }
+  );
+}
+
+function handleSafeDegradedExit({
+  currentAutoUpdateLog,
+  currentMeta,
+  ctx,
+  publicSources,
+  nextStatsSnapshot,
+  rawCurrentAutoLogText,
+  rawCurrentSnapshotText,
+  todayUtc,
+  todayIso,
+  err,
+}) {
+  console.warn(
+    `[MODO DEGRADADO SEGURO] Gemini saturado tras todos los reintentos (${err?.message || err}). Se conservan metaBuilds.json y patchHistory.json intactos.`
+  );
+  const degradedLog = buildDegradedRadarLog(
+    currentAutoUpdateLog,
+    currentMeta,
+    ctx,
+    publicSources,
+    todayUtc,
+    todayIso
+  );
+  const logErrors = validateAutoUpdateLog(degradedLog, ctx);
+  const snapshotErrors = validateMetaStatsSnapshot(nextStatsSnapshot);
+  if (logErrors.length > 0 || snapshotErrors.length > 0) {
+    throw new Error(
+      `Validación fallida en modo degradado:\n * ${[...logErrors, ...snapshotErrors].join('\n * ')}`
+    );
+  }
+
+  const nextAutoLogText = `${JSON.stringify(degradedLog, null, 2)}\n`;
+  const nextSnapshotText = `${JSON.stringify(nextStatsSnapshot, null, 2)}\n`;
+  const autoLogChanged = nextAutoLogText !== rawCurrentAutoLogText;
+  const snapshotChanged = nextSnapshotText !== rawCurrentSnapshotText;
+
+  if (DRY_RUN) {
+    console.log(
+      `[DRY-RUN / MODO DEGRADADO] Validación superada sin romper JSON. Cambios -> autoUpdateLog.json: ${autoLogChanged}, metaStatsSnapshot.json: ${snapshotChanged}.`
+    );
+    return;
+  }
+
+  if (autoLogChanged) writeAtomicJson(AUTO_UPDATE_LOG_PATH, nextAutoLogText);
+  if (snapshotChanged) writeAtomicJson(STATS_SNAPSHOT_PATH, nextSnapshotText);
+
+  console.log(
+    `OK (modo degradado): actualizado lastCheckedAt/lastCheckStatus en autoUpdateLog.json (${autoLogChanged}) y snapshot (${snapshotChanged}); sin modificar fichas.`
+  );
 }
 
 async function main() {
@@ -1594,23 +1813,43 @@ async function main() {
     `[3/5] Analizando radar diario y tendencias del meta con Gemini Free Tier (${modelChain.join(' → ')}, searchGrounding=${useSearch})...`
   );
 
-  const discoveryRes = await callGeminiWithFallback(
-    ai,
-    modelChain,
-    ({ compactLevel, useSearch: activeSearch }) =>
-      buildDiscoveryPrompt({
-        todayUtc,
-        currentPatchHistory,
-        missingBrawlers,
-        reworkedInApi,
+  let discovery;
+  try {
+    const discoveryRes = await callGeminiWithFallback(
+      ai,
+      modelChain,
+      ({ compactLevel, useSearch: activeSearch }) =>
+        buildDiscoveryPrompt({
+          todayUtc,
+          currentPatchHistory,
+          missingBrawlers,
+          reworkedInApi,
+          publicSources,
+          useSearch: activeSearch,
+          compactLevel,
+        }),
+      'Fase 1',
+      { useSearch }
+    );
+    discovery = extractJsonFromResponse(discoveryRes.text);
+  } catch (err) {
+    if (isGeminiSaturationError(err)) {
+      handleSafeDegradedExit({
+        currentAutoUpdateLog,
+        currentMeta,
+        ctx,
         publicSources,
-        useSearch: activeSearch,
-        compactLevel,
-      }),
-    'Fase 1',
-    { useSearch }
-  );
-  const discovery = extractJsonFromResponse(discoveryRes.text);
+        nextStatsSnapshot,
+        rawCurrentAutoLogText,
+        rawCurrentSnapshotText,
+        todayUtc,
+        todayIso,
+        err,
+      });
+      return;
+    }
+    throw err;
+  }
 
   const hasNewPatch = Boolean(discovery?.hasNewPatch);
   const hasMetaShift = Boolean(discovery?.hasMetaShift);
@@ -1698,65 +1937,21 @@ async function main() {
   const updatedEntries = {};
   const batches = chunkArray(targetBrawlers, BATCH_SIZE);
 
-  for (let i = 0; i < batches.length; i += 1) {
-    if (i > 0) {
-      await sleep(INTER_BATCH_DELAY_MS);
-    }
-    const batch = batches[i];
-    console.log(` - Procesando lote ${i + 1}/${batches.length} (${batch.map((b) => b.name).join(', ')})...`);
-
-    const batchRes = await callGeminiWithFallback(
-      ai,
-      modelChain,
-      ({ compactLevel, useSearch: activeSearch }) =>
-        buildBatchPrompt({
-          todayUtc,
-          batchBrawlers: batch,
-          currentMeta,
-          discovery,
-          ctx,
-          validGears,
-          publicSources,
-          useSearch: activeSearch,
-          compactLevel,
-        }),
-      `Lote ${i + 1}`,
-      { useSearch }
-    );
-    let batchJson = extractJsonFromResponse(batchRes.text);
-
-    const failedBrawlers = [];
-    const errorsBySlug = {};
-
-    for (const apiBrawler of batch) {
-      const slug = slugifyBrawler(apiBrawler.name);
-      const rawEntry = batchJson?.[slug] ?? batchJson?.[apiBrawler.name];
-      const sanitized = sanitizeMetaEntry(rawEntry, apiBrawler, ctx, validGears, currentMeta[slug] ?? null);
-      const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears, {
-        requireSpanishNames: true,
-        requireDetailedGears: true,
-      });
-      if (entryErrors.length > 0) {
-        failedBrawlers.push(apiBrawler);
-        errorsBySlug[slug] = entryErrors;
-      } else {
-        updatedEntries[slug] = sanitized;
+  try {
+    for (let i = 0; i < batches.length; i += 1) {
+      if (i > 0) {
+        await sleep(INTER_BATCH_DELAY_MS);
       }
-    }
+      const batch = batches[i];
+      console.log(` - Procesando lote ${i + 1}/${batches.length} (${batch.map((b) => b.name).join(', ')})...`);
 
-    if (failedBrawlers.length > 0) {
-      console.warn(
-        ` ! Reintento dirigido para ${failedBrawlers.length} brawler(s) con errores de validación:`,
-        Object.keys(errorsBySlug).join(', ')
-      );
-      await sleep(INTER_BATCH_DELAY_MS);
-      const retryRes = await callGeminiWithFallback(
+      const batchRes = await callGeminiWithFallback(
         ai,
         modelChain,
         ({ compactLevel, useSearch: activeSearch }) =>
           buildBatchPrompt({
             todayUtc,
-            batchBrawlers: failedBrawlers,
+            batchBrawlers: batch,
             currentMeta,
             discovery,
             ctx,
@@ -1764,14 +1959,16 @@ async function main() {
             publicSources,
             useSearch: activeSearch,
             compactLevel,
-            validationErrorsBySlug: errorsBySlug,
           }),
-        `Reintento Lote ${i + 1}`,
+        `Lote ${i + 1}`,
         { useSearch }
       );
-      batchJson = extractJsonFromResponse(retryRes.text);
+      let batchJson = extractJsonFromResponse(batchRes.text);
 
-      for (const apiBrawler of failedBrawlers) {
+      const failedBrawlers = [];
+      const errorsBySlug = {};
+
+      for (const apiBrawler of batch) {
         const slug = slugifyBrawler(apiBrawler.name);
         const rawEntry = batchJson?.[slug] ?? batchJson?.[apiBrawler.name];
         const sanitized = sanitizeMetaEntry(rawEntry, apiBrawler, ctx, validGears, currentMeta[slug] ?? null);
@@ -1780,13 +1977,74 @@ async function main() {
           requireDetailedGears: true,
         });
         if (entryErrors.length > 0) {
-          throw new Error(
-            `Validación fallida tras reintento para "${slug}":\n - ${entryErrors.join('\n - ')}`
-          );
+          failedBrawlers.push(apiBrawler);
+          errorsBySlug[slug] = entryErrors;
+        } else {
+          updatedEntries[slug] = sanitized;
         }
-        updatedEntries[slug] = sanitized;
+      }
+
+      if (failedBrawlers.length > 0) {
+        console.warn(
+          ` ! Reintento dirigido para ${failedBrawlers.length} brawler(s) con errores de validación:`,
+          Object.keys(errorsBySlug).join(', ')
+        );
+        await sleep(INTER_BATCH_DELAY_MS);
+        const retryRes = await callGeminiWithFallback(
+          ai,
+          modelChain,
+          ({ compactLevel, useSearch: activeSearch }) =>
+            buildBatchPrompt({
+              todayUtc,
+              batchBrawlers: failedBrawlers,
+              currentMeta,
+              discovery,
+              ctx,
+              validGears,
+              publicSources,
+              useSearch: activeSearch,
+              compactLevel,
+              validationErrorsBySlug: errorsBySlug,
+            }),
+          `Reintento Lote ${i + 1}`,
+          { useSearch }
+        );
+        batchJson = extractJsonFromResponse(retryRes.text);
+
+        for (const apiBrawler of failedBrawlers) {
+          const slug = slugifyBrawler(apiBrawler.name);
+          const rawEntry = batchJson?.[slug] ?? batchJson?.[apiBrawler.name];
+          const sanitized = sanitizeMetaEntry(rawEntry, apiBrawler, ctx, validGears, currentMeta[slug] ?? null);
+          const entryErrors = validateMetaEntry(slug, sanitized, apiBrawler, ctx, validGears, {
+            requireSpanishNames: true,
+            requireDetailedGears: true,
+          });
+          if (entryErrors.length > 0) {
+            throw new Error(
+              `Validación fallida tras reintento para "${slug}":\n - ${entryErrors.join('\n - ')}`
+            );
+          }
+          updatedEntries[slug] = sanitized;
+        }
       }
     }
+  } catch (err) {
+    if (isGeminiSaturationError(err)) {
+      handleSafeDegradedExit({
+        currentAutoUpdateLog,
+        currentMeta,
+        ctx,
+        publicSources,
+        nextStatsSnapshot,
+        rawCurrentAutoLogText,
+        rawCurrentSnapshotText,
+        todayUtc,
+        todayIso,
+        err,
+      });
+      return;
+    }
+    throw err;
   }
 
   console.log('[5/5] Mezclando y ejecutando validación estricta global...');

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: 'Modelo Gemini inicial opcional (por defecto gemini-3.8-flash con fallback a gemini-3.5-flash-lite y gemini-2.5-flash-lite)'
+        description: 'Modelo Gemini inicial opcional (por defecto gemini-3.8-flash con fallback a gemini-3.5-flash-lite, gemini-3.6-flash, gemini-3.1-flash-lite y gemini-4-hydrogen)'
         required: false
         default: ''
         type: string
