@@ -22,11 +22,11 @@ interface LayoutShellProps {
 
 const NAV_ITEMS: { id: AppTab; label: string; shortLabel: string; icon: typeof Users }[] = [
   { id: 'brawlers', label: 'Brawlers', shortLabel: 'Brawlers', icon: Users },
-  { id: 'tiers', label: 'Tier List', shortLabel: 'Tiers', icon: Award },
+  { id: 'tiers', label: 'Clasificación', shortLabel: 'Tiers', icon: Award },
   { id: 'today', label: 'Hoy En Vivo', shortLabel: 'Hoy', icon: Clock },
-  { id: 'draft', label: 'Draft Ranked', shortLabel: 'Draft', icon: Shield },
+  { id: 'draft', label: 'Selección (Draft)', shortLabel: 'Draft', icon: Shield },
   { id: 'garage', label: '1v1 y Garaje', shortLabel: 'Garaje', icon: Swords },
-  { id: 'patches', label: 'Parches', shortLabel: 'Parches', icon: Flame },
+  { id: 'patches', label: 'Radar y Parches', shortLabel: 'Parches', icon: Flame },
 ];
 
 export function LayoutShell({

@@ -1,7 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Ban, Check, Crown, Plus, Search, ShieldAlert, X } from 'lucide-react';
 import type { ApiMap, EnrichedBrawler, GarageState } from '../types/brawl';
-import { TIER_STYLES, translateMode } from '../utils/brawlerMatch';
+import {
+  TIER_STYLES,
+  getLocalizedMapLabel,
+  mapMatchesQuery,
+  translateMapName,
+  translateMode,
+} from '../utils/brawlerMatch';
 import { computeDraft } from '../utils/recommendations';
 
 interface DraftViewProps {
@@ -28,6 +34,7 @@ export function DraftView({
 }: DraftViewProps) {
   const [selectedMode, setSelectedMode] = useState<string>('Brawl Ball');
   const [selectedMapId, setSelectedMapId] = useState<number | null>(null);
+  const [mapSearch, setMapSearch] = useState('');
   const [enemySlugs, setEnemySlugs] = useState<string[]>([]);
   const [onlyMyGarage, setOnlyMyGarage] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -43,13 +50,25 @@ export function DraftView({
         byName.set(key, m);
       }
     }
-    return Array.from(byName.values()).sort((a, b) => a.name.localeCompare(b.name));
+    return Array.from(byName.values()).sort((a, b) =>
+      translateMapName(a.name).localeCompare(translateMapName(b.name), 'es')
+    );
   }, [maps, selectedMode]);
+
+  const filteredModeMaps = useMemo(() => {
+    if (!mapSearch.trim()) return modeMaps;
+    return modeMaps.filter((m) => mapMatchesQuery(m.name, mapSearch));
+  }, [modeMaps, mapSearch]);
 
   const activeMap = useMemo(() => {
     if (modeMaps.length === 0) return null;
+    if (mapSearch.trim() && filteredModeMaps.length > 0) {
+      return filteredModeMaps.find((m) => m.id === selectedMapId) ?? filteredModeMaps[0];
+    }
     return modeMaps.find((m) => m.id === selectedMapId) ?? modeMaps[0];
-  }, [modeMaps, selectedMapId]);
+  }, [modeMaps, filteredModeMaps, mapSearch, selectedMapId]);
+
+  const activeMapLabel = activeMap ? getLocalizedMapLabel(activeMap.name) : null;
 
   const draft = useMemo(
     () => computeDraft(activeMap, enemySlugs, brawlers, garage, onlyMyGarage),
@@ -76,6 +95,7 @@ export function DraftView({
   const handleSelectMode = (mode: string) => {
     setSelectedMode(mode);
     setSelectedMapId(null);
+    setMapSearch('');
   };
 
   const addEnemy = (slug: string) => {
@@ -93,10 +113,10 @@ export function DraftView({
     <section className="space-y-4 animate-fade-in">
       <div>
         <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
-          ASISTENTE DE DRAFT RANKED
+          ASISTENTE DE SELECCIÓN (DRAFT)
         </h1>
         <p className="text-xs text-slate-400">
-          Elige el mapa y los picks rivales (1 a 3) para ver baneos y tus mejores counter-picks.
+          Elige el mapa y las elecciones rivales (1 a 3) para ver baneos prioritarios y tus mejores respuestas.
         </p>
       </div>
 
@@ -118,35 +138,113 @@ export function DraftView({
         ))}
       </div>
 
-      {/* Map Selector + Mini Preview */}
-      <div className="flex items-center gap-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3">
-        {activeMap && (
-          <img
-            src={activeMap.imageUrl}
-            alt={activeMap.name}
-            className="h-16 w-14 shrink-0 rounded-xl border border-[#1F2D45] bg-[#080C14] object-contain p-1"
-          />
-        )}
-        <div className="min-w-0 flex-1">
-          <label
-            htmlFor="draft-map-select"
-            className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400"
-          >
-            Mapa de {translateMode(selectedMode)}
-          </label>
-          <select
-            id="draft-map-select"
-            value={activeMap?.id ?? ''}
-            onChange={(e) => setSelectedMapId(Number(e.target.value))}
-            className="mt-1 w-full rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2 text-sm font-bold text-white focus:border-[#F5B800] focus:outline-none"
-          >
-            {modeMaps.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.name}
-              </option>
-            ))}
-          </select>
+      {/* Map Selector + Bilingual Search + Preview */}
+      <div className="space-y-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3">
+        <div className="flex items-start gap-3">
+          {activeMap && (
+            <img
+              src={activeMap.imageUrl}
+              alt={activeMapLabel?.primary ?? activeMap.name}
+              className="h-20 w-16 shrink-0 rounded-xl border border-[#1F2D45] bg-[#080C14] object-contain p-1"
+            />
+          )}
+          <div className="min-w-0 flex-1 space-y-2">
+            <div>
+              <span className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                Mapa de {translateMode(selectedMode)}
+              </span>
+              {activeMapLabel && (
+                <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5">
+                  <p className="text-base font-extrabold leading-tight text-white">
+                    {activeMapLabel.primary}
+                  </p>
+                  {activeMapLabel.englishRef && (
+                    <span className="text-[11px] font-medium text-slate-400">
+                      ({activeMapLabel.englishRef})
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="grid gap-2 sm:grid-cols-2">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="search"
+                  value={mapSearch}
+                  onChange={(e) => setMapSearch(e.target.value)}
+                  placeholder="Buscar mapa (español o inglés)..."
+                  aria-label="Buscar mapa en español o inglés"
+                  className="w-full rounded-xl border border-[#1F2D45] bg-[#080C14] py-2 pl-8 pr-3 text-xs font-medium text-white placeholder:text-slate-500 focus:border-[#F5B800] focus:outline-none"
+                />
+              </div>
+
+              <select
+                id="draft-map-select"
+                aria-label={`Seleccionar mapa de ${translateMode(selectedMode)}`}
+                value={activeMap?.id ?? ''}
+                onChange={(e) => setSelectedMapId(Number(e.target.value))}
+                className="w-full rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2 text-xs font-bold text-white focus:border-[#F5B800] focus:outline-none"
+              >
+                {filteredModeMaps.length === 0 ? (
+                  <option value="" disabled>
+                    Sin coincidencias en {translateMode(selectedMode)}
+                  </option>
+                ) : (
+                  filteredModeMaps.map((m) => {
+                    const label = getLocalizedMapLabel(m.name);
+                    return (
+                      <option key={m.id} value={m.id}>
+                        {label.englishRef
+                          ? `${label.primary} (${label.englishRef})`
+                          : label.primary}
+                      </option>
+                    );
+                  })
+                )}
+              </select>
+            </div>
+          </div>
         </div>
+
+        {mapSearch.trim() !== '' && (
+          <div className="border-t border-[#1F2D45] pt-2">
+            {filteredModeMaps.length === 0 ? (
+              <p className="text-[11px] text-slate-400">
+                No se encontró ningún mapa con «{mapSearch}» en {translateMode(selectedMode)}.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-1.5">
+                {filteredModeMaps.slice(0, 8).map((m) => {
+                  const label = getLocalizedMapLabel(m.name);
+                  const isActive = activeMap?.id === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => setSelectedMapId(m.id)}
+                      className={`rounded-lg border px-2.5 py-1 text-left transition ${
+                        isActive
+                          ? 'border-[#F5B800] bg-[#F5B800]/15'
+                          : 'border-[#1F2D45] bg-[#162033]/70 hover:border-slate-500'
+                      }`}
+                    >
+                      <span className="block text-xs font-bold text-white">
+                        {label.primary}
+                      </span>
+                      {label.englishRef && (
+                        <span className="block text-[10px] text-slate-400">
+                          ({label.englishRef})
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Enemy Picks Selector (1 to 3) */}
@@ -154,10 +252,10 @@ export function DraftView({
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-rose-400">
-              Picks del Equipo Rival ({enemySlugs.length}/3)
+              Elecciones del Equipo Rival ({enemySlugs.length}/3)
             </h2>
             <p className="text-[11px] text-slate-400">
-              Opcional: añade 1-3 rivales para calcular counters exactos.
+              Opcional: añade de 1 a 3 rivales para calcular las mejores respuestas (sin rivales verás las mejores primeras elecciones).
             </p>
           </div>
           {enemySlugs.length > 0 && (
@@ -166,7 +264,7 @@ export function DraftView({
               onClick={() => setEnemySlugs([])}
               className="rounded-lg border border-[#1F2D45] bg-[#162033] px-2.5 py-1 text-[11px] font-bold text-slate-300"
             >
-              Resetear
+              Reiniciar
             </button>
           )}
         </div>
@@ -217,9 +315,11 @@ export function DraftView({
 
       {/* Recommended Bans */}
       <div className="rounded-2xl border border-rose-500/30 bg-[#0F1624] p-3.5">
-        <h2 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-400">
-          <Ban className="h-4 w-4" />
-          Baneos Prioritarios en {activeMap?.name}
+        <h2 className="flex flex-wrap items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-400">
+          <Ban className="h-4 w-4 shrink-0" />
+          <span>
+            Baneos Prioritarios en {activeMapLabel ? activeMapLabel.primary : ''}
+          </span>
         </h2>
         <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {draft.bans.map((ban) => (
@@ -256,12 +356,16 @@ export function DraftView({
         </div>
       </div>
 
-      {/* Counter-Picks */}
+      {/* Best Picks / Counter Picks */}
       <div className="rounded-2xl border border-emerald-500/30 bg-[#0F1624] p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-400">
             <ShieldAlert className="h-4 w-4" />
-            Mejores Counter-Picks
+            <span>
+              {enemySlugs.length === 0
+                ? 'Mejores Primeras Elecciones'
+                : 'Mejores Respuestas (Última Elección)'}
+            </span>
           </h2>
 
           <button
@@ -274,13 +378,13 @@ export function DraftView({
             }`}
           >
             <Crown className="h-3.5 w-3.5" />
-            <span>Solo mi Garaje al 11</span>
+            <span>Solo mi Garaje al Nivel 11</span>
           </button>
         </div>
 
         {draft.picks.length === 0 ? (
           <p className="mt-3 text-xs text-slate-400">
-            No tienes brawlers analizados marcados al Nivel 11 en tu Garaje todavía. Desactiva el filtro o marca tus maxeados en Mi Garaje.
+            No tienes brawlers analizados marcados al Nivel 11 en tu Garaje todavía. Desactiva el filtro o marca tus brawlers al Nivel 11 en Mi Garaje.
           </p>
         ) : (
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -354,7 +458,7 @@ export function DraftView({
           >
             <div className="flex items-center justify-between border-b border-[#1F2D45] p-3.5">
               <h3 className="text-sm font-extrabold text-white">
-                Elegir Pick Rival
+                Elegir Brawler Rival
               </h3>
               <button
                 type="button"

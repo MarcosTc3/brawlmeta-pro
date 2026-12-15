@@ -51,17 +51,17 @@ const TYPE_META: Record<
     icon: Sparkles,
   },
   buff: {
-    label: 'Buff',
+    label: 'Mejora',
     badge: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
     icon: ArrowUpRight,
   },
   nerf: {
-    label: 'Nerf',
+    label: 'Ajuste a la baja',
     badge: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
     icon: ArrowDownRight,
   },
   rework: {
-    label: 'Rework / Ajuste',
+    label: 'Rediseño / Ajuste',
     badge: 'border-[#1FA8FF]/40 bg-[#1FA8FF]/15 text-[#38BDF8]',
     icon: RefreshCw,
   },
@@ -121,7 +121,7 @@ export function PatchesView({
             RADAR DEL META Y PARCHES
           </h1>
           <p className="text-xs text-slate-400">
-            Vigilancia diaria de tendencias Ranked, métricas Brawlify, pros y parches oficiales.
+            Vigilancia diaria de tendencias competitivas, estadísticas de Brawlify, jugadores pro y parches oficiales.
           </p>
         </div>
 

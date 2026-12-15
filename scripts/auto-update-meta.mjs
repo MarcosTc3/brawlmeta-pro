@@ -465,7 +465,7 @@ export function buildDiscoveryPrompt({
     ? 'y adicionalmente contrastando con Google Search'
     : 'basándote ESTRICTAMENTE en estas fuentes públicas oficiales y del radar diario descargadas hoy (NO inventes parches ni cambios que no tengan respaldo real en los datos adjuntos)';
 
-  return `Eres un analista competitivo experto de Brawl Stars (3v3 Ranked, Supervivencia y Duelos) que opera el Radar Diario del Meta en español de España/competitivo.
+  return `Eres un analista competitivo experto de Brawl Stars (3v3 Competitivo, Supervivencia y Duelos) que opera el Radar Diario del Meta en español de España claro y natural.
 
 Fecha actual UTC: ${todayUtc}
 Último parche registrado en nuestra base de datos:
@@ -486,14 +486,20 @@ ${newlyBuffied.length > 0 ? JSON.stringify(newlyBuffied.map((b) => b.name)) : 'N
 RADAR DIARIO RECOPILADO EN VIVO HOY (${todayUtc}):
 ${sourcesText}
 
-TAREA (analiza TODAS las señales adjuntas —Estadísticas 3v3 de Brawlify y diferencias vs snapshot anterior, títulos recientes de pros en YouTube RSS, comunidad competitiva, Blog Oficial de Supercell y Wiki EN/ES— ${searchNote}):
+TAREA (analiza TODAS las señales adjuntas —Estadísticas 3v3 de Brawlify y diferencias frente al registro anterior, títulos recientes de jugadores pro en YouTube, comunidad competitiva, Blog oficial de Supercell y Wiki EN/ES— ${searchNote}):
 1. Comprueba si hay:
-   a) Un parche oficial de balance, hotfix, rework, nuevos Buffies o nuevo brawler posterior a ${currentPatchHistory.lastUpdated} ("hasNewPatch": true, "updateCategory": "patch" o "new_brawler").
-   b) O una TENDENCIA COMPETITIVA REAL entre parches ("hasMetaShift": true, "updateCategory": "meta_shift"): por ejemplo subida/bajada fuerte y clara de Use Rate o Win Rate en Ranked/Brawlify, consenso entre varios pros de YouTube sobre un brawler que domina o ha caído, counter nuevo descubierto o cambio claro de Star Power/Gadget/Gears de moda.
-2. CRITERIO ESTRICTO ANTI-RUIDO: si NO hay ningún parche nuevo posterior a ${currentPatchHistory.lastUpdated} Y el meta está estable sin evidencia sólida de cambio real de tier o build, responde con "hasNewPatch": false, "hasMetaShift": false, "affectedBrawlers": [], "changes": []. JAMÁS inventes cambios aleatorios diarios sin base real.
+   a) Un parche oficial de balance, ajuste rápido, rediseño, nuevos Buffies o nuevo brawler posterior a ${currentPatchHistory.lastUpdated} ("hasNewPatch": true, "updateCategory": "patch" o "new_brawler").
+   b) O una TENDENCIA COMPETITIVA REAL entre parches ("hasMetaShift": true, "updateCategory": "meta_shift"): por ejemplo subida o bajada fuerte y clara de % de uso o % de victorias en Competitivo / Brawlify, consenso entre varios canales pro de YouTube sobre un brawler que domina o ha caído, nueva respuesta descubierta o cambio claro de Habilidad Estelar, Gadget o Refuerzos de moda.
+2. CRITERIO ESTRICTO ANTI-RUIDO: si NO hay ningún parche nuevo posterior a ${currentPatchHistory.lastUpdated} Y el meta está estable sin evidencia sólida de cambio real de tier o configuración, responde con "hasNewPatch": false, "hasMetaShift": false, "affectedBrawlers": [], "changes": []. JAMÁS inventes cambios aleatorios diarios sin base real.
 3. SIEMPRE rellena:
    - "checkSummary": 1 frase breve en español resumiendo qué revisó hoy el radar y su conclusión.
-   - "trending": objeto con hasta 5 brawlers "rising" (En subida 📈) y hasta 3 "falling" (En bajada 📉) basados EXCLUSIVAMENTE en datos reales de las estadísticas 3v3 de Brawlify, menciones recientes de pros en YouTube y contexto del último parche. Todos los nombres en "trending" deben ser nombres oficiales EXACTOS en inglés de Brawlify API.
+   - "trending": objeto con hasta 5 brawlers "rising" (En subida 📈) y hasta 3 "falling" (En bajada 📉) basados EXCLUSIVAMENTE en datos reales de las estadísticas 3v3 de Brawlify, menciones recientes de jugadores pro en YouTube y contexto del último parche. Todos los nombres en "trending[].brawler" deben ser nombres oficiales EXACTOS de Brawlify API.
+
+4. IDIOMA 100% ESPAÑOL DE ESPAÑA (PROHIBIDOS LOS ANGLICISMOS):
+   - El usuario juega en español de España y no domina el inglés. Redacta TODOS los textos ("summary", "checkSummary", "changes[].impact", "trending[].metric" y "trending[].reason") en español de España claro y natural.
+   - QUEDA PROHIBIDO usar anglicismos técnicos como: "snowball", "anti-aggro", "first pick", "last pick", "counter-pick", "matchup", "winrate", "win rate", "use rate", "S-Tier", "sleeper", "burst", "poke", "cooldown", "kit", "dash", "rush", "push", "mid", "lane", "dive", "sniper", "stun", "CC", "DPS", "buff", "nerf", "rework", "draft", "pick" o "ban".
+   - Usa siempre sus equivalentes en español: "ventaja rápida" / "efecto bola de nieve", "anti-tanques y asesinos", "primera elección", "última elección", "mejor respuesta", "enfrentamiento", "% de victorias", "% de uso", "Tier S", "tapado", "daño explosivo", "desgaste a distancia", "enfriamiento", "conjunto de habilidades", "impulso", "presión rápida", "empuje", "carril central", "salto agresivo", "tirador de élite", "aturdimiento", "control de masas", "daño por segundo", "mejora", "ajuste a la baja", "rediseño", "selección", "elección" y "baneo".
+   - Escribe SIEMPRE en español oficial de España los nombres de mapas, modos, Hipercargas, Gadgets y Habilidades Estelares dentro de resúmenes, motivos y etiquetas. Si aparece un mapa nuevo que aún no figure en src/data/esTranslations.ts, tradúcelo al español oficial en las descripciones.
 
 DEVUELVE ÚNICAMENTE UN OBJETO JSON VÁLIDO (sin texto fuera del JSON, sin markdown si es posible) con esta estructura exacta:
 {
@@ -510,15 +516,15 @@ DEVUELVE ÚNICAMENTE UN OBJETO JSON VÁLIDO (sin texto fuera del JSON, sin markd
       "brawler": "BrawlerName",
       "type": "buff",
       "tierChange": "B → A",
-      "impact": "Explicación concreta en español del cambio o tendencia competitiva."
+      "impact": "Explicación concreta en español claro del cambio o tendencia competitiva."
     }
   ],
   "trending": {
     "rising": [
-      { "brawler": "BrawlerName", "metric": "3 canales pros / +1.4% Use", "reason": "Motivo concreto en español." }
+      { "brawler": "BrawlerName", "metric": "3 canales pro · +1,4% Uso", "reason": "Motivo concreto en español sin anglicismos." }
     ],
     "falling": [
-      { "brawler": "BrawlerName", "metric": "-1.8% WR", "reason": "Motivo concreto en español." }
+      { "brawler": "BrawlerName", "metric": "-1,8% Victorias", "reason": "Motivo concreto en español sin anglicismos." }
     ]
   }
 }
@@ -584,7 +590,7 @@ export function buildBatchPrompt({
     ? 'según las fuentes oficiales adjuntas y Google Search en notas de Supercell España o Brawl Stars Wiki ES'
     : 'según las notas oficiales de Supercell España adjuntas, las fichas de Wiki ES incluidas y el conocimiento oficial del juego en España';
 
-  return `Eres un analista competitivo de Brawl Stars que redacta fichas meta profesionales en español para la PWA BrawlMeta Pro.
+  return `Eres un analista competitivo de Brawl Stars que redacta fichas meta profesionales en español de España claro para la aplicación BrawlMeta Pro.
 Fecha actual UTC: ${todayUtc}
 
 Contexto del meta y parche detectado:
@@ -618,14 +624,15 @@ RESTRICCIONES ESTRICTAS (el validador rechazará la salida si no se cumplen exac
      * "gearsPrimaryReason": explicación breve y concreta en español de por qué esa pareja es la mejor.
      * "gearsSituational": array de 1 o 2 refuerzos alternativos.
      * "gearsSituationalReason": explicación exacta en español de cuándo cambiar un principal por el situacional.
-8. "howToPlay" debe tener 3 o 4 trucos pro concretos y accionables en español (sin textos genéricos).
-9. "bestModes" debe usar únicamente nombres oficiales de esta lista:
+8. "howToPlay" debe tener 3 o 4 consejos concretos y accionables en español claro (sin textos genéricos ni anglicismos).
+9. "bestModes" debe usar únicamente nombres oficiales en inglés de esta lista (solo para la clave interna):
    ${JSON.stringify([...VALID_MODES])}
-10. "bestMaps" (3-5 mapas) y "avoidMaps" (2-4 mapas) DEBEN elegirse exclusivamente de estos mapas habilitados actuales en Brawlify API:
+10. "bestMaps" (3-5 mapas) y "avoidMaps" (2-4 mapas) DEBEN usar exclusivamente los nombres exactos en inglés de estos mapas habilitados actuales en Brawlify API (solo para la clave interna):
    ${JSON.stringify(relevantMapsByMode)}
 11. "strongAgainst" (3-5 brawlers) y "weakAgainst" (3-5 brawlers) DEBEN ser nombres oficiales EXACTOS de brawlers existentes en Brawlify (ej: ${JSON.stringify([...ctx.brawlerNames].slice(0, 15))}, ...).
 12. "difficulty" debe ser entero entre 1 y 5.
-13. Todos los campos de texto ("metaVerdict", "buffiesSummary", "hyperchargeName", "hyperchargeNameEs", "hyperchargeTip", "build3v3.starPowerReason", "build3v3.gadgetReason", "build3v3.gearsPrimaryReason", "build3v3.gearsSituationalReason", "buildAlt.modeLabel", "buildAlt.reason", "buildAlt.gearsPrimaryReason", "buildAlt.gearsSituationalReason") deben estar completos y redactados en español de España claro y específico para ese brawler.
+13. ESPAÑOL DE ESPAÑA 100% EN PROSA (PROHIBIDOS LOS ANGLICISMOS): todos los campos de texto ("metaVerdict", "buffiesSummary", "hyperchargeTip", "build3v3.starPowerReason", "build3v3.gadgetReason", "build3v3.gearsPrimaryReason", "build3v3.gearsSituationalReason", "buildAlt.modeLabel", "buildAlt.reason", "buildAlt.gearsPrimaryReason", "buildAlt.gearsSituationalReason" y "howToPlay") deben redactarse en español de España natural y sin anglicismos ("snowball", "anti-aggro", "first pick", "last pick", "counter-pick", "matchup", "winrate", "burst", "poke", "cooldown", "kit", "dash", "rush", "push", "dive", "sniper", "stun", "CC", "DPS", "buff", "nerf", "rework", "draft", "pick").
+14. Dentro de esos textos en español, menciona SIEMPRE los nombres oficiales en ESPAÑOL DE ESPAÑA de mapas, modos, Hipercargas, Habilidades Estelares y Gadgets (por ejemplo "Mina Rocosa" en lugar de "Hard Rock Mine", "Campos Furtivos" en lugar de "Sneaky Fields", etc.; si aparece un mapa nuevo que aún no esté en src/data/esTranslations.ts, tradúcelo al español oficial en la descripción).
 
 ${validationErrorsBySlug ? 'ATENCIÓN: Estás corrigiendo fichas que fallaron validación previa. Corrige todos los puntos listados en previousValidationErrors manteniendo el resto perfecto.' : ''}`;
 }
@@ -802,7 +809,7 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
       diffChanges.push({
         brawler: brawlerName,
         changeType: diff > 0 ? 'tier_up' : 'tier_down',
-        detail: `${diff > 0 ? 'Subió' : 'Bajó'} de Tier ${prevEntry.tier3v3} a Tier ${nextEntry.tier3v3} (3v3 Ranked)`,
+        detail: `${diff > 0 ? 'Subió' : 'Bajó'} de Tier ${prevEntry.tier3v3} a Tier ${nextEntry.tier3v3} (3v3 Competitivo)`,
         reason: patchInfo?.impact?.trim() || nextEntry.metaVerdict,
       });
       emitted = true;
@@ -832,7 +839,7 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
       JSON.stringify(prevEntry.build3v3?.gearsPrimary ?? []) !==
       JSON.stringify(nextEntry.build3v3?.gearsPrimary ?? [])
     ) {
-      buildParts.push(`Gears: ${nextEntry.build3v3.gearsPrimary.join(' + ')}`);
+      buildParts.push(`Refuerzos: ${nextEntry.build3v3.gearsPrimary.join(' + ')}`);
     }
     if (
       prevEntry.buildAlt?.starPower !== nextEntry.buildAlt?.starPower ||
@@ -846,7 +853,7 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
         ? ` · Refuerzos: ${nextEntry.buildAlt.gearsPrimary.join(' + ')}`
         : '';
       buildParts.push(
-        `Build Alt (${nextEntry.buildAlt.modeLabel}): ${altSp} + ${altGd}${altGears}`
+        `Configuración alternativa (${nextEntry.buildAlt.modeLabel}): ${altSp} + ${altGd}${altGears}`
       );
     }
     if (!prevEntry.hasBuffies && nextEntry.hasBuffies) {
@@ -878,7 +885,7 @@ export function buildMetaDiffChanges(currentMeta, nextMeta, discovery, ctx) {
         detail:
           patchInfo?.tierChange?.trim() && patchInfo.tierChange.trim() !== 'Ajuste Meta'
             ? `Ajuste de balance (${patchInfo.tierChange.trim()})`
-            : `Actualización de análisis y trucos (Tier ${nextEntry.tier3v3})`,
+            : `Actualización de análisis y consejos (Tier ${nextEntry.tier3v3})`,
         reason: patchInfo?.impact?.trim() || nextEntry.metaVerdict,
       });
     }
@@ -915,8 +922,8 @@ function buildFallbackTrendingFromSources(publicSources, currentLog, ctx) {
     if (rising.length >= 5) break;
     pushUnique(rising, seenRising, {
       brawler: r.name,
-      metric: `${r.useRateDelta >= 0 ? '+' : ''}${r.useRateDelta}% Uso · ${r.winRateDelta >= 0 ? '+' : ''}${r.winRateDelta}% WR`,
-      reason: `Subida estadística en mapas 3v3 activos (${r.useRate}% Use Rate / ${r.winRate}% Win Rate).`,
+      metric: `${r.useRateDelta >= 0 ? '+' : ''}${r.useRateDelta}% Uso · ${r.winRateDelta >= 0 ? '+' : ''}${r.winRateDelta}% Victorias`,
+      reason: `Subida estadística en mapas 3v3 activos (${r.useRate}% de uso / ${r.winRate}% de victorias).`,
     });
   }
 
@@ -925,7 +932,7 @@ function buildFallbackTrendingFromSources(publicSources, currentLog, ctx) {
     pushUnique(rising, seenRising, {
       brawler: m.brawler,
       metric: `${m.channelCount} canal(es) pro(s)`,
-      reason: `Fuerte foco en Ranked esta semana (${m.channels.slice(0, 3).join(', ')}).`,
+      reason: `Fuerte presencia en competitivo esta semana (${m.channels.slice(0, 3).join(', ')}).`,
     });
   }
 
@@ -933,8 +940,8 @@ function buildFallbackTrendingFromSources(publicSources, currentLog, ctx) {
     if (falling.length >= 3) break;
     pushUnique(falling, seenFalling, {
       brawler: f.name,
-      metric: `${f.useRateDelta}% Uso · ${f.winRateDelta}% WR`,
-      reason: `Descenso en mapas 3v3 de Brawlify (${f.useRate}% Use Rate / ${f.winRate}% Win Rate).`,
+      metric: `${f.useRateDelta}% Uso · ${f.winRateDelta}% Victorias`,
+      reason: `Descenso en mapas 3v3 de Brawlify (${f.useRate}% de uso / ${f.winRate}% de victorias).`,
     });
   }
 
@@ -1010,15 +1017,15 @@ function buildDefaultCheckStatus(discovery, publicSources, diffChangesLength) {
   }
   const yt = publicSources?.youtubePro;
   const bs = publicSources?.brawlifyStats;
-  const ytText = yt?.ok ? `${yt.channelsOk} canales pros YT (${yt.recentVideos.length} vídeos)` : 'YouTube RSS';
+  const ytText = yt?.ok ? `${yt.channelsOk} canales pro de YouTube (${yt.recentVideos.length} vídeos)` : 'YouTube';
   const bsText = bs?.hasLiveStats
-    ? `${bs.mapsWithStats} mapas Brawlify 3v3`
-    : `${bs?.fetchedCount ?? 0} mapas Brawlify`;
+    ? `${bs.mapsWithStats} mapas 3v3 de Brawlify`
+    : `${bs?.fetchedCount ?? 0} mapas de Brawlify`;
   const verdict =
     diffChangesLength > 0
       ? `detectadas ${diffChangesLength} actualización(es) competitiva(s)`
       : 'meta competitivo estable sin cambios necesarios';
-  return `Revisados ${bsText}, ${ytText}, Supercell Blog y Wiki: ${verdict}.`;
+  return `Revisados ${bsText}, ${ytText}, Blog oficial de Supercell y Wiki: ${verdict}.`;
 }
 
 export function buildNextAutoUpdateLog(
@@ -1079,7 +1086,7 @@ export function buildNextAutoUpdateLog(
   const statsSummary = [
     newBrawlersCount > 0 ? `${newBrawlersCount} brawler(s) nuevo(s)` : '',
     tierChangesCount > 0 ? `${tierChangesCount} cambio(s) de Tier` : '',
-    buildChangesCount > 0 ? `${buildChangesCount} ajuste(s) de Build` : '',
+    buildChangesCount > 0 ? `${buildChangesCount} ajuste(s) de configuración` : '',
   ]
     .filter(Boolean)
     .join(', ');
@@ -1091,7 +1098,7 @@ export function buildNextAutoUpdateLog(
       ? discovery.summary.trim()
       : `El radar detectó ${diffChanges.length} actualización(es) competitiva(s)${
           statsSummary ? ` (${statsSummary})` : ''
-        } tras analizar métricas de Brawlify, pros en YouTube y notas oficiales.`;
+        } tras analizar estadísticas de Brawlify, jugadores pro en YouTube y notas oficiales.`;
 
   const newEntry = {
     id,
@@ -1323,6 +1330,9 @@ async function runSelfTest() {
     throw new Error(
       `Compactación de discoveryPrompt inesperada (${discoveryP0.length}, ${discoveryP1.length}, ${discoveryP2.length}).`
     );
+  }
+  if (!discoveryP0.includes('IDIOMA 100% ESPAÑOL DE ESPAÑA') || !discoveryP0.includes('PROHIBIDO usar anglicismos')) {
+    throw new Error('discoveryPrompt no contiene las instrucciones anti-anglicismos en español de España.');
   }
   console.log(
     `Radar en vivo OK (${sources.okCount}/${sources.totalCount} fuentes clave, YT=${sources.youtubePro.channelsOk}/${sources.youtubePro.channelsTotal} canales / ${sources.youtubePro.recentVideos.length} vídeos, ${sources.buffiesRoster.length} Buffies, discovery=${discoveryP0.length}/${discoveryP1.length}/${discoveryP2.length} chars).`

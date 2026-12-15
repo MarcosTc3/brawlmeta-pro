@@ -7,11 +7,11 @@ import type {
 } from '../types/brawl';
 import {
   CLASS_ES,
-  MODE_ES,
   TIER_SCORE,
   normalizeKey,
   slugifyBrawler,
   translateClass,
+  translateMapName,
   translateMode,
 } from './brawlerMatch';
 
@@ -183,7 +183,7 @@ export function recommendForMap(
 
       if (exactMap) {
         score += 46;
-        reasonTag = 'Mapa Top';
+        reasonTag = 'Mapa ideal';
       } else if (modeMatch) {
         score += 24;
         reasonTag = `Fuerte en ${translateMode(modeName)}`;
@@ -199,7 +199,7 @@ export function recommendForMap(
 
       const ownedMax = Boolean(garage[b.slug]?.level11);
       if (ownedMax) {
-        score += 8; // Subtle tie-break nudge while preserving meta accuracy
+        score += 8; // Ligera prioridad visual sin alterar el criterio competitivo
       }
 
       return {
@@ -214,7 +214,7 @@ export function recommendForMap(
   return ranked.slice(0, limit);
 }
 
-// Class triangle heuristics when enemy is outside the 25 detailed brawlers
+// Triángulo de clases cuando no hay ficha detallada
 const CLASS_COUNTER_BONUS: Record<string, string[]> = {
   Tank: ['Damage Dealer', 'Controller'],
   Assassin: ['Tank', 'Controller'],
@@ -246,6 +246,7 @@ export function computeDraft(
 ): DraftResult {
   const modeName = map?.gameMode?.name ?? 'Gem Grab';
   const mapName = map?.name ?? '';
+  const mapNameEs = translateMapName(mapName);
   const mapNorm = normalizeKey(mapName);
   const modeLower = modeName.toLowerCase();
 
@@ -255,7 +256,7 @@ export function computeDraft(
 
   const enemySet = new Set(enemySlugs);
 
-  // Bans: highest map/mode threats not already picked
+  // Baneos prioritarios del mapa y modo
   const bans: DraftRecommendation[] = brawlers
     .filter((b) => b.meta !== null && !enemySet.has(b.slug))
     .map((b) => {
@@ -265,10 +266,10 @@ export function computeDraft(
 
       if (meta.bestMaps.some((m) => normalizeKey(m) === mapNorm)) {
         score += 38;
-        reasons.push(`Domina ${mapName}`);
+        reasons.push(`Domina ${mapNameEs}`);
       } else if (meta.bestModes.some((m) => m.toLowerCase() === modeLower)) {
         score += 18;
-        reasons.push(`Meta en ${translateMode(modeName)}`);
+        reasons.push(`Domina ${translateMode(modeName)}`);
       }
       if (meta.avoidMaps.some((m) => normalizeKey(m) === mapNorm)) {
         score -= 35;
@@ -294,7 +295,7 @@ export function computeDraft(
     .sort((a, b) => b.score - a.score)
     .slice(0, 4);
 
-  // Counter-picks
+  // Primeras elecciones o mejores respuestas
   const candidatePool = brawlers.filter(
     (b) =>
       b.meta !== null &&
@@ -311,7 +312,7 @@ export function computeDraft(
 
       if (meta.bestMaps.some((m) => normalizeKey(m) === mapNorm)) {
         score += 34;
-        reasons.push(`Ideal en ${mapName}`);
+        reasons.push(`Ideal en ${mapNameEs}`);
       } else if (meta.bestModes.some((m) => m.toLowerCase() === modeLower)) {
         score += 18;
         reasons.push(`Fuerte en ${translateMode(modeName)}`);
@@ -337,12 +338,12 @@ export function computeDraft(
 
         if (iCounterEnemy || enemyExplicitWeakToMe) {
           score += 36;
-          reasons.push(`Counter directo a ${enemy.api.name}`);
+          reasons.push(`Mejor respuesta ante ${enemy.api.name}`);
         } else {
           const goodClasses = CLASS_COUNTER_BONUS[enemy.api.class.name] ?? [];
           if (goodClasses.includes(b.api.class.name)) {
             score += 14;
-            reasons.push(`Ventaja vs ${translateClass(enemy.api.class.name)}`);
+            reasons.push(`Ventaja ante ${translateClass(enemy.api.class.name)}`);
           }
         }
 
@@ -357,7 +358,11 @@ export function computeDraft(
       }
 
       if (reasons.length === 0) {
-        reasons.push(`Pick seguro Tier ${meta.tier3v3}`);
+        reasons.push(
+          enemies.length === 0
+            ? `Primera elección Tier ${meta.tier3v3}`
+            : `Elección segura Tier ${meta.tier3v3}`
+        );
       }
 
       return {
@@ -389,8 +394,8 @@ export function compare1v1(
   if (a.slug === b.slug) {
     return {
       winner: 'even',
-      headline: 'Matchup Espejo (50% / 50%)',
-      summary: 'Mismo brawler: decide el timing de Gadget, posicionamiento y primer impacto.',
+      headline: 'Duelo Espejo (50% / 50%)',
+      summary: 'Mismo brawler: decide el momento exacto del Gadget, la posición y el primer impacto.',
       tips: [
         'Guarda tu Gadget defensivo o de movilidad para responder después del rival.',
         'Juega alrededor de coberturas para obligar al oponente a gastar munición primero.',
@@ -418,7 +423,7 @@ export function compare1v1(
 
   if (aStrongVsB || bWeakVsA) {
     advA += 28;
-    tips.push(`${a.api.name} tiene ventaja directa de kit sobre ${b.api.name}.`);
+    tips.push(`${a.api.name} tiene ventaja directa de habilidades sobre ${b.api.name}.`);
   }
   if (bStrongVsA || aWeakVsB) {
     advA -= 28;
@@ -459,11 +464,11 @@ export function compare1v1(
   }
 
   if (tips.length === 0) {
-    tips.push('Duelo equilibrado que depende del mapa (muros vs campo abierto).');
-    tips.push('Quien cargue antes el Súper o Hipercarga tomará el control del 1v1.');
+    tips.push('Duelo equilibrado que depende del mapa (muros frente a campo abierto).');
+    tips.push('Quien cargue antes el Súper o la Hipercarga tomará el control del 1v1.');
   } else {
     tips.push(
-      `En mapa abierto gana quien gestione mejor el alcance; entre muros manda el burst y el CC.`
+      'En mapa abierto gana quien gestione mejor el alcance; entre muros manda el daño explosivo y el control de masas.'
     );
   }
 
@@ -478,11 +483,11 @@ export function compare1v1(
   if (clamped >= 10) {
     winner = 'A';
     headline = `Ventaja para ${a.api.name}`;
-    summary = `${a.api.name} parte favorito en este 1v1 (${scoreA}% vs ${scoreB}%) por matchup y estado en el meta.`;
+    summary = `${a.api.name} parte favorito en este 1v1 (${scoreA}% frente a ${scoreB}%) por enfrentamiento directo y estado en el meta.`;
   } else if (clamped <= -10) {
     winner = 'B';
     headline = `Ventaja para ${b.api.name}`;
-    summary = `${b.api.name} parte favorito en este 1v1 (${scoreB}% vs ${scoreA}%) por matchup y estado en el meta.`;
+    summary = `${b.api.name} parte favorito en este 1v1 (${scoreB}% frente a ${scoreA}%) por enfrentamiento directo y estado en el meta.`;
   }
 
   return { winner, headline, summary, tips: tips.slice(0, 3), scoreA, scoreB };
@@ -540,7 +545,7 @@ export function computeUpgradePriorities(
         reasons.push('Dominante Tier S');
       } else if (meta.tier3v3 === 'A') {
         score += 10;
-        reasons.push('Pick estable Tier A');
+        reasons.push('Elección estable Tier A');
       }
 
       if (missingClasses.includes(b.api.class.name)) {
@@ -552,13 +557,13 @@ export function computeUpgradePriorities(
       if (filledModes.length > 0) {
         score += filledModes.length * 16;
         reasons.push(
-          `Te abre ${filledModes.slice(0, 2).map((m) => MODE_ES[m] ?? m).join(' y ')}`
+          `Te abre ${filledModes.slice(0, 2).map((m) => translateMode(m)).join(' y ')}`
         );
       }
 
       if (meta.bestModes.length >= 4) {
         score += 10;
-        reasons.push('Muy versátil en Ranked');
+        reasons.push('Muy versátil en Competitivo');
       }
 
       if (meta.hasBuffies) {

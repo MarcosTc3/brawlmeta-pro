@@ -1,4 +1,31 @@
 import type { ApiGadget, ApiStarPower, TierGrade } from '../types/brawl';
+import {
+  CLASS_TRANSLATIONS_ES,
+  MAP_TRANSLATIONS_ES,
+  MODE_TRANSLATIONS_ES,
+  RARITY_TRANSLATIONS_ES,
+  getLocalizedMapLabel,
+  hasMapTranslation,
+  mapMatchesQuery,
+  translateClassName,
+  translateMapName,
+  translateModeName,
+  translateRarityName,
+} from '../data/esTranslations';
+
+export {
+  CLASS_TRANSLATIONS_ES,
+  MAP_TRANSLATIONS_ES,
+  MODE_TRANSLATIONS_ES,
+  RARITY_TRANSLATIONS_ES,
+  getLocalizedMapLabel,
+  hasMapTranslation,
+  mapMatchesQuery,
+  translateClassName,
+  translateMapName,
+  translateModeName,
+  translateRarityName,
+};
 
 export function slugifyBrawler(name: string): string {
   return name
@@ -183,57 +210,22 @@ export function formatAbilityForCopy(
   return englishRef ? `${primary} (${englishRef})` : primary;
 }
 
-export const CLASS_ES: Record<string, string> = {
-  Artillery: 'Artillería',
-  Assassin: 'Asesino',
-  Controller: 'Control',
-  'Damage Dealer': 'Destructor',
-  Marksman: 'Francotirador',
-  Support: 'Apoyo',
-  Tank: 'Tanque',
-};
+export const CLASS_ES: Record<string, string> = CLASS_TRANSLATIONS_ES;
 
-export const RARITY_ES: Record<string, string> = {
-  Common: 'Inicial',
-  Rare: 'Especial',
-  'Super Rare': 'Superespecial',
-  Epic: 'Épico',
-  Mythic: 'Mítico',
-  Legendary: 'Legendario',
-  'Ultra Legendary': 'Ultra Legendario',
-  Ultra: 'Ultra Legendario',
-};
+export const RARITY_ES: Record<string, string> = RARITY_TRANSLATIONS_ES;
 
-export const MODE_ES: Record<string, string> = {
-  'Gem Grab': 'Atrapagemas',
-  'Brawl Ball': 'Balón Brawl',
-  'Hot Zone': 'Zona Restringida',
-  Knockout: 'Noqueo',
-  Bounty: 'Caza Estelar',
-  Heist: 'Atraco',
-  'Solo Showdown': 'Supervivencia Solo',
-  'Duo Showdown': 'Supervivencia Dúo',
-  'Trio Showdown': 'Supervivencia Trío',
-  Duels: 'Duelos',
-  Wipeout: 'Destrucción',
-  'Brawl Hockey': 'Brawl Hockey',
-  'Super Hockey': 'Súper Hockey',
-  'Basket Brawl': 'Baloncesto Brawl',
-  'Brawl Arena': 'Brawl Arena',
-  'Loaded Showdown': 'Supervivencia Cargada',
-  'Mega Showdown': 'Mega Supervivencia',
-};
+export const MODE_ES: Record<string, string> = MODE_TRANSLATIONS_ES;
 
 export function translateMode(mode: string): string {
-  return MODE_ES[mode] ?? mode;
+  return translateModeName(mode);
 }
 
 export function translateClass(cls: string): string {
-  return CLASS_ES[cls] ?? cls;
+  return translateClassName(cls);
 }
 
 export function translateRarity(rarity: string): string {
-  return RARITY_ES[rarity] ?? rarity;
+  return translateRarityName(rarity);
 }
 
 export const TIER_ORDER: TierGrade[] = ['S', 'A', 'B', 'C', 'D', 'F'];

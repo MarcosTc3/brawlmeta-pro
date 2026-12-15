@@ -22,6 +22,7 @@ import {
   normalizeKey,
   slugifyBrawler,
   translateClass,
+  translateMapName,
   translateMode,
   translateRarity,
 } from '../utils/brawlerMatch';
@@ -126,15 +127,15 @@ export function BrawlerDetailModal({
     const spEs = buildMode === '3v3' ? meta.build3v3.starPowerEs : meta.buildAlt.starPowerEs;
     const gd = buildMode === '3v3' ? meta.build3v3.gadget : meta.buildAlt.gadget;
     const gdEs = buildMode === '3v3' ? meta.build3v3.gadgetEs : meta.buildAlt.gadgetEs;
-    const modeLabel = buildMode === '3v3' ? '3v3 Ranked' : meta.buildAlt.modeLabel;
+    const modeLabel = buildMode === '3v3' ? '3v3 Competitivo' : meta.buildAlt.modeLabel;
     const gears = activeGearsPrimary.slice(0, 2).join(' + ');
     const text = [
-      `🏆 ${api.name} — Build ${modeLabel} (BrawlMeta Pro)`,
+      `🏆 ${api.name} — Configuración ${modeLabel} (BrawlMeta Pro)`,
       `⭐ Estelar: ${formatAbilityForCopy(sp, spEs)}`,
       `🟢 Gadget: ${formatAbilityForCopy(gd, gdEs)}`,
       `⚙️ Refuerzos: ${gears}`,
       `⚡ Hipercarga: ${formatAbilityForCopy(meta.hyperchargeName, meta.hyperchargeNameEs)}`,
-      `📊 Tier 3v3: ${meta.tier3v3} | Solo: ${meta.tierSolo}`,
+      `📊 Tier 3v3: ${meta.tier3v3} | Supervivencia: ${meta.tierSolo}`,
     ].join('\n');
 
     try {
@@ -142,7 +143,7 @@ export function BrawlerDetailModal({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback for non-clipboard contexts
+      // Alternativa si el navegador bloquea el portapapeles
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
@@ -192,7 +193,7 @@ export function BrawlerDetailModal({
                 )}
                 {meta && (
                   <span className="rounded-md border border-[#1F2D45] bg-[#162033] px-2 py-0.5 font-display text-xs font-bold text-slate-200">
-                    Solo: {meta.tierSolo}
+                    Supervivencia: {meta.tierSolo}
                   </span>
                 )}
               </div>
@@ -300,7 +301,7 @@ export function BrawlerDetailModal({
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
-                    Build Pro 3v3
+                    Configuración 3v3
                   </button>
                   <button
                     type="button"
@@ -328,7 +329,7 @@ export function BrawlerDetailModal({
                   ) : (
                     <>
                       <Copy className="h-4 w-4 text-[#F5B800]" />
-                      <span>Copiar Build</span>
+                      <span>Copiar configuración</span>
                     </>
                   )}
                 </button>
@@ -377,7 +378,7 @@ export function BrawlerDetailModal({
                       {spApi &&
                         normalizeKey(spApi.name) !== normalizeKey(activeStarPowerName ?? '') && (
                           <p className="mt-0.5 text-[10px] text-slate-400">
-                            Icono API: {spApi.name}
+                            Referencia oficial: {spApi.name}
                           </p>
                         )}
                     </div>
@@ -430,7 +431,7 @@ export function BrawlerDetailModal({
                       {gdApi &&
                         normalizeKey(gdApi.name) !== normalizeKey(activeGadgetName ?? '') && (
                           <p className="mt-0.5 text-[10px] text-slate-400">
-                            Icono API: {gdApi.name}
+                            Referencia oficial: {gdApi.name}
                           </p>
                         )}
                     </div>
@@ -448,7 +449,7 @@ export function BrawlerDetailModal({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-200">
-                      Refuerzos Recomendados (Gears)
+                      Refuerzos Recomendados
                     </h3>
                     <span
                       className={`rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${
@@ -457,7 +458,7 @@ export function BrawlerDetailModal({
                           : 'border-[#1FA8FF]/40 bg-[#1FA8FF]/15 text-[#38BDF8]'
                       }`}
                     >
-                      {buildMode === '3v3' ? '3v3 Ranked' : meta.buildAlt.modeLabel}
+                      {buildMode === '3v3' ? '3v3 Competitivo' : meta.buildAlt.modeLabel}
                     </span>
                   </div>
                   {meta.hasBuffies && (
@@ -636,7 +637,7 @@ export function BrawlerDetailModal({
               {/* How to play */}
               <div className="rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-white">
-                  Trucos Pro: Cómo Jugarlo
+                  Consejos Clave: Cómo Jugarlo
                 </h3>
                 <ol className="mt-2.5 space-y-2">
                   {meta.howToPlay.map((tip, i) => (
@@ -666,14 +667,18 @@ export function BrawlerDetailModal({
                         {translateMode(m)}
                       </span>
                     ))}
-                    {meta.bestMaps.map((m) => (
-                      <span
-                        key={m}
-                        className="rounded-lg border border-[#1F2D45] bg-[#162033] px-2.5 py-1 text-xs font-semibold text-slate-200"
-                      >
-                        {m}
-                      </span>
-                    ))}
+                    {meta.bestMaps.map((m) => {
+                      const esName = translateMapName(m);
+                      return (
+                        <span
+                          key={m}
+                          title={esName !== m ? m : undefined}
+                          className="rounded-lg border border-[#1F2D45] bg-[#162033] px-2.5 py-1 text-xs font-semibold text-slate-200"
+                        >
+                          {esName}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -683,14 +688,18 @@ export function BrawlerDetailModal({
                     Mapas a Evitar
                   </h3>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {meta.avoidMaps.map((m) => (
-                      <span
-                        key={m}
-                        className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-300"
-                      >
-                        {m}
-                      </span>
-                    ))}
+                    {meta.avoidMaps.map((m) => {
+                      const esName = translateMapName(m);
+                      return (
+                        <span
+                          key={m}
+                          title={esName !== m ? m : undefined}
+                          className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-xs font-semibold text-rose-300"
+                        >
+                          {esName}
+                        </span>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -731,7 +740,7 @@ export function BrawlerDetailModal({
                 <div className="rounded-2xl border border-rose-500/25 bg-[#0F1624] p-3.5">
                   <h3 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-rose-400">
                     <Shield className="h-3.5 w-3.5" />
-                    Débil contra (Counters)
+                    Débil contra (Rivales difíciles)
                   </h3>
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {meta.weakAgainst.map((name) => {

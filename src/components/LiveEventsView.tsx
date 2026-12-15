@@ -6,7 +6,7 @@ import type {
   EnrichedBrawler,
   GarageState,
 } from '../types/brawl';
-import { translateMode } from '../utils/brawlerMatch';
+import { getLocalizedMapLabel, translateMode } from '../utils/brawlerMatch';
 import {
   buildActiveRotation,
   formatCountdown,
@@ -44,6 +44,8 @@ export function LiveEventsView({
     [events, maps]
   );
 
+  const previewLabel = previewMap ? getLocalizedMapLabel(previewMap.name) : null;
+
   const handleRefresh = async () => {
     setRefreshing(true);
     try {
@@ -61,7 +63,7 @@ export function LiveEventsView({
             MAPAS ACTIVOS HOY
           </h1>
           <p className="text-xs text-slate-400">
-            Mejores picks para cada mapa. Los tuyos al Nivel 11 brillan en dorado.
+            Mejores elecciones para cada mapa. Los tuyos al Nivel 11 brillan en dorado.
           </p>
         </div>
 
@@ -87,8 +89,8 @@ export function LiveEventsView({
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         <p className="leading-relaxed">
           {rotation.isFallbackRotation
-            ? 'El endpoint de eventos de Brawlify está vacío temporalmente; mostramos la rotación diaria recomendada con mapas oficiales reales hasta el reinicio diario (08:00 UTC).'
-            : `Eventos en vivo sincronizados desde Brawlify (${rotation.slots.length} slots activos ahora mismo).`}
+            ? 'El servicio de eventos en vivo de Brawlify está vacío temporalmente; mostramos la rotación diaria recomendada con mapas oficiales reales hasta el reinicio diario (08:00 UTC).'
+            : `Eventos en vivo sincronizados desde Brawlify (${rotation.slots.length} modos activos ahora mismo).`}
         </p>
       </div>
 
@@ -96,6 +98,7 @@ export function LiveEventsView({
       <div className="grid gap-3.5 md:grid-cols-2">
         {rotation.slots.map((slot, index) => {
           const map = slot.map;
+          const mapLabel = getLocalizedMapLabel(map.name);
           const modeName = map.gameMode?.name ?? '3v3';
           const modeColor = map.gameMode?.color || '#1FA8FF';
           const recs = recommendForMap(map.name, modeName, brawlers, garage, 6);
@@ -117,7 +120,7 @@ export function LiveEventsView({
                   {map.gameMode?.imageUrl && (
                     <img
                       src={map.gameMode.imageUrl}
-                      alt={modeName}
+                      alt={translateMode(modeName)}
                       className="h-8 w-8 shrink-0 object-contain"
                     />
                   )}
@@ -128,9 +131,14 @@ export function LiveEventsView({
                     >
                       {translateMode(modeName)}
                     </span>
-                    <h2 className="truncate text-base font-extrabold text-white">
-                      {map.name}
+                    <h2 className="truncate text-base font-extrabold leading-tight text-white">
+                      {mapLabel.primary}
                     </h2>
+                    {mapLabel.englishRef && (
+                      <span className="block truncate text-[10px] font-medium text-slate-400">
+                        ({mapLabel.englishRef})
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -150,7 +158,7 @@ export function LiveEventsView({
                 >
                   <img
                     src={map.imageUrl}
-                    alt={map.name}
+                    alt={mapLabel.primary}
                     loading="lazy"
                     className="h-full w-full object-contain p-1 transition-transform group-hover:scale-105"
                   />
@@ -162,7 +170,7 @@ export function LiveEventsView({
 
                 <div className="flex-1">
                   <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                    Mejores picks recomendados
+                    Mejores elecciones recomendadas
                   </p>
                   <div className="grid grid-cols-3 gap-1.5">
                     {recs.map((rec) => (
@@ -206,7 +214,7 @@ export function LiveEventsView({
       </div>
 
       {/* Map Preview Lightbox */}
-      {previewMap && (
+      {previewMap && previewLabel && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-fade-in"
           role="dialog"
@@ -222,7 +230,14 @@ export function LiveEventsView({
                 <span className="text-xs font-bold text-[#1FA8FF]">
                   {translateMode(previewMap.gameMode.name)}
                 </span>
-                <h3 className="text-lg font-extrabold text-white">{previewMap.name}</h3>
+                <h3 className="text-lg font-extrabold leading-tight text-white">
+                  {previewLabel.primary}
+                </h3>
+                {previewLabel.englishRef && (
+                  <p className="text-[11px] font-medium text-slate-400">
+                    ({previewLabel.englishRef})
+                  </p>
+                )}
               </div>
               <button
                 type="button"
@@ -235,7 +250,7 @@ export function LiveEventsView({
             </div>
             <img
               src={previewMap.imageUrl}
-              alt={previewMap.name}
+              alt={previewLabel.primary}
               className="mx-auto max-h-[65vh] w-full rounded-2xl bg-[#080C14] object-contain p-2"
             />
           </div>

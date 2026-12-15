@@ -1,49 +1,49 @@
 {
   "lastCheckedAt": "2026-12-15T19:21:24.261Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales tras el 2026-12-12 y sin desviaciones críticas de tiers en los creadores pro, con el meta concentrado en la recta final de subida a rango Pro.",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales tras el 12 de diciembre de 2026 y sin cambios drásticos de nivel en los canales pro, con el meta centrado en la recta final de subida al rango Pro.",
   "trending": {
     "rising": [
       {
         "brawler": "Lou",
-        "metric": "S-Tier control",
-        "reason": "Indiscutible primera elección y ban en Zona Restringida apoyado en su kit completo de Buffies heladas."
+        "metric": "Tier S · Control",
+        "reason": "Indiscutible primera elección y baneo prioritario en Zona Restringida apoyado en su conjunto completo de Buffies helados."
       },
       {
         "brawler": "Gale",
-        "metric": "Anti-aggro #1",
-        "reason": "Pilar defensivo imprescindible en Balón Brawl y Ranked para neutralizar composiciones agresivas con North Wind Wall."
+        "metric": "Anti-tanques n.º 1",
+        "reason": "Pilar defensivo imprescindible en Balón Brawl y Competitivo para frenar equipos agresivos con Barrera de viento."
       },
       {
         "brawler": "Cosmo",
-        "metric": "1 canal pro (BobbyBS)",
-        "reason": "Sigue ganando presencia competitiva gracias al bloqueo de 2 segundos que aporta su nueva Hipercarga Cosmic Capture."
+        "metric": "Destacado por BobbyBS",
+        "reason": "Sigue ganando presencia competitiva gracias a la inmovilización de 2 segundos que aporta su nueva Hipercarga Captura cósmica."
       },
       {
         "brawler": "Janet",
-        "metric": "1 canal(es) pro(s)",
-        "reason": "Fuerte foco en Ranked esta semana (Drage)."
+        "metric": "1 canal pro (Drage)",
+        "reason": "Fuerte protagonismo competitivo esta semana en el análisis de Drage."
       },
       {
         "brawler": "Kit",
-        "metric": "1 canal(es) pro(s)",
-        "reason": "Fuerte foco en Ranked esta semana (BobbyBS)."
+        "metric": "1 canal pro (BobbyBS)",
+        "reason": "Fuerte protagonismo competitivo esta semana en el análisis de BobbyBS."
       }
     ],
     "falling": [
       {
         "brawler": "Amber",
         "metric": "Reducción de daño (-300)",
-        "reason": "Siente la pérdida de presión por el recorte de daño básico y menor ciclado de su Súper."
+        "reason": "Siente la pérdida de presión por el recorte de daño básico y menor velocidad de carga de su Súper."
       },
       {
         "brawler": "Wendy",
         "metric": "Caída en Noqueo",
-        "reason": "El reajuste de su daño principal reduce su letalidad como asesina, desplazándola a un rol de soporte con escudo."
+        "reason": "El reajuste de su daño principal reduce su letalidad como asesina, desplazándola a un rol de apoyo con escudo."
       },
       {
         "brawler": "Vince",
-        "metric": "Nerf a Súper Hipercargado",
-        "reason": "La reducción a 4 orugas y mayor tasa de decaimiento han limitado su capacidad de snowball instantáneo."
+        "metric": "Ajuste a su Hipercarga",
+        "reason": "La reducción a 4 orugas y su menor duración han limitado su capacidad de conseguir ventaja rápida al instante."
       }
     ]
   },
@@ -53,73 +53,73 @@
       "category": "patch",
       "date": "12 de diciembre de 2026",
       "title": "Temporada 57: Brawlidays · 109/109 brawlers al día",
-      "summary": "Sincronización completa de los 109 brawlers oficiales contra Brawlify API tras el parche V70, la nueva oleada de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry) y la actualización de builds competitivas 3v3.",
+      "summary": "Sincronización completa de los 109 brawlers oficiales contra Brawlify API tras el parche V70, la nueva oleada de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry) y la actualización de configuraciones competitivas 3v3.",
       "changes": [
         {
           "brawler": "Vince",
           "changeType": "new_brawler",
-          "detail": "Incorporado en Tier S con Hipercarga Bug Swarm (Bug Bandage + Metamothosis)",
+          "detail": "Incorporado en Tier S con Hipercarga Plaga de insectos (Crisálida curativa + Metamorfosis)",
           "reason": "Domina el meta competitivo actual pese al ajuste de 6 a 4 orugas en su Hipercarga."
         },
         {
           "brawler": "Cosmo",
           "changeType": "tier_up",
-          "detail": "Subió de Tier A a Tier S (3v3 Ranked)",
-          "reason": "Su nueva Hipercarga Cosmic Capture (inmoviliza 2s) y la subida de salud a 3600 dispararon su presencia."
+          "detail": "Subió de Tier A a Tier S (3v3 Competitivo)",
+          "reason": "Su nueva Hipercarga Captura cósmica (inmoviliza 2 s) y la subida de salud a 3600 dispararon su presencia."
         },
         {
           "brawler": "Lou",
           "changeType": "build_change",
-          "detail": "Gadget recomendado: Avalanche · Estelar: Hypothermia (+ Buffies activos)",
-          "reason": "El rework de Avalanche crea suelo helado con Buffies y el anillo congelante de Hypothermia lidera Zona Restringida."
+          "detail": "Gadget recomendado: Alud · Estelar: Hipotermia (+ Buffies activos)",
+          "reason": "El rediseño de Alud crea suelo helado con Buffies y el anillo congelante de Hipotermia lidera Zona Restringida."
         },
         {
           "brawler": "Gale",
           "changeType": "tier_up",
-          "detail": "Subió de Tier B a Tier S (3v3 Ranked)",
-          "reason": "Estrena set completo de Buffies junto a Blustery Blow y Twister, consolidándose como el mejor anti-aggro."
+          "detail": "Subió de Tier B a Tier S (3v3 Competitivo)",
+          "reason": "Estrena lote completo de Buffies junto a Golpe tempestuoso y Tornado, consolidándose como el mejor anti-tanques y asesinos."
         },
         {
           "brawler": "Melodie",
           "changeType": "buff",
-          "detail": "Subió de Tier B a Tier A · Buff de daño básico (460→500) y notas (920→1000)",
+          "detail": "Subió de Tier B a Tier A · Mejora de daño básico (460→500) y notas (920→1000)",
           "reason": "Conserva las cargas de Súper sin usar al morir, recuperando su dominio en Atraco."
         },
         {
           "brawler": "Surge",
           "changeType": "rework",
-          "detail": "Build ajustada: Serve Ice Cold + Power Shield (cooldown reducido 22s→18s)",
-          "reason": "Aunque Stage 5 ya no sube directo al nivel 5, dispara más rápido (470→400 ms) y resiste mejor."
+          "detail": "Configuración ajustada: Ataque refrescante + Escudo de fuerza (enfriamiento reducido 22 s→18 s)",
+          "reason": "Aunque Efervescencia explosiva ya no sube directo al nivel 5, dispara más rápido (470→400 ms) y resiste mejor."
         },
         {
           "brawler": "Chester",
           "changeType": "build_change",
-          "detail": "Gears principales actualizados: Daño + Escudo · Buffies activos en Crunch/Single Bellomania",
-          "reason": "Los Buffies de noviembre potencian el cuarto disparo de 8 cascabeles y dan +30% carga Súper."
+          "detail": "Refuerzos principales actualizados: Daño + Escudo · Buffies activos en Caramelo tutifruti y Lluvia de cascabeles",
+          "reason": "Los Buffies de noviembre potencian el cuarto disparo de 8 cascabeles y dan +30% carga de Súper."
         },
         {
           "brawler": "Wendy",
           "changeType": "tier_down",
-          "detail": "Bajó de Tier S a Tier A · Reorientada a apoyo con Solar Shield",
-          "reason": "Recibió nerf en daño base (1000→800), ancho de proyectil y alcance del salto, compensado con escudo del 38%."
+          "detail": "Bajó de Tier S a Tier A · Reorientada a apoyo con Escudo solar",
+          "reason": "Recibió reducción en daño base (1000→800), ancho de proyectil y alcance del salto, compensado con escudo del 38%."
         },
         {
           "brawler": "Amber",
           "changeType": "nerf",
           "detail": "Bajó de Tier S a Tier A · Menor daño (2100→1800) y radio de Hipercarga",
-          "reason": "El recorte numérico reduce su burst inicial, aunque mantiene un alto control con Buffies."
+          "reason": "El recorte numérico reduce su daño explosivo inicial, aunque mantiene un alto control con Buffies."
         },
         {
           "brawler": "Shade",
           "changeType": "tier_down",
-          "detail": "Bajó de Tier S a Tier B (3v3 Ranked)",
-          "reason": "Fuerte ajuste general: salud a 3400, duración de Súper de 6s a 4s y menor escudo en Hardened Hoodie."
+          "detail": "Bajó de Tier S a Tier B (3v3 Competitivo)",
+          "reason": "Fuerte ajuste general: salud a 3400, duración de Súper de 6 s a 4 s y menor escudo en Sudadera antibalas."
         },
         {
           "brawler": "Gus",
           "changeType": "tier_down",
-          "detail": "Bajó de Tier S a Tier B (3v3 Ranked)",
-          "reason": "Límite de espíritus reducido de 10 a 3 y mayor cooldown en Kooky Popper / Knockback Spirit."
+          "detail": "Bajó de Tier S a Tier B (3v3 Competitivo)",
+          "reason": "Límite de espíritus reducido de 10 a 3 y mayor enfriamiento en Explosión espiritual / Empujón espiritual."
         }
       ]
     }

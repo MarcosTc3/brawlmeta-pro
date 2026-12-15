@@ -27,15 +27,41 @@ import type {
   PlayerApiProfile,
 } from '../types/brawl';
 import {
-  MODE_ES,
   TIER_STYLES,
   getGearMeta,
   getLocalizedAbilityLabel,
+  normalizeKey,
   translateClass,
+  translateMode,
 } from '../utils/brawlerMatch';
 import { compare1v1, computeUpgradePriorities } from '../utils/recommendations';
 import { AbilityIcon } from './AbilityIcon';
 import { GearIcon } from './GearIcon';
+
+function localizeGarageAbility(
+  rawName: string,
+  meta: EnrichedBrawler['meta'],
+  kind: 'sp' | 'gd'
+): string {
+  if (!meta) return rawName;
+  const targetNorm = normalizeKey(rawName);
+  if (kind === 'sp') {
+    if (normalizeKey(meta.build3v3.starPower) === targetNorm && meta.build3v3.starPowerEs) {
+      return meta.build3v3.starPowerEs;
+    }
+    if (normalizeKey(meta.buildAlt.starPower) === targetNorm && meta.buildAlt.starPowerEs) {
+      return meta.buildAlt.starPowerEs;
+    }
+  } else {
+    if (normalizeKey(meta.build3v3.gadget) === targetNorm && meta.build3v3.gadgetEs) {
+      return meta.build3v3.gadgetEs;
+    }
+    if (normalizeKey(meta.buildAlt.gadget) === targetNorm && meta.buildAlt.gadgetEs) {
+      return meta.buildAlt.gadgetEs;
+    }
+  }
+  return rawName;
+}
 
 interface GarageAndDuelViewProps {
   brawlers: EnrichedBrawler[];
@@ -184,7 +210,7 @@ export function GarageAndDuelView({
     try {
       await navigator.clipboard.writeText(json);
     } catch {
-      // ignore clipboard error, still download file
+      // Ignorar error de portapapeles y descargar archivo igualmente
     }
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -239,7 +265,7 @@ export function GarageAndDuelView({
           }`}
         >
           <Crown className="h-4 w-4" />
-          <span>Mi Garaje & Subir 11</span>
+          <span>Mi Garaje y Mejoras</span>
         </button>
         <button
           type="button"
@@ -391,11 +417,11 @@ export function GarageAndDuelView({
                       upgradeReport.missingModes.length > 0
                         ? ` · Modos por reforzar: ${upgradeReport.missingModes
                             .slice(0, 3)
-                            .map((m) => MODE_ES[m] ?? m)
+                            .map((m) => translateMode(m))
                             .join(', ')}`
                         : ''
                     }.`
-                  : '¡Tienes todas las clases y modos Ranked cubiertos! Prioriza estos picks S/A para subir copas más rápido:'}
+                  : '¡Tienes todas las clases y modos competitivos cubiertos! Prioriza estas elecciones Tier S/A para subir copas más rápido:'}
               </p>
             </div>
 
@@ -464,7 +490,7 @@ export function GarageAndDuelView({
                 type="search"
                 value={garageQuery}
                 onChange={(e) => setGarageQuery(e.target.value)}
-                placeholder="Buscar para marcar Nivel 11 / HC / Buffies..."
+                placeholder="Buscar para marcar Nivel 11 / Hipercarga / Buffies..."
                 className="w-full rounded-2xl border border-[#1F2D45] bg-[#0F1624] py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 focus:border-[#F5B800] focus:outline-none"
               />
             </div>
@@ -519,11 +545,15 @@ export function GarageAndDuelView({
                             (b.garage.gadgets && b.garage.gadgets.length > 0)) && (
                             <p className="truncate text-[10px] font-semibold text-slate-300">
                               {b.garage.starPowers && b.garage.starPowers.length > 0
-                                ? `⭐ ${b.garage.starPowers.join(', ')}`
+                                ? `⭐ ${b.garage.starPowers
+                                    .map((sp) => localizeGarageAbility(sp, b.meta, 'sp'))
+                                    .join(', ')}`
                                 : ''}
                               {b.garage.starPowers?.length && b.garage.gadgets?.length ? ' · ' : ''}
                               {b.garage.gadgets && b.garage.gadgets.length > 0
-                                ? `🟢 ${b.garage.gadgets.join(', ')}`
+                                ? `🟢 ${b.garage.gadgets
+                                    .map((gd) => localizeGarageAbility(gd, b.meta, 'gd'))
+                                    .join(', ')}`
                                 : ''}
                             </p>
                           )}
@@ -721,7 +751,7 @@ export function GarageAndDuelView({
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-semibold text-slate-400">Tier Solo</td>
+                    <td className="px-3 py-2.5 font-semibold text-slate-400">Tier Supervivencia</td>
                     <td className="px-3 py-2.5 font-extrabold text-white">
                       {brawlerA.meta ? brawlerA.meta.tierSolo : 'Pendiente'}
                     </td>
@@ -768,7 +798,7 @@ export function GarageAndDuelView({
                   </tr>
                   <tr>
                     <td className="px-3 py-2.5 align-top font-semibold text-slate-400">
-                      Build Pro
+                      Configuración 3v3
                     </td>
                     {[brawlerA, brawlerB].map((b) => {
                       if (!b.meta) {
@@ -921,7 +951,7 @@ export function GarageAndDuelView({
                     htmlFor="player-tag-input"
                     className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300"
                   >
-                    Tu Tag de Brawl Stars
+                    Tu código #TAG de Brawl Stars
                   </label>
                   <input
                     id="player-tag-input"
@@ -954,7 +984,7 @@ export function GarageAndDuelView({
                         {tagFeedback.code === 'MISSING_TOKEN' && (
                           <p className="text-[11px] text-amber-100/80">
                             Configura <code className="rounded bg-black/30 px-1">BRAWL_STARS_API_TOKEN</code> (y opcionalmente{' '}
-                            <code className="rounded bg-black/30 px-1">BRAWL_STARS_API_URL=https://bsproxy.royaleapi.dev/v1</code>) en Vercel → Settings → Environment Variables.
+                            <code className="rounded bg-black/30 px-1">BRAWL_STARS_API_URL=https://bsproxy.royaleapi.dev/v1</code>) en Vercel → Ajustes (Settings) → Variables de entorno.
                           </p>
                         )}
                       </div>

@@ -40,7 +40,7 @@ export const AUTO_UPDATE_BADGES: Record<
     badgeClass: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
   },
   build_change: {
-    label: '🔧 Cambio de Build',
+    label: '🔧 Cambio de configuración',
     badgeClass: 'border-[#1FA8FF]/45 bg-[#1FA8FF]/15 text-[#38BDF8]',
   },
   new_brawler: {
@@ -48,15 +48,15 @@ export const AUTO_UPDATE_BADGES: Record<
     badgeClass: 'border-[#F5B800]/50 bg-[#F5B800]/15 text-[#FFD43B]',
   },
   buff: {
-    label: '⬆️ Buff',
+    label: '⬆️ Mejora',
     badgeClass: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
   },
   nerf: {
-    label: '⬇️ Nerf',
+    label: '⬇️ Ajuste a la baja',
     badgeClass: 'border-rose-500/40 bg-rose-500/15 text-rose-300',
   },
   rework: {
-    label: '🔄 Rework',
+    label: '🔄 Rediseño',
     badgeClass: 'border-indigo-400/45 bg-indigo-500/15 text-indigo-300',
   },
 };

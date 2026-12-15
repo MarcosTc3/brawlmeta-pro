@@ -53,14 +53,14 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
     <section className="space-y-4 animate-fade-in">
       <div>
         <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
-          TIER LIST COMPETITIVA
+          CLASIFICACIÓN COMPETITIVA (TIERS)
         </h1>
         <p className="text-xs text-slate-400">
-          Clasificación S a F actualizada al meta actual. Toca cualquier brawler para ver su build.
+          Clasificación de la S a la F actualizada al meta actual. Toca cualquier brawler para ver su configuración.
         </p>
       </div>
 
-      {/* Mode Switch: 3v3 Ranked vs Solo/Duels */}
+      {/* Mode Switch: 3v3 Competitivo vs Supervivencia/Duelos */}
       <div className="grid grid-cols-2 gap-1 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-1">
         <button
           type="button"
@@ -71,7 +71,7 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
               : 'text-slate-300 hover:text-white'
           }`}
         >
-          3v3 Ranked
+          3v3 Competitivo
         </button>
         <button
           type="button"
@@ -93,7 +93,7 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
-            aria-label="Filtrar Tier List por clase"
+            aria-label="Filtrar clasificación por clase"
             className="rounded-xl border border-[#1F2D45] bg-[#0F1624] py-2 pl-8 pr-7 text-xs font-semibold text-slate-200 focus:border-[#1FA8FF] focus:outline-none"
           >
             <option value="ALL">Todas las clases</option>
@@ -115,7 +115,7 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
           }`}
         >
           <Crown className="h-3.5 w-3.5" />
-          <span>Solo Mis Max</span>
+          <span>Solo al Nivel 11</span>
         </button>
       </div>
 

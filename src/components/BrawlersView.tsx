@@ -76,7 +76,7 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
       <div className="flex items-end justify-between gap-2">
         <div>
           <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
-            BRAWLERS Y BUILDS PRO
+            BRAWLERS Y CONFIGURACIONES
           </h1>
           <p className="text-xs text-slate-400">
             {analyzedCount} con análisis meta completo · {brawlers.length} en vivo desde Brawlify
@@ -201,7 +201,7 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
           }`}
         >
           <Crown className="h-3.5 w-3.5" />
-          <span>Solo Mis Max</span>
+          <span>Solo al Nivel 11</span>
         </button>
       </div>
 
@@ -214,7 +214,7 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
           <p className="mt-1 text-xs text-slate-400">
             {onlyMaxed
               ? 'Marca tus brawlers al Nivel 11 en su ficha o en la pestaña Garaje.'
-              : 'Prueba a limpiar el buscador o cambiar de Tier/Clase.'}
+              : 'Prueba a limpiar el buscador o cambiar de Tier o Clase.'}
           </p>
         </div>
       ) : (
@@ -326,7 +326,7 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
                             )}
                           </div>
                           <span className="shrink-0 pb-0.5 text-[10px] font-bold text-slate-400">
-                            Solo {meta.tierSolo}
+                            Superv. {meta.tierSolo}
                           </span>
                         </div>
                       );
