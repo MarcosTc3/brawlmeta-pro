@@ -7,10 +7,15 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: 'Modelo Gemini opcional (por defecto gemini-3.8-flash)'
+        description: 'Modelo Gemini inicial opcional (por defecto gemini-3.8-flash con fallback a gemini-3.5-flash-lite y gemini-2.5-flash-lite)'
         required: false
         default: ''
         type: string
+      enable_search_grounding:
+        description: 'Activar Google Search Grounding (requiere facturación en Gemini 3.x; por defecto false / Free Tier)'
+        required: false
+        default: false
+        type: boolean
       dry_run:
         description: 'Solo simular sin guardar ni hacer commit'
         required: false
@@ -58,6 +63,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || '' }}
+          ENABLE_SEARCH_GROUNDING: ${{ inputs.enable_search_grounding || vars.ENABLE_SEARCH_GROUNDING || 'false' }}
           INPUT_DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: |
           if [ "${INPUT_DRY_RUN}" = "true" ]; then

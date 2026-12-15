@@ -2,6 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { GoogleGenAI } from '@google/genai';
 import {
+  collectPublicMetaSources,
+  formatBatchSourcesContext,
+  formatDiscoverySourcesContext,
+} from './lib/public-sources.mjs';
+import {
   VALID_MODES,
   VALID_PATCH_TYPES,
   extractValidGears,
@@ -21,12 +26,15 @@ const PATCH_PATH = path.join(ROOT, 'src', 'data', 'patchHistory.json');
 const AUTO_UPDATE_LOG_PATH = path.join(ROOT, 'src', 'data', 'autoUpdateLog.json');
 const MATCH_PATH = path.join(ROOT, 'src', 'utils', 'brawlerMatch.ts');
 
-const DEFAULT_MODEL = 'gemini-3.8-flash';
-const BATCH_SIZE = 8;
+export const DEFAULT_MODEL = 'gemini-3.8-flash';
+export const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+const BATCH_SIZE = 4;
+const INTER_BATCH_DELAY_MS = 2500;
 
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has('--dry-run');
 const SELF_TEST = args.has('--self-test');
+const FETCH_SOURCES_ONLY = args.has('--fetch-sources');
 
 function getTodayUtc() {
   return new Date().toISOString().slice(0, 10);
@@ -136,16 +144,29 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+export function isSearchGroundingEnabled(env = process.env) {
+  return env?.ENABLE_SEARCH_GROUNDING === 'true';
+}
+
+export function buildModelChain(preferredModel) {
+  const preferred = String(preferredModel ?? '').trim() || DEFAULT_MODEL;
+  const idx = FALLBACK_MODELS.indexOf(preferred);
+  if (idx !== -1) {
+    return FALLBACK_MODELS.slice(idx);
+  }
+  return [preferred, ...FALLBACK_MODELS];
+}
+
 function formatGeminiError(err, model, useSearch) {
   const msg = err?.message || String(err);
-  if (/grounding|google_search|Search/i.test(msg) && /billing|paid|quota|permission|unsupported|400|403/i.test(msg)) {
+  if (/grounding|google_search|Search/i.test(msg) && /billing|paid|quota|permission|unsupported|400|403|429/i.test(msg)) {
     return (
       `Error al usar Google Search Grounding con "${model}": ${msg}\n` +
-      'Nota: En Google AI Studio Free Tier, algunos proyectos o modelos restringen Google Search Grounding por cuota o facturación.\n' +
-      'Puedes verificar tu clave/modelo (GEMINI_MODEL) en Google AI Studio o ejecutar temporalmente con GEMINI_SEARCH_GROUNDING=false.'
+      'Nota: En Google AI Studio Free Tier, los modelos Gemini 3.x ya no permiten Google Search Grounding gratis.\n' +
+      'Ejecuta sin grounding (ENABLE_SEARCH_GROUNDING=false, valor por defecto) o verifica tu facturación en Google AI Studio.'
     );
   }
-  if (/API_KEY|API key|401|403|PERMISSION_DENIED/i.test(msg)) {
+  if (/API_KEY|API key|401|PERMISSION_DENIED/i.test(msg)) {
     return (
       `Error de autenticación con la API de Gemini (${model}): ${msg}\n` +
       'Comprueba que el secreto GEMINI_API_KEY sea válido y esté activo en Google AI Studio.'
@@ -154,32 +175,113 @@ function formatGeminiError(err, model, useSearch) {
   return `Error consultando Gemini (${model}, searchGrounding=${useSearch}): ${msg}`;
 }
 
-async function callGeminiWithSearch(ai, model, prompt, label) {
-  const useSearch = process.env.GEMINI_SEARCH_GROUNDING !== 'false';
-  const maxAttempts = 2;
+export async function callGeminiWithFallback(
+  ai,
+  modelChain,
+  promptOrBuilder,
+  label,
+  options = {}
+) {
+  const models = Array.isArray(modelChain) && modelChain.length > 0 ? modelChain : FALLBACK_MODELS;
+  const {
+    useSearch = isSearchGroundingEnabled(),
+    retryDelayMs = 3000,
+  } = options;
 
-  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-    try {
-      const request = {
-        model,
-        contents: prompt,
-        ...(useSearch ? { config: { tools: [{ googleSearch: {} }] } } : {}),
-      };
-      const response = await ai.models.generateContent(request);
-      logGroundingSources(response, label);
-      return getResponseText(response);
-    } catch (err) {
-      const msg = err?.message || String(err);
-      const isTransient = /429|503|UNAVAILABLE|RESOURCE_EXHAUSTED|ETIMEDOUT|ECONNRESET/i.test(msg);
-      if (isTransient && attempt < maxAttempts) {
-        console.warn(`[Gemini ${label}] Error temporal (${msg}). Reintentando en 4s...`);
-        await sleep(4000);
-        continue;
+  let attemptUseSearch = Boolean(useSearch);
+  const errors = [];
+
+  for (let modelIdx = 0; modelIdx < models.length; modelIdx += 1) {
+    const model = models[modelIdx];
+    const compactLevel = Math.min(modelIdx, 2);
+    const hasNextModel = modelIdx < models.length - 1;
+    const prompt =
+      typeof promptOrBuilder === 'function'
+        ? promptOrBuilder({ compactLevel, model, useSearch: attemptUseSearch })
+        : promptOrBuilder;
+
+    const maxAttempts = 2;
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      try {
+        const request = {
+          model,
+          contents: prompt,
+          ...(attemptUseSearch ? { config: { tools: [{ googleSearch: {} }] } } : {}),
+        };
+        const response = await ai.models.generateContent(request);
+        if (attemptUseSearch) {
+          logGroundingSources(response, label);
+        }
+        const text = getResponseText(response);
+        if (!text) {
+          throw new Error('La respuesta de Gemini llegó vacía.');
+        }
+        if (modelIdx > 0) {
+          console.log(
+            `[Gemini ${label}] Recuperado usando modelo fallback: ${model} (compactLevel=${compactLevel}, searchGrounding=${attemptUseSearch}).`
+          );
+        }
+        return { text, modelUsed: model, compactLevel };
+      } catch (err) {
+        const msg = err?.message || String(err);
+        const isGroundingMsg = /grounding|google_search/i.test(msg);
+        const isQuotaOrRateMsg = /429|RESOURCE_EXHAUSTED|quota|rate.?limit|TPM/i.test(msg);
+        const isAuthFatal =
+          !isGroundingMsg &&
+          !isQuotaOrRateMsg &&
+          /401|API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(msg);
+
+        if (isAuthFatal) {
+          throw new Error(formatGeminiError(err, model, attemptUseSearch));
+        }
+
+        const isImmediateFallback =
+          isQuotaOrRateMsg ||
+          isGroundingMsg ||
+          /404|NOT_FOUND|not found|too large|context length|token limit/i.test(msg);
+
+        const isTransient =
+          /503|UNAVAILABLE|ETIMEDOUT|ECONNRESET|fetch failed|overloaded|vacía/i.test(msg);
+
+        if (isImmediateFallback) {
+          errors.push(`${model}: ${msg}`);
+          if (isGroundingMsg) {
+            attemptUseSearch = false;
+          }
+          if (hasNextModel) {
+            console.warn(
+              `[Gemini ${label}] "${model}" devolvió cuota/modelo/grounding (${msg}). Cambiando a "${models[modelIdx + 1]}" (compactLevel=${Math.min(modelIdx + 1, 2)})...`
+            );
+            break;
+          }
+          throw new Error(formatGeminiError(err, model, attemptUseSearch));
+        }
+
+        if (isTransient && attempt < maxAttempts) {
+          console.warn(
+            `[Gemini ${label}] Error temporal en "${model}" (${msg}). Reintentando en ${Math.round(retryDelayMs / 1000)}s...`
+          );
+          await sleep(retryDelayMs);
+          continue;
+        }
+
+        errors.push(`${model}: ${msg}`);
+        if (hasNextModel) {
+          console.warn(
+            `[Gemini ${label}] Fallo en "${model}" (${msg}). Probando modelo fallback "${models[modelIdx + 1]}"...`
+          );
+          break;
+        }
+        throw new Error(
+          `Todos los modelos de la cadena (${models.join(' → ')}) fallaron en ${label}:\n - ${errors.join('\n - ')}`
+        );
       }
-      throw new Error(formatGeminiError(err, model, useSearch));
     }
   }
-  throw new Error('No se recibió respuesta de Gemini.');
+
+  throw new Error(
+    `Todos los modelos de la cadena (${models.join(' → ')}) fallaron en ${label}:\n - ${errors.join('\n - ')}`
+  );
 }
 
 function chunkArray(arr, size) {
@@ -190,30 +292,94 @@ function chunkArray(arr, size) {
   return chunks;
 }
 
-function summarizeApiBrawler(apiBrawler) {
+function compactText(text, maxLen) {
+  const str = String(text ?? '').trim();
+  if (!str || str.length <= maxLen) return str;
+  return `${str.slice(0, Math.max(0, maxLen - 3)).trimEnd()}...`;
+}
+
+function summarizeApiBrawler(apiBrawler, compactLevel = 0) {
+  const descLimit = compactLevel === 0 ? 500 : compactLevel === 1 ? 160 : 100;
   return {
     name: apiBrawler.name,
     slug: slugifyBrawler(apiBrawler.name),
     class: apiBrawler.class?.name ?? 'Unknown',
     rarity: apiBrawler.rarity?.name ?? 'Unknown',
-    description: apiBrawler.description ?? '',
+    description: compactText(apiBrawler.description ?? '', descLimit),
     starPowers: (apiBrawler.starPowers ?? []).map((sp) => ({
       name: sp.name,
-      description: sp.description,
+      description: compactText(sp.description ?? '', descLimit),
     })),
     gadgets: (apiBrawler.gadgets ?? []).map((g) => ({
       name: g.name,
-      description: g.description,
+      description: compactText(g.description ?? '', descLimit),
     })),
   };
 }
 
-function buildDiscoveryPrompt({
+function compactPreviousEntry(entry, compactLevel = 0) {
+  if (!entry || compactLevel === 0) return entry ?? null;
+  if (compactLevel === 1) {
+    return {
+      tier3v3: entry.tier3v3,
+      tierSolo: entry.tierSolo,
+      hasBuffies: entry.hasBuffies,
+      hyperchargeName: entry.hyperchargeName,
+      hyperchargeNameEs: entry.hyperchargeNameEs,
+      bestModes: entry.bestModes,
+      bestMaps: entry.bestMaps,
+      avoidMaps: entry.avoidMaps,
+      strongAgainst: entry.strongAgainst,
+      weakAgainst: entry.weakAgainst,
+      difficulty: entry.difficulty,
+      metaVerdict: compactText(entry.metaVerdict, 220),
+      build3v3: entry.build3v3,
+      buildAlt: entry.buildAlt,
+    };
+  }
+  return {
+    tier3v3: entry.tier3v3,
+    tierSolo: entry.tierSolo,
+    hasBuffies: entry.hasBuffies,
+    hyperchargeName: entry.hyperchargeName,
+    hyperchargeNameEs: entry.hyperchargeNameEs,
+    build3v3: {
+      starPower: entry.build3v3?.starPower,
+      starPowerEs: entry.build3v3?.starPowerEs,
+      gadget: entry.build3v3?.gadget,
+      gadgetEs: entry.build3v3?.gadgetEs,
+      gearsPrimary: entry.build3v3?.gearsPrimary,
+      gearsSituational: entry.build3v3?.gearsSituational,
+    },
+    buildAlt: {
+      modeLabel: entry.buildAlt?.modeLabel,
+      starPower: entry.buildAlt?.starPower,
+      starPowerEs: entry.buildAlt?.starPowerEs,
+      gadget: entry.buildAlt?.gadget,
+      gadgetEs: entry.buildAlt?.gadgetEs,
+      gearsPrimary: entry.buildAlt?.gearsPrimary,
+      gearsSituational: entry.buildAlt?.gearsSituational,
+    },
+  };
+}
+
+export function buildDiscoveryPrompt({
   todayUtc,
   currentPatchHistory,
   missingBrawlers,
   reworkedInApi,
+  publicSources = null,
+  useSearch = false,
+  compactLevel = 0,
 }) {
+  const sourceBudget = compactLevel === 0 ? 14000 : compactLevel === 1 ? 7500 : 4000;
+  const changesSliceLimit = compactLevel === 0 ? 8 : compactLevel === 1 ? 5 : 3;
+  const sourcesText = formatDiscoverySourcesContext(publicSources, sourceBudget);
+  const newlyBuffied = publicSources?.newlyBuffiedInWiki ?? [];
+  const searchNote = useSearch
+    ? 'y adicionalmente contrastando con Google Search'
+    : 'basándote ESTRICTAMENTE en estas fuentes públicas oficiales descargadas hoy (NO inventes parches ni notas que no aparezcan en las fuentes adjuntas o en las diferencias de Brawlify API)';
+
   return `Eres un analista competitivo experto de Brawl Stars (3v3 Ranked, Supervivencia y Duelos) que escribe en español de España/competitivo.
 
 Fecha actual UTC: ${todayUtc}
@@ -221,7 +387,7 @@ Fecha actual UTC: ${todayUtc}
 - lastUpdated: ${currentPatchHistory.lastUpdated}
 - seasonName: ${currentPatchHistory.seasonName}
 - summary: ${currentPatchHistory.summary}
-- últimos cambios ya cubiertos (primeros 8): ${JSON.stringify((currentPatchHistory.changes ?? []).slice(0, 8))}
+- últimos cambios ya cubiertos (primeros ${changesSliceLimit}): ${JSON.stringify((currentPatchHistory.changes ?? []).slice(0, changesSliceLimit))}
 
 Brawlers detectados HOY en Brawlify API sin ficha en metaBuilds.json:
 ${missingBrawlers.length > 0 ? JSON.stringify(missingBrawlers.map((m) => m.name)) : 'Ninguno'}
@@ -229,10 +395,16 @@ ${missingBrawlers.length > 0 ? JSON.stringify(missingBrawlers.map((m) => m.name)
 Brawlers cuyas Star Powers o Gadgets cambiaron en Brawlify API respecto a nuestras fichas actuales:
 ${reworkedInApi.length > 0 ? JSON.stringify(reworkedInApi.map((r) => ({ name: r.name, starPowers: r.api.starPowers?.map((s) => s.name), gadgets: r.api.gadgets?.map((g) => g.name) }))) : 'Ninguno'}
 
-TAREA (usa Google Search para verificar fuentes oficiales de Brawl Stars, Supercell Patch Notes, Brawl Talk y tier lists competitivas recientes posteriores a ${currentPatchHistory.lastUpdated}):
-1. Comprueba si desde ${currentPatchHistory.lastUpdated} hasta ${todayUtc} se ha publicado algún parche oficial de balance, hotfix, rework, nueva ronda de Buffies, nueva Hipercarga o nuevo brawler jugable en Brawl Stars.
+Brawlers con Buffies activos en Wiki pero hasBuffies=false en nuestra base de datos:
+${newlyBuffied.length > 0 ? JSON.stringify(newlyBuffied.map((b) => b.name)) : 'Ninguno'}
+
+FUENTES PÚBLICAS RECOPILADAS EN VIVO HOY (${todayUtc}):
+${sourcesText}
+
+TAREA (analiza las fuentes oficiales adjuntas —Blog oficial de Supercell, Brawl Stars Wiki EN/ES y lista de Buffies— ${searchNote}):
+1. Comprueba si desde ${currentPatchHistory.lastUpdated} hasta ${todayUtc} figura algún parche oficial de balance, mantenimiento/hotfix, rework, nueva ronda de Buffies, nueva Hipercarga o nuevo brawler jugable en Brawl Stars que aún no esté cubierto en el último parche registrado (${currentPatchHistory.lastUpdated}).
 2. Si NO ha habido ningún parche nuevo posterior a ${currentPatchHistory.lastUpdated} y no hay novedades competitivas reales que requieran cambiar fichas, responde con "hasNewPatch": false, "affectedBrawlers": [], "changes": [].
-3. Si SÍ hubo un parche nuevo (o mantenimiento de balance relevante), indica la fecha exacta del parche ("patchDate"), el nombre actualizado de temporada/parche ("seasonName"), un resumen profesional en español ("summary", 1-2 frases), la lista EXACTA en inglés de los nombres de brawlers afectados ("affectedBrawlers") y los cambios concretos ("changes").
+3. Si SÍ hubo un parche nuevo posterior a ${currentPatchHistory.lastUpdated} (o mantenimiento de balance relevante no cubierto), indica la fecha exacta del parche ("patchDate"), el nombre actualizado de temporada/parche ("seasonName"), un resumen profesional en español ("summary", 1-2 frases), la lista EXACTA en inglés de los nombres de brawlers afectados ("affectedBrawlers") y los cambios concretos ("changes").
 
 DEVUELVE ÚNICAMENTE UN OBJETO JSON VÁLIDO (sin texto fuera del JSON, sin markdown si es posible) con esta estructura exacta:
 {
@@ -253,33 +425,62 @@ DEVUELVE ÚNICAMENTE UN OBJETO JSON VÁLIDO (sin texto fuera del JSON, sin markd
 Reglas para "changes[].type": solo "buff", "nerf", "rework" o "new".`;
 }
 
-function buildBatchPrompt({
+export function buildBatchPrompt({
   todayUtc,
   batchBrawlers,
   currentMeta,
   discovery,
   ctx,
   validGears,
+  publicSources = null,
+  useSearch = false,
+  compactLevel = 0,
   validationErrorsBySlug = null,
 }) {
+  const wikiBuffiesSet = new Set(
+    (publicSources?.buffiesRoster ?? []).map((name) => normalizeKey(name))
+  );
+
   const brawlerPayloads = batchBrawlers.map((apiBrawler) => {
     const slug = slugifyBrawler(apiBrawler.name);
+    const hasWikiBuffies =
+      wikiBuffiesSet.size > 0 ? wikiBuffiesSet.has(normalizeKey(apiBrawler.name)) : null;
     return {
       slug,
-      api: summarizeApiBrawler(apiBrawler),
-      previousEntry: currentMeta[slug] ?? null,
+      ...(hasWikiBuffies !== null ? { wikiHasBuffies: hasWikiBuffies } : {}),
+      api: summarizeApiBrawler(apiBrawler, compactLevel),
+      previousEntry: compactPreviousEntry(currentMeta[slug] ?? null, compactLevel),
       ...(validationErrorsBySlug?.[slug]
         ? { previousValidationErrors: validationErrorsBySlug[slug] }
         : {}),
     };
   });
 
+  const maxMapsPerMode = compactLevel === 0 ? Infinity : compactLevel === 1 ? 12 : 8;
   const relevantMapsByMode = {};
   for (const mode of VALID_MODES) {
     if (Array.isArray(ctx.mapsByMode[mode]) && ctx.mapsByMode[mode].length > 0) {
-      relevantMapsByMode[mode] = ctx.mapsByMode[mode];
+      relevantMapsByMode[mode] =
+        maxMapsPerMode === Infinity
+          ? ctx.mapsByMode[mode]
+          : ctx.mapsByMode[mode].slice(0, maxMapsPerMode);
     }
   }
+
+  const batchSourceBudget = compactLevel === 0 ? 6000 : compactLevel === 1 ? 3000 : 1500;
+  const batchSourcesContext = formatBatchSourcesContext(
+    publicSources,
+    batchBrawlers,
+    batchSourceBudget
+  );
+  const serializedPayloads =
+    compactLevel === 0
+      ? JSON.stringify(brawlerPayloads, null, 2)
+      : JSON.stringify(brawlerPayloads);
+
+  const esVerificationHint = useSearch
+    ? 'según las fuentes oficiales adjuntas y Google Search en notas de Supercell España o Brawl Stars Wiki ES'
+    : 'según las notas oficiales de Supercell España adjuntas, las fichas de Wiki ES incluidas y el conocimiento oficial del juego en España';
 
   return `Eres un analista competitivo de Brawl Stars que redacta fichas meta profesionales en español para la PWA BrawlMeta Pro.
 Fecha actual UTC: ${todayUtc}
@@ -289,16 +490,19 @@ Contexto del meta y parche detectado:
 - Resumen: ${discovery.summary}
 - Cambios detectados: ${JSON.stringify(discovery.changes ?? [])}
 
+Extractos relevantes de fuentes públicas oficiales para este lote:
+${batchSourcesContext}
+
 Brawlers a generar o actualizar (SOLO estos slugs exactos):
-${JSON.stringify(brawlerPayloads, null, 2)}
+${serializedPayloads}
 
 RESTRICCIONES ESTRICTAS (el validador rechazará la salida si no se cumplen exactamente):
 1. Devuelve ÚNICAMENTE un objeto JSON indexado por los slugs exactos solicitados: { "${brawlerPayloads.map((b) => b.slug).join('": {...}, "')}": {...} }.
 2. "tier3v3" y "tierSolo" deben ser exactamente una letra entre: "S", "A", "B", "C", "D", "F".
-3. "hasBuffies" debe ser boolean (usa Google Search para confirmar si este brawler ya tiene Buffies activos actualmente). Si no tiene Buffies aún, "hasBuffies": false y "buffiesSummary": "Aún sin Buffies en la temporada actual.".
+3. "hasBuffies" debe ser boolean: respeta el campo "wikiHasBuffies" cuando esté presente en el payload (y las notas oficiales adjuntas). Si no tiene Buffies aún, "hasBuffies": false y "buffiesSummary": "Aún sin Buffies en la temporada actual.".
 4. "build3v3.starPower" y "buildAlt.starPower" deben coincidir EXACTAMENTE con uno de los nombres en inglés de api.starPowers (si api.starPowers no está vacío).
 5. "build3v3.gadget" y "buildAlt.gadget" deben coincidir EXACTAMENTE con uno de los nombres en inglés de api.gadgets (si api.gadgets no está vacío).
-6. OBLIGATORIO — Nombres oficiales en ESPAÑOL DE ESPAÑA (verificados con Google Search en notas oficiales de Supercell España o Brawl Stars Wiki en español, variante España — JAMÁS traducciones literales inventadas ni variantes de Latinoamérica):
+6. OBLIGATORIO — Nombres oficiales en ESPAÑOL DE ESPAÑA (${esVerificationHint} — JAMÁS traducciones literales inventadas ni variantes de Latinoamérica):
    - Rellena SIEMPRE "hyperchargeName" en inglés oficial Y "hyperchargeNameEs" con su nombre oficial en español de España.
    - Rellena SIEMPRE "build3v3.starPowerEs" y "buildAlt.starPowerEs" con el nombre oficial en español de España de la Habilidad Estelar elegida.
    - Rellena SIEMPRE "build3v3.gadgetEs" y "buildAlt.gadgetEs" con el nombre oficial en español de España del Gadget elegido.
@@ -641,6 +845,48 @@ function writeAtomicJson(targetPath, serializedContent) {
   fs.renameSync(tmpPath, targetPath);
 }
 
+async function runFetchSourcesOnly() {
+  const todayUtc = getTodayUtc();
+  console.log(`=== Auto-Update Meta: Prueba de Fuentes Públicas Gratuitas (${todayUtc}) ===`);
+  const currentMeta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+  const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
+  const validGears = extractValidGears(matchSource);
+
+  const ctx = await fetchBrawlifyContext('BrawlMetaPro-SourcesTest/1.0');
+  const preCheck = validateMetaDataset(currentMeta, ctx, validGears);
+  const missingBrawlers = preCheck.missingFromMeta;
+  const reworkedInApi = preCheck.reworkedInApi;
+
+  console.log(
+    `[OK] Brawlify API: ${ctx.brawlers.length} brawlers | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget: ${reworkedInApi.length}`
+  );
+
+  const sources = await collectPublicMetaSources({
+    ctx,
+    currentMeta,
+    todayUtc,
+    missingBrawlers,
+    reworkedInApi,
+    userAgent: 'BrawlMetaPro-SourcesTest/1.0',
+  });
+
+  for (const st of sources.statuses) {
+    console.log(`[${st.ok ? 'OK' : 'FAIL'}] ${st.name}: ${st.detail}`);
+  }
+  console.log(
+    `Resumen fuentes: ${sources.okCount}/${sources.totalCount} operativas | Buffies Wiki: ${sources.buffiesRoster.length} | Nuevos Buffies detectados: ${sources.newlyBuffiedInWiki.map((b) => b.name).join(', ') || 'Ninguno'}`
+  );
+
+  const preview = formatDiscoverySourcesContext(sources, 2500);
+  console.log('\n--- Vista previa de notas reales recopiladas (máx 2500 chars) ---');
+  console.log(preview);
+  console.log('--- Fin vista previa ---');
+
+  if (sources.okCount === 0) {
+    throw new Error('Ninguna fuente pública respondió correctamente.');
+  }
+}
+
 async function runSelfTest() {
   console.log('=== Auto-Update Meta: Self-Test (sin API key ni escritura en disco) ===');
   const currentMeta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
@@ -667,6 +913,157 @@ async function runSelfTest() {
     );
   }
   console.log(`Brawlify conectado OK (${ctx.brawlers.length} brawlers, 0 faltantes, 0 errores actuales).`);
+
+  // Test grounding desactivado por defecto y cadena de modelos
+  if (
+    isSearchGroundingEnabled({}) !== false ||
+    isSearchGroundingEnabled({ ENABLE_SEARCH_GROUNDING: 'false' }) !== false ||
+    isSearchGroundingEnabled({ ENABLE_SEARCH_GROUNDING: 'true' }) !== true
+  ) {
+    throw new Error('isSearchGroundingEnabled no respetó ENABLE_SEARCH_GROUNDING === "true".');
+  }
+  const defaultChain = buildModelChain('');
+  const midChain = buildModelChain('gemini-3.5-flash-lite');
+  const customChain = buildModelChain('gemini-custom-test');
+  if (
+    JSON.stringify(defaultChain) !== JSON.stringify(FALLBACK_MODELS) ||
+    JSON.stringify(midChain) !== JSON.stringify(['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']) ||
+    JSON.stringify(customChain) !== JSON.stringify(['gemini-custom-test', ...FALLBACK_MODELS])
+  ) {
+    throw new Error('buildModelChain no construyó el orden esperado de fallback.');
+  }
+  console.log(`Grounding off por defecto y cadena de fallback (${defaultChain.join(' → ')}) OK.`);
+
+  // Test recolección en vivo de fuentes públicas y compactación de prompts
+  const todayUtc = getTodayUtc();
+  const sources = await collectPublicMetaSources({
+    ctx,
+    currentMeta,
+    todayUtc,
+    userAgent: 'BrawlMetaPro-SelfTest/1.0',
+  });
+  const formattedSources = formatDiscoverySourcesContext(sources, 10000);
+  if (sources.okCount < 2 || sources.buffiesRoster.length < 20 || formattedSources.length < 500) {
+    throw new Error(
+      `collectPublicMetaSources insuficiente: ok=${sources.okCount}/${sources.totalCount}, buffies=${sources.buffiesRoster.length}, chars=${formattedSources.length}`
+    );
+  }
+
+  const discoveryP0 = buildDiscoveryPrompt({
+    todayUtc,
+    currentPatchHistory: currentPatch,
+    missingBrawlers: [],
+    reworkedInApi: [],
+    publicSources: sources,
+    useSearch: false,
+    compactLevel: 0,
+  });
+  const discoveryP1 = buildDiscoveryPrompt({
+    todayUtc,
+    currentPatchHistory: currentPatch,
+    missingBrawlers: [],
+    reworkedInApi: [],
+    publicSources: sources,
+    useSearch: false,
+    compactLevel: 1,
+  });
+  const discoveryP2 = buildDiscoveryPrompt({
+    todayUtc,
+    currentPatchHistory: currentPatch,
+    missingBrawlers: [],
+    reworkedInApi: [],
+    publicSources: sources,
+    useSearch: false,
+    compactLevel: 2,
+  });
+  if (!(discoveryP0.length > discoveryP1.length && discoveryP1.length > discoveryP2.length)) {
+    throw new Error(
+      `Compactación de discoveryPrompt inesperada (${discoveryP0.length}, ${discoveryP1.length}, ${discoveryP2.length}).`
+    );
+  }
+  console.log(
+    `Fuentes públicas en vivo OK (${sources.okCount}/${sources.totalCount} fuentes, ${sources.buffiesRoster.length} Buffies, discovery=${discoveryP0.length}/${discoveryP1.length}/${discoveryP2.length} chars).`
+  );
+
+  // Test simulado de callGeminiWithFallback (429 -> 503 -> éxito + compactación + auth fatal)
+  const fallbackCalls = [];
+  const mockFallbackAi = {
+    models: {
+      generateContent: async (req) => {
+        fallbackCalls.push({
+          model: req.model,
+          hasTools: Boolean(req.config?.tools?.length),
+          promptLen: String(req.contents ?? '').length,
+        });
+        if (req.model === 'gemini-3.8-flash') {
+          throw new Error('429 RESOURCE_EXHAUSTED: Search Grounding / Quota exceeded');
+        }
+        if (req.model === 'gemini-3.5-flash-lite') {
+          throw new Error('503 UNAVAILABLE: model overloaded');
+        }
+        return { text: '{"hasNewPatch": false}' };
+      },
+    },
+  };
+
+  const fallbackRes = await callGeminiWithFallback(
+    mockFallbackAi,
+    buildModelChain(),
+    ({ compactLevel }) =>
+      buildDiscoveryPrompt({
+        todayUtc,
+        currentPatchHistory: currentPatch,
+        missingBrawlers: [],
+        reworkedInApi: [],
+        publicSources: sources,
+        useSearch: false,
+        compactLevel,
+      }),
+    'SelfTest-Fallback',
+    { useSearch: false, retryDelayMs: 10 }
+  );
+
+  const recordedModels = fallbackCalls.map((c) => c.model);
+  if (
+    fallbackRes.modelUsed !== 'gemini-2.5-flash-lite' ||
+    fallbackRes.compactLevel !== 2 ||
+    fallbackCalls.some((c) => c.hasTools) ||
+    JSON.stringify(recordedModels) !==
+      JSON.stringify([
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash-lite',
+      ]) ||
+    !(fallbackCalls[0].promptLen > fallbackCalls[1].promptLen && fallbackCalls[1].promptLen > fallbackCalls[3].promptLen)
+  ) {
+    throw new Error(
+      `callGeminiWithFallback simulado no se comportó según lo esperado: models=${recordedModels.join(',')}`
+    );
+  }
+
+  let authCalls = 0;
+  let authFailedFast = false;
+  const mockAuthAi = {
+    models: {
+      generateContent: async () => {
+        authCalls += 1;
+        throw new Error('401 API_KEY_INVALID');
+      },
+    },
+  };
+  try {
+    await callGeminiWithFallback(mockAuthAi, buildModelChain(), 'hola', 'SelfTest-Auth', {
+      useSearch: false,
+      retryDelayMs: 10,
+    });
+  } catch (authErr) {
+    authFailedFast = authCalls === 1 && /autenticación/i.test(authErr.message);
+  }
+  if (!authFailedFast) {
+    throw new Error(`callGeminiWithFallback no detuvo rápido un error 401 (authCalls=${authCalls}).`);
+  }
+  console.log('Simulación callGeminiWithFallback (429 → 503 → 2.5-flash-lite + auth fast-fail) OK.');
 
   // Test extractJsonFromResponse con ruido markdown
   const parsedSample = extractJsonFromResponse(
@@ -781,10 +1178,14 @@ async function runSelfTest() {
     throw new Error('validateAutoUpdateLog no rechazó el caso inválido.');
   }
   console.log(`autoUpdateLog helpers + validador (${badLogErrors.length} errores inválidos detectados) OK.`);
-  console.log('SELF-TEST COMPLETADO CON ÉXITO: Todos los validadores responden correctamente.');
+  console.log('SELF-TEST COMPLETADO CON ÉXITO: Todos los validadores y fuentes públicas responden correctamente.');
 }
 
 async function main() {
+  if (FETCH_SOURCES_ONLY) {
+    await runFetchSourcesOnly();
+    return;
+  }
   if (SELF_TEST) {
     await runSelfTest();
     return;
@@ -800,7 +1201,7 @@ async function main() {
   const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
   const validGears = extractValidGears(matchSource);
 
-  console.log(`[1/4] Consultando API en vivo de Brawlify (${todayUtc})...`);
+  console.log(`[1/5] Consultando API en vivo de Brawlify (${todayUtc})...`);
   const ctx = await fetchBrawlifyContext('BrawlMetaPro-AutoUpdate/1.0');
   const preCheck = validateMetaDataset(currentMeta, ctx, validGears);
 
@@ -817,6 +1218,26 @@ async function main() {
     console.log('Reworks detectados en API:', reworkedInApi.map((r) => r.name).join(', '));
   }
 
+  console.log('[2/5] Recolectando fuentes públicas gratuitas (Supercell Blog ES/EN, Brawl Stars Wiki EN/ES y Buffies)...');
+  const publicSources = await collectPublicMetaSources({
+    ctx,
+    currentMeta,
+    todayUtc,
+    missingBrawlers,
+    reworkedInApi,
+    userAgent: 'BrawlMetaPro-AutoUpdate/1.0',
+  });
+  for (const st of publicSources.statuses) {
+    console.log(` - [${st.ok ? 'OK' : 'WARN'}] ${st.name}: ${st.detail}`);
+  }
+  const newlyBuffiedInWiki = publicSources.newlyBuffiedInWiki ?? [];
+  if (newlyBuffiedInWiki.length > 0) {
+    console.log(
+      'Nuevos Buffies detectados en Wiki respecto a metaBuilds.json:',
+      newlyBuffiedInWiki.map((b) => b.name).join(', ')
+    );
+  }
+
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
     console.error(
@@ -827,26 +1248,40 @@ async function main() {
     process.exit(1);
   }
 
-  const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_MODEL;
+  const modelChain = buildModelChain(process.env.GEMINI_MODEL);
+  const useSearch = isSearchGroundingEnabled();
   const ai = new GoogleGenAI({ apiKey });
   console.log(
-    `[2/4] Investigando últimas notas de parche y cambios del meta con Gemini (${model}, Google Search=${process.env.GEMINI_SEARCH_GROUNDING !== 'false'})...`
+    `[3/5] Analizando novedades y cambios del meta con Gemini Free Tier (${modelChain.join(' → ')}, searchGrounding=${useSearch})...`
   );
 
-  const discoveryPrompt = buildDiscoveryPrompt({
-    todayUtc,
-    currentPatchHistory,
-    missingBrawlers,
-    reworkedInApi,
-  });
-
-  const discoveryRaw = await callGeminiWithSearch(ai, model, discoveryPrompt, 'Fase 1');
-  const discovery = extractJsonFromResponse(discoveryRaw);
+  const discoveryRes = await callGeminiWithFallback(
+    ai,
+    modelChain,
+    ({ compactLevel, useSearch: activeSearch }) =>
+      buildDiscoveryPrompt({
+        todayUtc,
+        currentPatchHistory,
+        missingBrawlers,
+        reworkedInApi,
+        publicSources,
+        useSearch: activeSearch,
+        compactLevel,
+      }),
+    'Fase 1',
+    { useSearch }
+  );
+  const discovery = extractJsonFromResponse(discoveryRes.text);
 
   const hasNewPatch = Boolean(discovery?.hasNewPatch);
-  if (!hasNewPatch && missingBrawlers.length === 0 && reworkedInApi.length === 0) {
+  if (
+    !hasNewPatch &&
+    missingBrawlers.length === 0 &&
+    reworkedInApi.length === 0 &&
+    newlyBuffiedInWiki.length === 0
+  ) {
     console.log(
-      `Sin novedades: no hay brawlers nuevos en Brawlify ni nuevos parches desde ${currentPatchHistory.lastUpdated}.`
+      `Sin novedades: no hay brawlers nuevos, reworks ni nuevos parches desde ${currentPatchHistory.lastUpdated}.`
     );
     return;
   }
@@ -854,6 +1289,7 @@ async function main() {
   const targetSlugSet = new Set();
   for (const m of missingBrawlers) targetSlugSet.add(m.slug);
   for (const r of reworkedInApi) targetSlugSet.add(r.slug);
+  for (const b of newlyBuffiedInWiki) targetSlugSet.add(b.slug);
 
   const requestedFromPatch = [
     ...(Array.isArray(discovery?.affectedBrawlers) ? discovery.affectedBrawlers : []),
@@ -880,26 +1316,38 @@ async function main() {
     .filter(Boolean);
 
   console.log(
-    `[3/4] Actualizando ${targetBrawlers.length} brawler(s): ${targetBrawlers.map((b) => b.name).join(', ') || 'ninguno'}`
+    `[4/5] Actualizando ${targetBrawlers.length} brawler(s): ${targetBrawlers.map((b) => b.name).join(', ') || 'ninguno'}`
   );
 
   const updatedEntries = {};
   const batches = chunkArray(targetBrawlers, BATCH_SIZE);
 
   for (let i = 0; i < batches.length; i += 1) {
+    if (i > 0) {
+      await sleep(INTER_BATCH_DELAY_MS);
+    }
     const batch = batches[i];
     console.log(` - Procesando lote ${i + 1}/${batches.length} (${batch.map((b) => b.name).join(', ')})...`);
 
-    const batchPrompt = buildBatchPrompt({
-      todayUtc,
-      batchBrawlers: batch,
-      currentMeta,
-      discovery,
-      ctx,
-      validGears,
-    });
-    const batchRaw = await callGeminiWithSearch(ai, model, batchPrompt, `Lote ${i + 1}`);
-    let batchJson = extractJsonFromResponse(batchRaw);
+    const batchRes = await callGeminiWithFallback(
+      ai,
+      modelChain,
+      ({ compactLevel, useSearch: activeSearch }) =>
+        buildBatchPrompt({
+          todayUtc,
+          batchBrawlers: batch,
+          currentMeta,
+          discovery,
+          ctx,
+          validGears,
+          publicSources,
+          useSearch: activeSearch,
+          compactLevel,
+        }),
+      `Lote ${i + 1}`,
+      { useSearch }
+    );
+    let batchJson = extractJsonFromResponse(batchRes.text);
 
     const failedBrawlers = [];
     const errorsBySlug = {};
@@ -925,17 +1373,27 @@ async function main() {
         ` ! Reintento dirigido para ${failedBrawlers.length} brawler(s) con errores de validación:`,
         Object.keys(errorsBySlug).join(', ')
       );
-      const retryPrompt = buildBatchPrompt({
-        todayUtc,
-        batchBrawlers: failedBrawlers,
-        currentMeta,
-        discovery,
-        ctx,
-        validGears,
-        validationErrorsBySlug: errorsBySlug,
-      });
-      const retryRaw = await callGeminiWithSearch(ai, model, retryPrompt, `Reintento Lote ${i + 1}`);
-      batchJson = extractJsonFromResponse(retryRaw);
+      await sleep(INTER_BATCH_DELAY_MS);
+      const retryRes = await callGeminiWithFallback(
+        ai,
+        modelChain,
+        ({ compactLevel, useSearch: activeSearch }) =>
+          buildBatchPrompt({
+            todayUtc,
+            batchBrawlers: failedBrawlers,
+            currentMeta,
+            discovery,
+            ctx,
+            validGears,
+            publicSources,
+            useSearch: activeSearch,
+            compactLevel,
+            validationErrorsBySlug: errorsBySlug,
+          }),
+        `Reintento Lote ${i + 1}`,
+        { useSearch }
+      );
+      batchJson = extractJsonFromResponse(retryRes.text);
 
       for (const apiBrawler of failedBrawlers) {
         const slug = slugifyBrawler(apiBrawler.name);
@@ -955,7 +1413,7 @@ async function main() {
     }
   }
 
-  console.log('[4/4] Mezclando y ejecutando validación estricta global...');
+  console.log('[5/5] Mezclando y ejecutando validación estricta global...');
   const nextMeta = { ...currentMeta, ...updatedEntries };
   const nextPatchHistory = buildNextPatchHistory(
     currentPatchHistory,
