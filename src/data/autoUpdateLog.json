@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-15T19:21:24.261Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales tras el 12 de diciembre de 2026 y sin cambios drásticos de nivel en los canales pro, con el meta centrado en la recta final de subida al rango Pro.",
+  "lastCheckedAt": "2026-12-16T17:44:51.909Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni oscilaciones numéricas en Brawlify API; el meta se mantiene firme con alta presencia competitiva de Spike, Cosmo y Gale en el tramo final de temporada.",
   "trending": {
     "rising": [
       {
-        "brawler": "Lou",
-        "metric": "Tier S · Control",
-        "reason": "Indiscutible primera elección y baneo prioritario en Zona Restringida apoyado en su conjunto completo de Buffies helados."
-      },
-      {
-        "brawler": "Gale",
-        "metric": "Anti-tanques n.º 1",
-        "reason": "Pilar defensivo imprescindible en Balón Brawl y Competitivo para frenar equipos agresivos con Barrera de viento."
+        "brawler": "Spike",
+        "metric": "2 canales pro · Alta prioridad",
+        "reason": "Destacado por analistas profesionales como una de las opciones más fiables por su daño expansivo y control frente a tanques."
       },
       {
         "brawler": "Cosmo",
-        "metric": "Destacado por BobbyBS",
-        "reason": "Sigue ganando presencia competitiva gracias a la inmovilización de 2 segundos que aporta su nueva Hipercarga Captura cósmica."
+        "metric": "1 canal pro · Consenso competitivo",
+        "reason": "Mantiene una posición privilegiada gracias a la inmovilización de su Hipercarga y su mayor reserva de salud."
       },
       {
-        "brawler": "Janet",
-        "metric": "1 canal pro (Drage)",
-        "reason": "Fuerte protagonismo competitivo esta semana en el análisis de Drage."
+        "brawler": "Gale",
+        "metric": "Consolidado tras rediseño",
+        "reason": "Se mantiene como la mejor respuesta obligatoria frente a composiciones de asalto rápido en Balón Brawl."
       },
       {
-        "brawler": "Kit",
-        "metric": "1 canal pro (BobbyBS)",
-        "reason": "Fuerte protagonismo competitivo esta semana en el análisis de BobbyBS."
+        "brawler": "Lou",
+        "metric": "Referente de control",
+        "reason": "Lidera las elecciones en Zona Restringida por su capacidad de congelar objetivos y asegurar zonas clave."
+      },
+      {
+        "brawler": "Bea",
+        "metric": "1 canal pro · Uso en mapas abiertos",
+        "reason": "Recupera protagonismo en rangos altos para castigar a distancia y frenar avances pesados sin fallar disparos cargados."
       }
     ],
     "falling": [
       {
-        "brawler": "Amber",
-        "metric": "Reducción de daño (-300)",
-        "reason": "Siente la pérdida de presión por el recorte de daño básico y menor velocidad de carga de su Súper."
+        "brawler": "Vince",
+        "metric": "Impacto tras ajuste a la baja",
+        "reason": "La reducción de orugas en su Súper hipercargado y la pérdida acelerada de salud le restan pegada inmediata."
       },
       {
         "brawler": "Wendy",
-        "metric": "Caída en Noqueo",
-        "reason": "El reajuste de su daño principal reduce su letalidad como asesina, desplazándola a un rol de apoyo con escudo."
+        "metric": "Pérdida de presencia asesina",
+        "reason": "El recorte de daño en su ataque básico limita su eficacia eliminando rivales en Noqueo y Caza Estelar."
       },
       {
-        "brawler": "Vince",
-        "metric": "Ajuste a su Hipercarga",
-        "reason": "La reducción a 4 orugas y su menor duración han limitado su capacidad de conseguir ventaja rápida al instante."
+        "brawler": "Amber",
+        "metric": "Menor ciclo de control",
+        "reason": "La bajada de daño principal y la menor recarga de Súper reducen su capacidad de asfixiar rivales continuamente."
       }
     ]
   },
