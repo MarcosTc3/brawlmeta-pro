@@ -9157,5 +9157,181 @@
       "Kenji"
     ],
     "difficulty": 4
+  },
+  "rey": {
+    "displayName": "Rey",
+    "rarity": "Mythic",
+    "className": "Marksman",
+    "tier3v3": "S",
+    "tierSolo": "A",
+    "metaVerdict": "Tirador Mítico dominante (#2 en porcentaje de victorias global). Marca a distancia incluso dentro de arbustos, remata con proyectiles autodirigidos tras muro y brilla aún más formando dúo de Pareja Poderosa con Ruby.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "Winning Position",
+    "hyperchargeNameEs": "Posición Ganadora",
+    "hyperchargeTip": "Revela rivales invisibles o escondidos en arbustos y aplica marcas mejoradas de hasta 5400 de daño al activar el Súper. Úsala antes de empujar líneas cerradas para asegurar bajas múltiples.",
+    "build3v3": {
+      "starPower": "En Passant",
+      "starPowerEs": "Al Paso",
+      "starPowerReason": "Al impactar a un rival con marca completa usando tu ataque básico o Súper, propaga otra marca completa al enemigo más cercano, multiplicando el daño en equipo.",
+      "gadget": "Queen's Gambit",
+      "gadgetEs": "Gambito de Dama",
+      "gadgetReason": "Dispara un cono de 5 reinas que empujan hacia atrás a los rivales cercanos, dándote defensa inmediata frente a asesinos y tanques.",
+      "gearsPrimary": [
+        "Escudo",
+        "Daño"
+      ],
+      "gearsPrimaryReason": "Los +900 PS de Escudo protegen tus duelos de largo alcance contra otros tiradores, mientras Daño dispara el remate de tus disparos totalmente cargados.",
+      "gearsSituational": [
+        "Enfriamiento de Gadget",
+        "Visión"
+      ],
+      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget ante composiciones con varios asesinos para tener siempre Gambito de Dama, o usa Visión en mapas con arbustos como Doble Swoosh."
+    },
+    "buildAlt": {
+      "modeLabel": "Supervivencia / Noqueo",
+      "starPower": "Clock Management",
+      "starPowerEs": "Control del Tiempo",
+      "gadget": "Rey Lopez",
+      "gadgetEs": "Rey López",
+      "reason": "Rey López atraviesa muros para marcar al instante y ralentizar un 20 % durante 2 s, mientras Control del Tiempo frena un 25 % a todos los marcados por tu Súper para asegurar la eliminación.",
+      "gearsPrimary": [
+        "Escudo",
+        "Daño"
+      ],
+      "gearsPrimaryReason": "Escudo evita caer de un solo golpe en duelos abiertos y Daño asegura la eliminación directa al enlazar ataque cargado más Súper.",
+      "gearsSituational": [
+        "Velocidad",
+        "Enfriamiento de Gadget"
+      ],
+      "gearsSituationalReason": "Sustituye Daño por Velocidad en mapas con arbustos en el centro para reposicionarte mejor, o por Enfriamiento de Gadget si buscas acosar tras los muros con Rey López."
+    },
+    "howToPlay": [
+      "Mantén apuntado el ataque básico 1,1 segundos para cargar al máximo la marca sobre enemigos (funciona incluso dentro de arbustos) y duplicar tu daño.",
+      "Gira brevemente el control de apuntado entre disparos para mantener marcada a tu prioridad durante más tiempo sin perder presión de carril.",
+      "Usa Gambito de Dama para cortar embestidas de asesinos o interrumpir Súpers peligrosos, y guarda Posición Ganadora para revelar rivales ocultos.",
+      "Cuando juegues con una Ruby aliada, aprovecha la sinergia Pareja Poderosa: tus ataques básicos la curan y ganas un 10 % de velocidad al acercarte a ella."
+    ],
+    "bestModes": [
+      "Bounty",
+      "Knockout",
+      "Gem Grab",
+      "Heist"
+    ],
+    "bestMaps": [
+      "Shooting Star",
+      "Out In The Open",
+      "Belles Rock",
+      "Hideout",
+      "Bridge Too Far"
+    ],
+    "avoidMaps": [
+      "Sneaky Fields",
+      "Cavern Churn",
+      "Center Stage"
+    ],
+    "strongAgainst": [
+      "Piper",
+      "Angelo",
+      "Mandy",
+      "Colt",
+      "Brock"
+    ],
+    "weakAgainst": [
+      "Edgar",
+      "Mico",
+      "Lily",
+      "Mortis",
+      "Kit"
+    ],
+    "difficulty": 4
+  },
+  "ruby": {
+    "displayName": "Ruby",
+    "rarity": "Mythic",
+    "className": "Damage Dealer",
+    "tier3v3": "S",
+    "tierSolo": "S",
+    "metaVerdict": "La brawler #1 del meta actual (69,2 % de victorias). Sus cartas en doble ocho perforan rivales con enorme daño porcentual al tanque y su Súper inmoviliza zonas enteras, formando junto a Rey el dúo más temido.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "hyperchargeName": "All In",
+    "hyperchargeNameEs": "Con Todo",
+    "hyperchargeTip": "Amplía el área de tu Súper inmovilizador y lanza cartas curvas con reacción en cadena al impactar. Actívala en Zona Restringida o sobre tanques agrupados para barrer el equipo rival.",
+    "build3v3": {
+      "starPower": "Double or Nothing",
+      "starPowerEs": "Doble o Nada",
+      "starPowerReason": "Cuando aciertas con ambos palos del ataque en un mismo lanzamiento, aplicas daño adicional en el tiempo que remata a cualquier objetivo tocado.",
+      "gadget": "Stack the Deck",
+      "gadgetEs": "Preparar la Baraja",
+      "gadgetReason": "Lanza 4 cartas que rebotan y empujan a los rivales que intentan acercarse, protegiendo tu distancia ideal de cruce y frenando embestidas.",
+      "gearsPrimary": [
+        "Escudo",
+        "Daño"
+      ],
+      "gearsPrimaryReason": "Compensa tus 3300 PS base con +900 de Escudo para ganar intercambios en carril, mientras Daño multiplica la bonificación del +50 % al cruzar ambas cartas.",
+      "gearsSituational": [
+        "Velocidad",
+        "Enfriamiento de Gadget"
+      ],
+      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas con arbustos como Campos Furtivos o Doble Swoosh, o usa Enfriamiento de Gadget frente a composiciones agresivas."
+    },
+    "buildAlt": {
+      "modeLabel": "Supervivencia / Atraco",
+      "starPower": "Lucky Number",
+      "starPowerEs": "Número de la Suerte",
+      "gadget": "Shuffle and Cut",
+      "gadgetEs": "Cortar y Barajar",
+      "reason": "Número de la Suerte eleva de 5 a 7 las cartas giratorias del Súper para destrozar objetivos grandes y cajas fuertes, mientras Cortar y Barajar divide el disparo en 5 para curar aliados e infligir daño porcentual.",
+      "gearsPrimary": [
+        "Escudo",
+        "Daño"
+      ],
+      "gearsPrimaryReason": "Escudo aporta seguridad al acercarte a zonas abiertas y Daño exprime al máximo cada ráfaga de 7 cartas del Súper sobre rivales o la caja.",
+      "gearsSituational": [
+        "Enfriamiento de Gadget",
+        "Salud"
+      ],
+      "gearsSituationalReason": "Elige Enfriamiento de Gadget para curar con mayor frecuencia usando Cortar y Barajar, o Salud para recuperarte más rápido tras peleas largas."
+    },
+    "howToPlay": [
+      "Colócate a la distancia exacta de cualquiera de los dos cruces de tus cartas en ocho: impactar con ambos palos otorga +50 % de daño adicional y activa Doble o Nada.",
+      "Lanza tu Súper sobre tanques o portadores de gemas para inmovilizarlos en el suelo durante 4 segundos mientras tus cartas giratorias les quitan porcentaje de vida máxima.",
+      "Reserva Preparar la Baraja para empujar lejos a asesinos que salten sobre ti, o usa Cortar y Barajar en grupo para curar aliados mientras castigas al frente rival.",
+      "Aprovecha la sinergia Pareja Poderosa cuando compartas partida con Rey: tus ataques básicos lo curan y recibes +10 % de velocidad al moverte hacia él."
+    ],
+    "bestModes": [
+      "Gem Grab",
+      "Hot Zone",
+      "Heist",
+      "Knockout"
+    ],
+    "bestMaps": [
+      "Hard Rock Mine",
+      "Double Swoosh",
+      "Ring Of Fire",
+      "Safe Zone",
+      "Kaboom Canyon"
+    ],
+    "avoidMaps": [
+      "Cavern Churn",
+      "Feast Or Famine",
+      "Pit Stop"
+    ],
+    "strongAgainst": [
+      "Frank",
+      "El Primo",
+      "Hank",
+      "Draco",
+      "Rosa"
+    ],
+    "weakAgainst": [
+      "Piper",
+      "Angelo",
+      "Mico",
+      "Edgar",
+      "Tick"
+    ],
+    "difficulty": 4
   }
 }

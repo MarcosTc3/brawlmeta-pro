@@ -26,6 +26,7 @@ import type {
 import { slugifyBrawler } from '../utils/brawlerMatch';
 import { formatRelativeRadarTime } from '../utils/relativeTime';
 import { AUTO_UPDATE_BADGES, AUTO_UPDATE_CATEGORY_META } from './AutoUpdateModal';
+import { BrawlerAvatar } from './BrawlerAvatar';
 
 interface PatchesViewProps {
   brawlers: EnrichedBrawler[];
@@ -194,11 +195,13 @@ export function PatchesView({
                       className="flex w-full items-start gap-2.5 rounded-xl border border-[#1F2D45] bg-[#162033]/65 p-2.5 text-left transition hover:border-emerald-400/50 active:scale-[0.99] disabled:cursor-default"
                     >
                       {match ? (
-                        <img
-                          src={match.api.imageUrl2 || match.api.imageUrl}
-                          alt={item.brawler}
-                          loading="lazy"
-                          className="h-10 w-10 shrink-0 rounded-lg border border-[#1F2D45] bg-[#080C14] p-0.5 object-contain"
+                        <BrawlerAvatar
+                          name={item.brawler}
+                          imageUrl={match.api.imageUrl}
+                          imageUrl2={match.api.imageUrl2}
+                          rarityColor={match.api.rarity?.color}
+                          className="h-10 w-10 border border-[#1F2D45] bg-[#080C14] p-0.5"
+                          roundedClassName="rounded-lg"
                         />
                       ) : (
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1F2D45] bg-[#080C14] font-display text-sm font-extrabold text-emerald-300">
@@ -251,11 +254,13 @@ export function PatchesView({
                         className="flex w-full items-start gap-2.5 rounded-xl border border-[#1F2D45] bg-[#162033]/65 p-2.5 text-left transition hover:border-rose-400/50 active:scale-[0.99] disabled:cursor-default"
                       >
                         {match ? (
-                          <img
-                            src={match.api.imageUrl2 || match.api.imageUrl}
-                            alt={item.brawler}
-                            loading="lazy"
-                            className="h-10 w-10 shrink-0 rounded-lg border border-[#1F2D45] bg-[#080C14] p-0.5 object-contain"
+                          <BrawlerAvatar
+                            name={item.brawler}
+                            imageUrl={match.api.imageUrl}
+                            imageUrl2={match.api.imageUrl2}
+                            rarityColor={match.api.rarity?.color}
+                            className="h-10 w-10 border border-[#1F2D45] bg-[#080C14] p-0.5"
+                            roundedClassName="rounded-lg"
                           />
                         ) : (
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1F2D45] bg-[#080C14] font-display text-sm font-extrabold text-rose-300">
@@ -401,11 +406,13 @@ export function PatchesView({
                               className="flex items-start gap-2.5 rounded-xl border border-[#1F2D45] bg-[#162033]/65 p-2.5 text-left transition hover:border-[#F5B800]/60 active:scale-[0.99] disabled:cursor-default"
                             >
                               {match ? (
-                                <img
-                                  src={match.api.imageUrl2 || match.api.imageUrl}
-                                  alt={item.brawler}
-                                  loading="lazy"
-                                  className="h-10 w-10 shrink-0 rounded-lg border border-[#1F2D45] bg-[#080C14] p-0.5 object-contain"
+                                <BrawlerAvatar
+                                  name={item.brawler}
+                                  imageUrl={match.api.imageUrl}
+                                  imageUrl2={match.api.imageUrl2}
+                                  rarityColor={match.api.rarity?.color}
+                                  className="h-10 w-10 border border-[#1F2D45] bg-[#080C14] p-0.5"
+                                  roundedClassName="rounded-lg"
                                 />
                               ) : (
                                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#1F2D45] bg-[#080C14] font-display text-sm font-extrabold text-[#FFD43B]">
@@ -514,11 +521,13 @@ export function PatchesView({
                 className="flex items-start gap-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5 text-left transition hover:border-slate-500 active:scale-[0.99] disabled:cursor-default disabled:opacity-95"
               >
                 {match ? (
-                  <img
-                    src={match.api.imageUrl2 || match.api.imageUrl}
-                    alt={item.brawler}
-                    loading="lazy"
-                    className="h-12 w-12 shrink-0 rounded-xl border border-[#1F2D45] bg-[#080C14] p-1 object-contain"
+                  <BrawlerAvatar
+                    name={item.brawler}
+                    imageUrl={match.api.imageUrl}
+                    imageUrl2={match.api.imageUrl2}
+                    rarityColor={match.api.rarity?.color}
+                    className="h-12 w-12 border border-[#1F2D45] bg-[#080C14] p-1"
+                    roundedClassName="rounded-xl"
                   />
                 ) : (
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#1F2D45] bg-[#162033] font-display text-lg font-extrabold text-[#FFD43B]">

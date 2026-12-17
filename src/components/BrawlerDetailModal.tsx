@@ -27,6 +27,7 @@ import {
   translateRarity,
 } from '../utils/brawlerMatch';
 import { AbilityIcon } from './AbilityIcon';
+import { BrawlerAvatar } from './BrawlerAvatar';
 import { GearIcon } from './GearIcon';
 
 interface BrawlerDetailModalProps {
@@ -169,11 +170,13 @@ export function BrawlerDetailModal({
           }}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <img
-              src={api.imageUrl2 || api.imageUrl}
-              alt={api.name}
-              referrerPolicy="no-referrer"
-              className="h-14 w-14 shrink-0 rounded-2xl border border-white/10 bg-[#080C14]/70 object-contain p-1"
+            <BrawlerAvatar
+              name={api.name}
+              imageUrl={api.imageUrl}
+              imageUrl2={api.imageUrl2}
+              rarityColor={rarityColor}
+              className="h-14 w-14 border border-white/10 bg-[#080C14]/70 p-1"
+              roundedClassName="rounded-2xl"
             />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
@@ -723,11 +726,13 @@ export function BrawlerDetailModal({
                           className="flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-[#162033] px-2.5 py-1.5 text-xs font-bold text-slate-100 transition hover:border-emerald-400 active:scale-95 disabled:opacity-60"
                         >
                           {target && (
-                            <img
-                              src={target.api.imageUrl2 || target.api.imageUrl}
-                              alt={name}
-                              referrerPolicy="no-referrer"
-                              className="h-5 w-5 rounded object-contain"
+                            <BrawlerAvatar
+                              name={name}
+                              imageUrl={target.api.imageUrl}
+                              imageUrl2={target.api.imageUrl2}
+                              rarityColor={target.api.rarity?.color}
+                              className="h-5 w-5"
+                              roundedClassName="rounded"
                             />
                           )}
                           <span>{name}</span>
@@ -754,11 +759,13 @@ export function BrawlerDetailModal({
                           className="flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-[#162033] px-2.5 py-1.5 text-xs font-bold text-slate-100 transition hover:border-rose-400 active:scale-95 disabled:opacity-60"
                         >
                           {target && (
-                            <img
-                              src={target.api.imageUrl2 || target.api.imageUrl}
-                              alt={name}
-                              referrerPolicy="no-referrer"
-                              className="h-5 w-5 rounded object-contain"
+                            <BrawlerAvatar
+                              name={name}
+                              imageUrl={target.api.imageUrl}
+                              imageUrl2={target.api.imageUrl2}
+                              rarityColor={target.api.rarity?.color}
+                              className="h-5 w-5"
+                              roundedClassName="rounded"
                             />
                           )}
                           <span>{name}</span>

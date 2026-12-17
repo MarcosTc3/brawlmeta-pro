@@ -36,6 +36,7 @@ import {
 } from '../utils/brawlerMatch';
 import { compare1v1, computeUpgradePriorities } from '../utils/recommendations';
 import { AbilityIcon } from './AbilityIcon';
+import { BrawlerAvatar } from './BrawlerAvatar';
 import { GearIcon } from './GearIcon';
 
 function localizeGarageAbility(
@@ -68,6 +69,7 @@ interface GarageAndDuelViewProps {
   apiBrawlers: ApiBrawler[];
   garage: GarageState;
   account: ImportedAccountSummary | null;
+  lastTag?: string;
   stats: {
     maxedCount: number;
     hcCount: number;
@@ -97,6 +99,7 @@ export function GarageAndDuelView({
   apiBrawlers,
   garage,
   account,
+  lastTag = '',
   stats,
   onToggleGarage,
   onSetLevel11,
@@ -106,12 +109,13 @@ export function GarageAndDuelView({
   onImportJson,
   onSelectBrawler,
 }: GarageAndDuelViewProps) {
+  const savedTag = account?.tag || lastTag;
   const [subTab, setSubTab] = useState<'garage' | 'duel'>('garage');
   const [garageQuery, setGarageQuery] = useState('');
   const [importOpen, setImportOpen] = useState(false);
   const [importText, setImportText] = useState('');
   const [tagModalOpen, setTagModalOpen] = useState(false);
-  const [tagInput, setTagInput] = useState(account?.tag ?? '');
+  const [tagInput, setTagInput] = useState(savedTag);
   const [tagLoading, setTagLoading] = useState(false);
   const [tagFeedback, setTagFeedback] = useState<{
     kind: 'error' | 'info';
@@ -169,7 +173,7 @@ export function GarageAndDuelView({
   };
 
   const handleOpenTagModal = () => {
-    setTagInput(account?.tag ?? tagInput);
+    setTagInput(savedTag);
     setTagFeedback(null);
     setTagModalOpen(true);
   };
@@ -319,14 +323,14 @@ export function GarageAndDuelView({
                   type="button"
                   disabled={tagLoading}
                   onClick={() => void handleSyncByTag(account.tag)}
-                  className="flex flex-1 min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#1FA8FF]/40 bg-[#1FA8FF]/10 px-3 py-1.5 text-xs font-extrabold text-[#38BDF8] active:scale-95 disabled:opacity-60"
+                  className="flex flex-1 min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#1FA8FF]/40 bg-[#1FA8FF]/15 px-3 py-1.5 text-xs font-extrabold text-[#38BDF8] active:scale-95 disabled:opacity-60"
                 >
                   {tagLoading ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : (
                     <RefreshCw className="h-3.5 w-3.5" />
                   )}
-                  <span>Actualizar #TAG</span>
+                  <span>Sincronizar cuenta ({account.tag})</span>
                 </button>
                 <button
                   type="button"
@@ -364,8 +368,24 @@ export function GarageAndDuelView({
             </div>
           </div>
 
-          {/* Optional #TAG Import + Manual JSON Export/Import */}
+          {/* 1-Tap Quick Sync + #TAG Import + Manual JSON Export/Import */}
           <div className="space-y-2">
+            {savedTag && !account && (
+              <button
+                type="button"
+                disabled={tagLoading}
+                onClick={() => void handleSyncByTag(savedTag)}
+                className="flex w-full min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#1FA8FF]/55 bg-[#1FA8FF]/15 px-4 py-2.5 text-xs font-extrabold text-[#38BDF8] transition hover:bg-[#1FA8FF]/25 active:scale-[0.99] disabled:opacity-60"
+              >
+                {tagLoading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-4 w-4" />
+                )}
+                <span>Sincronizar cuenta ({savedTag})</span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={handleOpenTagModal}
@@ -373,8 +393,8 @@ export function GarageAndDuelView({
             >
               <Hash className="h-4 w-4 text-[#FFD43B]" />
               <span>
-                {account
-                  ? `Importar otra cuenta con #TAG (${account.tag})`
+                {savedTag
+                  ? `Cambiar o importar otro #TAG (${savedTag})`
                   : 'Importar mi cuenta con #TAG (Opcional)'}
               </span>
             </button>
@@ -444,11 +464,13 @@ export function GarageAndDuelView({
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#F5B800]/20 text-xs font-extrabold text-[#FFD43B]">
                         {i + 1}
                       </span>
-                      <img
-                        src={rec.brawler.api.imageUrl2 || rec.brawler.api.imageUrl}
-                        alt={rec.brawler.api.name}
-                        referrerPolicy="no-referrer"
-                        className="h-11 w-11 shrink-0 object-contain"
+                      <BrawlerAvatar
+                        name={rec.brawler.api.name}
+                        imageUrl={rec.brawler.api.imageUrl}
+                        imageUrl2={rec.brawler.api.imageUrl2}
+                        rarityColor={rec.brawler.api.rarity?.color}
+                        className="h-11 w-11"
+                        roundedClassName="rounded-xl"
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
@@ -510,12 +532,13 @@ export function GarageAndDuelView({
                     onClick={() => onSelectBrawler(b.slug)}
                     className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                   >
-                    <img
-                      src={b.api.imageUrl2 || b.api.imageUrl}
-                      alt={b.api.name}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-11 w-11 shrink-0 object-contain"
+                    <BrawlerAvatar
+                      name={b.api.name}
+                      imageUrl={b.api.imageUrl}
+                      imageUrl2={b.api.imageUrl2}
+                      rarityColor={b.api.rarity?.color}
+                      className="h-11 w-11"
+                      roundedClassName="rounded-xl"
                     />
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -642,11 +665,13 @@ export function GarageAndDuelView({
                   onClick={() => onSelectBrawler(brawlerA.slug)}
                   className="mt-2.5 flex w-full flex-col items-center"
                 >
-                  <img
-                    src={brawlerA.api.imageUrl2 || brawlerA.api.imageUrl}
-                    alt={brawlerA.api.name}
-                    referrerPolicy="no-referrer"
-                    className="h-20 w-20 object-contain"
+                  <BrawlerAvatar
+                    name={brawlerA.api.name}
+                    imageUrl={brawlerA.api.imageUrl}
+                    imageUrl2={brawlerA.api.imageUrl2}
+                    rarityColor={brawlerA.api.rarity?.color}
+                    className="h-20 w-20"
+                    roundedClassName="rounded-2xl"
                   />
                   <span className="mt-1 text-xs font-bold text-slate-300">
                     {translateClass(brawlerA.api.class.name)}
@@ -678,11 +703,13 @@ export function GarageAndDuelView({
                   onClick={() => onSelectBrawler(brawlerB.slug)}
                   className="mt-2.5 flex w-full flex-col items-center"
                 >
-                  <img
-                    src={brawlerB.api.imageUrl2 || brawlerB.api.imageUrl}
-                    alt={brawlerB.api.name}
-                    referrerPolicy="no-referrer"
-                    className="h-20 w-20 object-contain"
+                  <BrawlerAvatar
+                    name={brawlerB.api.name}
+                    imageUrl={brawlerB.api.imageUrl}
+                    imageUrl2={brawlerB.api.imageUrl2}
+                    rarityColor={brawlerB.api.rarity?.color}
+                    className="h-20 w-20"
+                    roundedClassName="rounded-2xl"
                   />
                   <span className="mt-1 text-xs font-bold text-slate-300">
                     {translateClass(brawlerB.api.class.name)}

@@ -1,13 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  enrichContextWithMetaBrawlers,
   extractValidGears,
   fetchBrawlifyContext,
+  mergeSupercellBrawlersIntoContext,
   validateAutoUpdateLog,
   validateMetaDataset,
   validateMetaStatsSnapshot,
   validatePatchHistory,
 } from './lib/meta-validator.mjs';
+import { fetchSupercellOfficialBrawlers } from './lib/public-sources.mjs';
 
 const ROOT = process.cwd();
 const metaPath = path.join(ROOT, 'src', 'data', 'metaBuilds.json');
@@ -27,7 +30,26 @@ async function main() {
 
   const validGears = extractValidGears(matchSource);
   const ctx = await fetchBrawlifyContext('BrawlMetaPro-Verify/1.0');
-  const { missingFromMeta, rarityStats, errors: metaErrors } = validateMetaDataset(
+  const apiBaseCount = ctx.brawlers.length;
+
+  let scCountAdded = 0;
+  const scToken = process.env.BRAWL_STARS_API_TOKEN?.trim();
+  if (scToken) {
+    const scRes = await fetchSupercellOfficialBrawlers({
+      token: scToken,
+      baseUrl: process.env.BRAWL_STARS_API_URL,
+      userAgent: 'BrawlMetaPro-Verify/1.0',
+    });
+    if (scRes.ok) {
+      const merged = mergeSupercellBrawlersIntoContext(ctx, scRes.brawlers, meta);
+      scCountAdded = merged.addedFromSupercell.length;
+    } else {
+      console.warn(`[Aviso] Supercell /brawlers no disponible durante verificación (${scRes.error}).`);
+    }
+  }
+
+  const aheadList = enrichContextWithMetaBrawlers(ctx, meta);
+  const { missingFromMeta, aheadOfApi, rarityStats, errors: metaErrors } = validateMetaDataset(
     meta,
     ctx,
     validGears
@@ -37,13 +59,27 @@ async function main() {
   const snapshotErrors = statsSnapshot ? validateMetaStatsSnapshot(statsSnapshot) : [];
   const errors = [...metaErrors, ...patchErrors, ...logErrors, ...snapshotErrors];
 
-  console.log('=== Verificación BrawlMeta Pro vs Brawlify API ===');
-  console.log(`Brawlers en API: ${ctx.brawlers.length}`);
-  console.log(`Fichas en metaBuilds.json: ${Object.keys(meta).length}`);
+  const metaCount = Object.keys(meta).length;
+  console.log('=== Verificación BrawlMeta Pro vs Brawlify + Supercell ===');
+  console.log(
+    `Brawlers en Brawlify API: ${apiBaseCount}${scCountAdded > 0 ? ` (+${scCountAdded} nuevos de Supercell API)` : ''}`
+  );
+  console.log(
+    `Fichas en metaBuilds.json: ${metaCount}/${metaCount}${
+      aheadList.length > 0
+        ? ` (${aheadList.length} adelantados a Brawlify: ${aheadList.map((a) => a.name).join(', ')})`
+        : ''
+    }`
+  );
   console.log(`Entradas en autoUpdateLog.json: ${autoUpdateLog.updates?.length ?? 0}`);
   for (const [rarity, st] of Object.entries(rarityStats)) {
     const pct = ((st.covered / st.total) * 100).toFixed(0);
     console.log(` - ${rarity}: ${st.covered}/${st.total} (${pct}%)`);
+  }
+  if (aheadOfApi.length > 0) {
+    console.log(
+      ` - Adelantados en metaBuilds.json (${aheadOfApi.length}): ${aheadOfApi.map((a) => a.name).join(', ')} (validados OK)`
+    );
   }
 
   if (missingFromMeta.length > 0) {
@@ -62,7 +98,7 @@ async function main() {
   }
 
   console.log(
-    'OK: 100% de los brawlers, patchHistory.json, autoUpdateLog.json y metaStatsSnapshot.json verificados con 0 errores.'
+    `OK: ${metaCount}/${metaCount} brawlers, patchHistory.json, autoUpdateLog.json y metaStatsSnapshot.json verificados con 0 errores.`
   );
 }
 

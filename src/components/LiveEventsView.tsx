@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Clock, Crown, Info, Maximize2, RefreshCw, X } from 'lucide-react';
+import { Clock, Crown, Info, Map as MapIcon, Maximize2, RefreshCw, X } from 'lucide-react';
 import type {
   ApiEventsResponse,
   ApiMap,
@@ -12,6 +12,7 @@ import {
   formatCountdown,
   recommendForMap,
 } from '../utils/recommendations';
+import { BrawlerAvatar } from './BrawlerAvatar';
 
 interface LiveEventsViewProps {
   events: ApiEventsResponse;
@@ -20,6 +21,56 @@ interface LiveEventsViewProps {
   garage: GarageState;
   onSelectBrawler: (slug: string) => void;
   onRefreshEvents: () => Promise<void>;
+}
+
+function MapImageThumb({
+  imageUrl,
+  alt,
+  modeColor,
+  modeLabel,
+  className,
+}: {
+  imageUrl?: string;
+  alt: string;
+  modeColor: string;
+  modeLabel: string;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [imageUrl]);
+
+  if (!imageUrl || failed) {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center gap-1.5 p-3 text-center ${className ?? 'h-full w-full'}`}
+        style={{
+          background: `radial-gradient(circle at 50% 40%, ${modeColor}22, #080C14 85%)`,
+        }}
+      >
+        <MapIcon className="h-7 w-7 opacity-80" style={{ color: modeColor }} />
+        <span className="text-[10px] font-extrabold text-slate-200 leading-tight">
+          {modeLabel}
+        </span>
+        <span className="rounded bg-white/5 px-1.5 py-0.5 text-[9px] font-bold text-slate-400">
+          Mapa oficial
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={imageUrl}
+      alt={alt}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className={className}
+    />
+  );
 }
 
 export function LiveEventsView({
@@ -55,14 +106,27 @@ export function LiveEventsView({
     }
   };
 
+  const isSupercellLive = rotation.source === 'supercell';
+
   return (
     <section className="space-y-4 animate-fade-in">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
-            MAPAS ACTIVOS HOY
-          </h1>
-          <p className="text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
+              MAPAS ACTIVOS HOY
+            </h1>
+            {isSupercellLive && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                En directo • Oficial Supercell
+              </span>
+            )}
+          </div>
+          <p className="mt-0.5 text-xs text-slate-400">
             Mejores elecciones para cada mapa. Los tuyos al Nivel 11 brillan en dorado.
           </p>
         </div>
@@ -74,23 +138,27 @@ export function LiveEventsView({
           className="flex shrink-0 items-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-[#1FA8FF] active:scale-95 disabled:opacity-60"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-          <span>Actualizar</span>
+          <span>Actualizar mapas</span>
         </button>
       </div>
 
-      {/* Status notice for live vs daily rotation fallback */}
+      {/* Status notice: Supercell Official vs Brawlify Emergency Fallback vs Daily Rotation */}
       <div
         className={`flex items-start gap-2.5 rounded-2xl border px-3.5 py-2.5 text-xs ${
           rotation.isFallbackRotation
             ? 'border-[#1FA8FF]/30 bg-[#1FA8FF]/10 text-sky-200'
-            : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-200'
+            : isSupercellLive
+              ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200'
+              : 'border-amber-500/35 bg-amber-500/10 text-amber-200'
         }`}
       >
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
         <p className="leading-relaxed">
           {rotation.isFallbackRotation
-            ? 'El servicio de eventos en vivo de Brawlify está vacío temporalmente; mostramos la rotación diaria recomendada con mapas oficiales reales hasta el reinicio diario (08:00 UTC).'
-            : `Eventos en vivo sincronizados desde Brawlify (${rotation.slots.length} modos activos ahora mismo).`}
+            ? 'Sin conexión temporal con la rotación en vivo; mostramos una rotación recomendada con mapas oficiales hasta el próximo reinicio (08:00 UTC).'
+            : isSupercellLive
+              ? `Rotación oficial sincronizada en tiempo real desde Supercell (${rotation.slots.length} eventos activos ahora mismo).`
+              : `Respaldo temporal de Brawlify activo (${rotation.slots.length} eventos); pulsa «Actualizar mapas» para reintentar con la fuente oficial de Supercell.`}
         </p>
       </div>
 
@@ -100,13 +168,14 @@ export function LiveEventsView({
           const map = slot.map;
           const mapLabel = getLocalizedMapLabel(map.name);
           const modeName = map.gameMode?.name ?? '3v3';
+          const modeEs = translateMode(modeName);
           const modeColor = map.gameMode?.color || '#1FA8FF';
           const recs = recommendForMap(map.name, modeName, brawlers, garage, 6);
           const countdown = formatCountdown(slot.endTime, nowMs);
 
           return (
             <article
-              key={`${map.id}-${index}`}
+              key={`${map.id}-${slot.slot?.id ?? index}`}
               className="overflow-hidden rounded-2xl border border-[#1F2D45] bg-[#0F1624]"
             >
               {/* Mode Header Bar */}
@@ -116,20 +185,28 @@ export function LiveEventsView({
                   background: `linear-gradient(90deg, ${modeColor}26 0%, #0F1624 80%)`,
                 }}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {map.gameMode?.imageUrl && (
+                <div className="flex min-w-0 items-center gap-2.5">
+                  {map.gameMode?.imageUrl ? (
                     <img
                       src={map.gameMode.imageUrl}
-                      alt={translateMode(modeName)}
+                      alt={modeEs}
+                      referrerPolicy="no-referrer"
                       className="h-8 w-8 shrink-0 object-contain"
                     />
+                  ) : (
+                    <span
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 font-display text-xs font-extrabold text-white"
+                      style={{ backgroundColor: `${modeColor}33` }}
+                    >
+                      {modeEs.slice(0, 2).toUpperCase()}
+                    </span>
                   )}
                   <div className="min-w-0">
                     <span
                       className="block text-[10px] font-extrabold uppercase tracking-wider"
                       style={{ color: modeColor }}
                     >
-                      {translateMode(modeName)}
+                      {modeEs}
                     </span>
                     <h2 className="truncate text-base font-extrabold leading-tight text-white">
                       {mapLabel.primary}
@@ -156,16 +233,19 @@ export function LiveEventsView({
                   className="group relative flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#1F2D45] bg-[#080C14] sm:h-auto sm:w-28"
                   title="Ampliar mapa"
                 >
-                  <img
-                    src={map.imageUrl}
+                  <MapImageThumb
+                    imageUrl={map.imageUrl}
                     alt={mapLabel.primary}
-                    loading="lazy"
+                    modeColor={modeColor}
+                    modeLabel={modeEs}
                     className="h-full w-full object-contain p-1 transition-transform group-hover:scale-105"
                   />
-                  <span className="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-md bg-[#080C14]/85 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">
-                    <Maximize2 className="h-2.5 w-2.5" />
-                    Mapa
-                  </span>
+                  {map.imageUrl && (
+                    <span className="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded-md bg-[#080C14]/85 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">
+                      <Maximize2 className="h-2.5 w-2.5" />
+                      Mapa
+                    </span>
+                  )}
                 </button>
 
                 <div className="flex-1">
@@ -187,11 +267,13 @@ export function LiveEventsView({
                         {rec.ownedMax && (
                           <Crown className="absolute right-1 top-1 h-3 w-3 text-[#FFD43B]" />
                         )}
-                        <img
-                          src={rec.brawler.api.imageUrl2 || rec.brawler.api.imageUrl}
-                          alt={rec.brawler.api.name}
-                          loading="lazy"
-                          className="h-10 w-10 object-contain"
+                        <BrawlerAvatar
+                          name={rec.brawler.api.name}
+                          imageUrl={rec.brawler.api.imageUrl}
+                          imageUrl2={rec.brawler.api.imageUrl2}
+                          rarityColor={rec.brawler.api.rarity?.color}
+                          className="h-10 w-10"
+                          roundedClassName="rounded-lg"
                         />
                         <span
                           className={`mt-0.5 w-full truncate text-[10px] font-extrabold ${
@@ -248,10 +330,12 @@ export function LiveEventsView({
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <img
-              src={previewMap.imageUrl}
+            <MapImageThumb
+              imageUrl={previewMap.imageUrl}
               alt={previewLabel.primary}
-              className="mx-auto max-h-[65vh] w-full rounded-2xl bg-[#080C14] object-contain p-2"
+              modeColor={previewMap.gameMode?.color || '#1FA8FF'}
+              modeLabel={translateMode(previewMap.gameMode.name)}
+              className="mx-auto max-h-[65vh] min-h-[180px] w-full rounded-2xl bg-[#080C14] object-contain p-2"
             />
           </div>
         </div>

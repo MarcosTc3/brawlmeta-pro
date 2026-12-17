@@ -3,10 +3,82 @@ import { normalizeKey, slugifyBrawler } from './meta-validator.mjs';
 const DEFAULT_USER_AGENT = 'BrawlMetaPro-Sources/1.0 (+https://github.com/MarcosTc3/brawlmeta-pro)';
 const DEFAULT_TIMEOUT_MS = 12000;
 
+const DEFAULT_SUPERCELL_API_BASE_URL = 'https://bsproxy.royaleapi.dev/v1';
 const SUPERCELL_BLOG_ES_URL = 'https://supercell.com/brawlstars/es/blog/';
 const SUPERCELL_BLOG_EN_URL = 'https://supercell.com/brawlstars/en/blog/';
 const FANDOM_EN_API_URL = 'https://brawlstars.fandom.com/api.php';
 const FANDOM_ES_API_URL = 'https://brawlstars.fandom.com/es/api.php';
+const BRAWLPLANET_TIER_WIN_URL = 'https://www.brawlplanet.com/tier-list';
+const BRAWLPLANET_TIER_PICK_URL = 'https://www.brawlplanet.com/tier-list/pick_rate';
+
+export function resolveSupercellApiBaseUrl(rawUrl) {
+  const candidate = String(rawUrl ?? '').trim() || DEFAULT_SUPERCELL_API_BASE_URL;
+  const trimmed = candidate.replace(/\/+$/, '');
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.pathname === '' || parsed.pathname === '/') {
+      return `${trimmed}/v1`;
+    }
+    return trimmed;
+  } catch {
+    return DEFAULT_SUPERCELL_API_BASE_URL;
+  }
+}
+
+export async function fetchSupercellOfficialBrawlers({
+  token = process.env.BRAWL_STARS_API_TOKEN,
+  baseUrl = process.env.BRAWL_STARS_API_URL,
+  userAgent = DEFAULT_USER_AGENT,
+} = {}) {
+  const cleanToken = String(token ?? '').trim();
+  if (!cleanToken) {
+    return {
+      ok: false,
+      optional: true,
+      name: 'Supercell API Oficial (/brawlers)',
+      brawlers: [],
+      error: 'Sin BRAWL_STARS_API_TOKEN configurado',
+    };
+  }
+
+  const resolvedBase = resolveSupercellApiBaseUrl(baseUrl);
+  const endpoint = `${resolvedBase}/brawlers`;
+  try {
+    const res = await fetch(endpoint, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${cleanToken}`,
+        Accept: 'application/json',
+        'User-Agent': userAgent,
+      },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status} al consultar ${endpoint}`);
+    }
+    const payload = await res.json();
+    const list = Array.isArray(payload)
+      ? payload
+      : Array.isArray(payload?.items)
+        ? payload.items
+        : [];
+    return {
+      ok: list.length > 0,
+      optional: true,
+      name: 'Supercell API Oficial (/brawlers)',
+      brawlers: list,
+      error: list.length === 0 ? 'Respuesta vacía de /brawlers' : undefined,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      optional: true,
+      name: 'Supercell API Oficial (/brawlers)',
+      brawlers: [],
+      error: err?.message || String(err),
+    };
+  }
+}
 
 export const BRAWLIFY_EVENTS_URL = 'https://api.brawlapi.com/v1/events';
 export const BRAWLIFY_MAP_DETAIL_BASE = 'https://api.brawlapi.com/v1/maps';
@@ -983,6 +1055,296 @@ export async function fetchBrawlifyMetaStats({
   }
 }
 
+export function parseBrawlPlanetTierPayload(html) {
+  if (typeof html !== 'string' || !html) return [];
+
+  const extractBalancedTiersJson = (text) => {
+    const startIdx = text.indexOf('{"tiers":[');
+    if (startIdx === -1) return null;
+    let depth = 0;
+    let inString = false;
+    let escaped = false;
+    for (let i = startIdx; i < text.length; i += 1) {
+      const ch = text[i];
+      if (escaped) {
+        escaped = false;
+        continue;
+      }
+      if (ch === '\\' && inString) {
+        escaped = true;
+        continue;
+      }
+      if (ch === '"') {
+        inString = !inString;
+        continue;
+      }
+      if (inString) continue;
+      if (ch === '{') depth += 1;
+      else if (ch === '}') {
+        depth -= 1;
+        if (depth === 0) {
+          return JSON.parse(text.slice(startIdx, i + 1));
+        }
+      }
+    }
+    return null;
+  };
+
+  let parsed = null;
+  const pushMatches = html.matchAll(/self\.__next_f\.push\(\[1,"((?:\\.|[^"\\])*)"\]\)/g);
+  for (const m of pushMatches) {
+    try {
+      const decodedChunk = JSON.parse(`"${m[1]}"`);
+      if (decodedChunk.includes('{"tiers":[')) {
+        const candidate = extractBalancedTiersJson(decodedChunk);
+        if (Array.isArray(candidate?.tiers)) {
+          parsed = candidate;
+          break;
+        }
+      }
+    } catch {
+      // Continuar con el siguiente fragmento
+    }
+  }
+
+  if (!parsed) {
+    try {
+      const direct = extractBalancedTiersJson(html);
+      if (Array.isArray(direct?.tiers)) {
+        parsed = direct;
+      }
+    } catch {
+      // Sin payload JSON legible
+    }
+  }
+
+  if (!parsed?.tiers) return [];
+
+  const rows = [];
+  for (const tierGroup of parsed.tiers) {
+    const tierLetter = String(tierGroup?.tier ?? '').trim().toUpperCase();
+    const brawlers = Array.isArray(tierGroup?.brawlers) ? tierGroup.brawlers : [];
+    const values =
+      tierGroup?.values && typeof tierGroup.values === 'object' ? tierGroup.values : {};
+
+    for (const b of brawlers) {
+      const rawKey = String(b?.name ?? '').trim();
+      const displayName = String(b?.displayName ?? rawKey).trim();
+      const metricValue = Number(values[rawKey] ?? values[displayName]);
+      if (!displayName || !Number.isFinite(metricValue)) continue;
+      rows.push({
+        rawName: rawKey,
+        displayName,
+        brawlPlanetSlug: String(b?.slug ?? '').trim(),
+        className: String(b?.className ?? '').trim(),
+        tier: tierLetter,
+        value: round2(metricValue),
+      });
+    }
+  }
+
+  return rows;
+}
+
+export async function fetchBrawlPlanetMetaStats({
+  ctx = null,
+  previousSnapshot = null,
+  todayIso = new Date().toISOString(),
+  userAgent = 'Mozilla/5.0 (compatible; BrawlMetaPro/2.0)',
+} = {}) {
+  try {
+    const [winRes, pickRes] = await Promise.all([
+      fetchWithTimeout(BRAWLPLANET_TIER_WIN_URL, {
+        userAgent,
+        accept: 'text/html,application/xhtml+xml',
+        timeoutMs: 12000,
+      }),
+      fetchWithTimeout(BRAWLPLANET_TIER_PICK_URL, {
+        userAgent,
+        accept: 'text/html,application/xhtml+xml',
+        timeoutMs: 12000,
+      }),
+    ]);
+
+    const [winHtml, pickHtml] = await Promise.all([winRes.text(), pickRes.text()]);
+    const winRows = parseBrawlPlanetTierPayload(winHtml);
+    const pickRows = parseBrawlPlanetTierPayload(pickHtml);
+
+    if (winRows.length < 30 && pickRows.length < 30) {
+      throw new Error(`Datos insuficientes en BrawlPlanet (win=${winRows.length}, pick=${pickRows.length})`);
+    }
+
+    const combined = new Map();
+    const resolveCanonical = (row) => {
+      const byCtxNorm =
+        ctx?.brawlerNameByNorm?.get(normalizeKey(row.displayName)) ??
+        ctx?.brawlerNameByNorm?.get(normalizeKey(row.rawName));
+      const canonicalName = byCtxNorm || row.displayName;
+      const slug = slugifyBrawler(canonicalName);
+      const apiMatch = ctx?.brawlerBySlug?.get(slug);
+      return {
+        slug,
+        name: apiMatch?.name ?? canonicalName,
+        id: Number.isFinite(Number(apiMatch?.id)) ? Number(apiMatch.id) : undefined,
+      };
+    };
+
+    for (const r of winRows) {
+      if (r.value < 0 || r.value > 100) continue;
+      const resolved = resolveCanonical(r);
+      if (!resolved.slug) continue;
+      combined.set(resolved.slug, {
+        ...(resolved.id !== undefined ? { id: resolved.id } : {}),
+        name: resolved.name,
+        winRate: round2(r.value),
+        useRate: 0,
+        mapsCount: 1,
+        modes: ['Global'],
+      });
+    }
+
+    for (const r of pickRows) {
+      if (r.value < 0 || r.value > 100) continue;
+      const resolved = resolveCanonical(r);
+      if (!resolved.slug) continue;
+      const existing = combined.get(resolved.slug);
+      if (existing) {
+        existing.useRate = round2(r.value);
+      } else {
+        combined.set(resolved.slug, {
+          ...(resolved.id !== undefined ? { id: resolved.id } : {}),
+          name: resolved.name,
+          winRate: 50,
+          useRate: round2(r.value),
+          mapsCount: 1,
+          modes: ['Global'],
+        });
+      }
+    }
+
+    const brawlers = {};
+    for (const slug of [...combined.keys()].sort()) {
+      brawlers[slug] = combined.get(slug);
+    }
+
+    const brawlerCount = Object.keys(brawlers).length;
+    const hasLiveStats = brawlerCount >= 30;
+    const snapshotToSave = hasLiveStats
+      ? {
+          lastCheckedAt: todayIso,
+          updatedAt: todayIso,
+          sourceStatus: 'ok_brawlplanet',
+          mapsSampled: 1,
+          mapsWithStats: 1,
+          brawlers,
+        }
+      : {
+          lastCheckedAt: todayIso,
+          updatedAt: previousSnapshot?.updatedAt ?? null,
+          sourceStatus: 'empty_brawlplanet',
+          mapsSampled: 0,
+          mapsWithStats: 0,
+          brawlers: previousSnapshot?.brawlers ?? {},
+        };
+
+    const diff = hasLiveStats
+      ? computeMetaStatsDiff(previousSnapshot, snapshotToSave)
+      : {
+          hasBaseline: false,
+          risers: [],
+          fallers: [],
+          topUseRate: [],
+          topWinRate: [],
+        };
+
+    return {
+      ok: hasLiveStats,
+      hasLiveStats,
+      optional: true,
+      name: 'BrawlPlanet Stats En Vivo',
+      brawlerCount,
+      mapsSampled: hasLiveStats ? 1 : 0,
+      mapsWithStats: hasLiveStats ? 1 : 0,
+      fetchedCount: hasLiveStats ? 2 : 0,
+      diff,
+      snapshotToSave,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      hasLiveStats: false,
+      optional: true,
+      name: 'BrawlPlanet Stats En Vivo',
+      brawlerCount: 0,
+      mapsSampled: 0,
+      mapsWithStats: 0,
+      fetchedCount: 0,
+      diff: {
+        hasBaseline: false,
+        risers: [],
+        fallers: [],
+        topUseRate: [],
+        topWinRate: [],
+      },
+      snapshotToSave: null,
+      error: err?.message || String(err),
+    };
+  }
+}
+
+export async function fetchWikiBrawlersRosterCheck({
+  ctx = null,
+  userAgent = DEFAULT_USER_AGENT,
+} = {}) {
+  try {
+    const data = await fetchMediaWikiJson(
+      FANDOM_EN_API_URL,
+      {
+        action: 'query',
+        list: 'categorymembers',
+        cmtitle: 'Category:Brawlers',
+        cmlimit: '250',
+      },
+      userAgent
+    );
+    const rawMembers = Array.isArray(data?.query?.categorymembers)
+      ? data.query.categorymembers
+      : [];
+    const titles = rawMembers
+      .map((m) => String(m?.title ?? '').trim())
+      .filter(
+        (t) =>
+          t &&
+          !t.includes(':') &&
+          !t.includes('/') &&
+          !t.toLowerCase().includes('buzz lightyear')
+      );
+
+    const unlistedInApi = titles.filter(
+      (t) => !ctx?.brawlerNameByNorm?.has(normalizeKey(t))
+    );
+
+    return {
+      ok: titles.length > 0,
+      optional: true,
+      name: 'Wiki Categoría Brawlers',
+      totalCount: titles.length,
+      titles,
+      unlistedInApi,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      optional: true,
+      name: 'Wiki Categoría Brawlers',
+      totalCount: 0,
+      titles: [],
+      unlistedInApi: [],
+      error: err?.message || String(err),
+    };
+  }
+}
+
 function escapeRegex(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -1233,16 +1595,33 @@ export async function collectPublicMetaSources({
 } = {}) {
   const year = Number(String(todayUtc).slice(0, 4)) || new Date().getUTCFullYear();
 
-  const [supercell, wikiEn, wikiBuffies, wikiEs, brawlifyStats, youtubePro, reddit] =
-    await Promise.all([
-      fetchSupercellOfficialNews({ userAgent }),
-      fetchFandomWikiVersionHistory({ userAgent, year }),
-      fetchFandomWikiBuffiesRoster({ userAgent, ctx, currentMeta }),
-      fetchFandomEsRecentHistory({ userAgent, year }),
-      fetchBrawlifyMetaStats({ ctx, previousSnapshot, todayIso, userAgent }),
-      fetchYouTubeProRadar({ ctx, todayUtc, lookbackDays: 10, userAgent }),
-      fetchRedditCompetitive({}),
-    ]);
+  const [
+    supercell,
+    wikiEn,
+    wikiBuffies,
+    wikiEs,
+    brawlifyStats,
+    brawlPlanetStats,
+    wikiBrawlersCheck,
+    youtubePro,
+    reddit,
+  ] = await Promise.all([
+    fetchSupercellOfficialNews({ userAgent }),
+    fetchFandomWikiVersionHistory({ userAgent, year }),
+    fetchFandomWikiBuffiesRoster({ userAgent, ctx, currentMeta }),
+    fetchFandomEsRecentHistory({ userAgent, year }),
+    fetchBrawlifyMetaStats({ ctx, previousSnapshot, todayIso, userAgent }),
+    fetchBrawlPlanetMetaStats({ ctx, previousSnapshot, todayIso }),
+    fetchWikiBrawlersRosterCheck({ ctx, userAgent }),
+    fetchYouTubeProRadar({ ctx, todayUtc, lookbackDays: 10, userAgent }),
+    fetchRedditCompetitive({}),
+  ]);
+
+  const effectiveStats = brawlifyStats.hasLiveStats
+    ? brawlifyStats
+    : brawlPlanetStats.hasLiveStats
+      ? brawlPlanetStats
+      : brawlifyStats;
 
   const brawlersToLookup = [];
   const seenSlugs = new Set();
@@ -1271,8 +1650,16 @@ export async function collectPublicMetaSources({
       ok: brawlifyStats.ok,
       optional: false,
       detail: brawlifyStats.hasLiveStats
-        ? `${brawlifyStats.mapsWithStats}/${brawlifyStats.mapsSampled} mapas 3v3 con winRate/useRate (${Object.keys(brawlifyStats.snapshotToSave?.brawlers ?? {}).length} brawlers)`
-        : `${brawlifyStats.fetchedCount}/${brawlifyStats.mapsSampled} mapas consultados (upstream stats vacío hoy; snapshot anterior conservado)`,
+        ? `${brawlifyStats.mapsWithStats}/${brawlifyStats.mapsSampled} mapas 3v3 con % victorias/% uso (${Object.keys(brawlifyStats.snapshotToSave?.brawlers ?? {}).length} brawlers)`
+        : `${brawlifyStats.fetchedCount}/${brawlifyStats.mapsSampled} mapas consultados (stats vacío en Brawlify; se usa BrawlPlanet si está disponible)`,
+    },
+    {
+      name: brawlPlanetStats.name,
+      ok: brawlPlanetStats.ok,
+      optional: true,
+      detail: brawlPlanetStats.hasLiveStats
+        ? `${brawlPlanetStats.brawlerCount} brawlers con % de victorias y % de uso reales`
+        : brawlPlanetStats.error || 'Sin métricas disponibles',
     },
     {
       name: youtubePro.name,
@@ -1315,6 +1702,18 @@ export async function collectPublicMetaSources({
         : wikiBuffies.error,
     },
     {
+      name: wikiBrawlersCheck.name,
+      ok: wikiBrawlersCheck.ok,
+      optional: true,
+      detail: wikiBrawlersCheck.ok
+        ? `${wikiBrawlersCheck.totalCount} páginas en Wiki${
+            wikiBrawlersCheck.unlistedInApi.length > 0
+              ? ` · no en API: ${wikiBrawlersCheck.unlistedInApi.join(', ')}`
+              : ' · plantilla al día'
+          }`
+        : wikiBrawlersCheck.error,
+    },
+    {
       name: wikiEs.name,
       ok: wikiEs.ok,
       optional: false,
@@ -1332,8 +1731,11 @@ export async function collectPublicMetaSources({
     supercell,
     wikiEn,
     wikiBuffies,
+    wikiBrawlersCheck,
     wikiEs,
     brawlifyStats,
+    brawlPlanetStats,
+    effectiveStats,
     youtubePro,
     reddit,
     buffiesRoster: wikiBuffies.buffiesRoster ?? [],
@@ -1349,10 +1751,10 @@ export function formatDiscoverySourcesContext(sources, maxChars = 15000) {
   if (!sources || maxChars <= 0) return 'Sin fuentes públicas adicionales.';
 
   const hasReddit = Boolean(sources.reddit?.ok && sources.reddit.posts?.length > 0);
-  const statsBudget = Math.floor(maxChars * 0.18);
+  const statsBudget = Math.floor(maxChars * 0.2);
   const youtubeBudget = Math.floor(maxChars * 0.22);
-  const redditBudget = hasReddit ? Math.floor(maxChars * 0.1) : 0;
-  const supercellBudget = Math.floor(maxChars * (hasReddit ? 0.24 : 0.28));
+  const redditBudget = hasReddit ? Math.floor(maxChars * 0.08) : 0;
+  const supercellBudget = Math.floor(maxChars * (hasReddit ? 0.22 : 0.26));
   const wikiEnBudget = Math.floor(maxChars * (hasReddit ? 0.16 : 0.2));
   const buffiesBudget = Math.min(1200, Math.floor(maxChars * 0.08));
   const wikiEsBudget = Math.max(
@@ -1361,47 +1763,64 @@ export function formatDiscoverySourcesContext(sources, maxChars = 15000) {
   );
 
   const parts = [];
+  const activeStats = sources.effectiveStats ?? sources.brawlifyStats;
 
-  if (sources.brawlifyStats) {
-    const bs = sources.brawlifyStats;
-    const lines = ['=== ESTADÍSTICAS DIARIAS BRAWLIFY 3v3 ==='];
-    if (bs.hasLiveStats && bs.diff) {
+  if (activeStats) {
+    const lines = [`=== ESTADÍSTICAS DIARIAS EN VIVO (${activeStats.name}) ===`];
+    if (activeStats.hasLiveStats && activeStats.diff) {
+      const scopeLabel =
+        activeStats.brawlerCount > 0
+          ? `${activeStats.brawlerCount} brawlers medidos`
+          : `${activeStats.mapsWithStats}/${activeStats.mapsSampled} mapas 3v3`;
       lines.push(
-        `Mapas 3v3 con stats en vivo: ${bs.mapsWithStats}/${bs.mapsSampled} | Baseline previo: ${bs.diff.hasBaseline ? 'SÍ' : 'NO'}`
+        `Cobertura en vivo: ${scopeLabel} | Comparativa previa: ${activeStats.diff.hasBaseline ? 'SÍ' : 'NO'}`
       );
-      if (bs.diff.risers.length > 0) {
+      if (activeStats.diff.risers.length > 0) {
         lines.push(
-          `Mayores subidas vs snapshot previo: ${bs.diff.risers
+          `Mayores subidas frente al registro previo: ${activeStats.diff.risers
             .slice(0, 6)
             .map(
               (r) =>
-                `${r.name} (Use ${r.useRate}% [${r.useRateDelta >= 0 ? '+' : ''}${r.useRateDelta}], WR ${r.winRate}% [${r.winRateDelta >= 0 ? '+' : ''}${r.winRateDelta}])`
+                `${r.name} (Uso ${r.useRate}% [${r.useRateDelta >= 0 ? '+' : ''}${r.useRateDelta}], Victorias ${r.winRate}% [${r.winRateDelta >= 0 ? '+' : ''}${r.winRateDelta}])`
             )
             .join(' | ')}`
         );
       }
-      if (bs.diff.fallers.length > 0) {
+      if (activeStats.diff.fallers.length > 0) {
         lines.push(
-          `Mayores bajadas vs snapshot previo: ${bs.diff.fallers
+          `Mayores bajadas frente al registro previo: ${activeStats.diff.fallers
             .slice(0, 5)
             .map(
               (f) =>
-                `${f.name} (Use ${f.useRate}% [${f.useRateDelta}], WR ${f.winRate}% [${f.winRateDelta}])`
+                `${f.name} (Uso ${f.useRate}% [${f.useRateDelta}], Victorias ${f.winRate}% [${f.winRateDelta}])`
             )
             .join(' | ')}`
         );
       }
-      if (bs.diff.topUseRate.length > 0) {
+      if (activeStats.diff.topWinRate?.length > 0) {
         lines.push(
-          `Top Use Rate 3v3 actual: ${bs.diff.topUseRate
+          `Top % de victorias actual: ${activeStats.diff.topWinRate
+            .slice(0, 8)
+            .map((t) => `${t.name} ${t.winRate}% (${t.useRate}% uso)`)
+            .join(', ')}`
+        );
+      }
+      if (activeStats.diff.topUseRate?.length > 0) {
+        lines.push(
+          `Top % de uso actual: ${activeStats.diff.topUseRate
             .slice(0, 6)
-            .map((t) => `${t.name} ${t.useRate}% (${t.winRate}% WR)`)
+            .map((t) => `${t.name} ${t.useRate}% (${t.winRate}% victorias)`)
             .join(', ')}`
         );
       }
     } else {
       lines.push(
-        `Brawlify devolvió stats:[] en ${bs.fetchedCount}/${bs.mapsSampled} mapas consultados hoy (sin métricas numéricas nuevas en upstream).`
+        `Sin métricas numéricas nuevas en las fuentes estadísticas consultadas hoy (${activeStats.fetchedCount ?? 0} respuestas).`
+      );
+    }
+    if (sources.wikiBrawlersCheck?.ok && sources.wikiBrawlersCheck.unlistedInApi.length > 0) {
+      lines.push(
+        `Brawlers en Wiki Categoría aún no detectados en API: ${sources.wikiBrawlersCheck.unlistedInApi.join(', ')}`
       );
     }
     parts.push(truncateClean(lines.join('\n'), statsBudget));
@@ -1537,18 +1956,19 @@ export function formatBatchSourcesContext(sources, batchBrawlers = [], maxChars 
     parts.push(`Estado verificado de Buffies en Wiki:\n- ${statusList.join('\n- ')}`);
   }
 
-  if (sources.brawlifyStats?.hasLiveStats && names.length > 0) {
-    const currMap = sources.brawlifyStats.snapshotToSave?.brawlers ?? {};
+  const activeStats = sources.effectiveStats ?? sources.brawlifyStats;
+  if (activeStats?.hasLiveStats && names.length > 0) {
+    const currMap = activeStats.snapshotToSave?.brawlers ?? {};
     const statLines = [];
     for (const b of batchBrawlers) {
       const st = currMap[slugifyBrawler(b.name)];
       if (!st) continue;
       statLines.push(
-        `- ${b.name}: UseRate ${st.useRate}%, WinRate ${st.winRate}% (${st.mapsCount} mapas 3v3)`
+        `- ${b.name}: % de uso ${st.useRate}%, % de victorias ${st.winRate}%`
       );
     }
     if (statLines.length > 0) {
-      parts.push(`Métricas Brawlify 3v3 del lote:\n${statLines.join('\n')}`);
+      parts.push(`Métricas en vivo (${activeStats.name}) del lote:\n${statLines.join('\n')}`);
     }
   }
 

@@ -1,7 +1,7 @@
 {
-  "lastUpdated": "2026-12-12",
-  "seasonName": "Temporada 57: Brawlidays (Parche V70 + Ajuste previo al Mundial)",
-  "summary": "El modo competitivo exige ahora Nivel 11 en todos los rangos y 12 brawlers desde Diamante. Llegaron 6 nuevos lotes de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry), los nuevos brawlers Thunder Frogs, Rey y Ruby, y ajustes clave tras las últimas reducciones a Vince, Wendy, Amber, Shade y Gus.",
+  "lastUpdated": "2026-12-17",
+  "seasonName": "Temporada 57: Brawlidays (Parche V70 + Llegada de Rey y Ruby)",
+  "summary": "Plantilla sincronizada al completo con 111/111 brawlers oficiales y mapas en directo desde Supercell. Ruby (#111) y Rey (#110) lideran el meta competitivo en Tier S gracias a su sinergia Pareja Poderosa, junto a los 6 nuevos lotes de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry) y los ajustes a Vince, Wendy, Amber, Shade y Gus.",
   "changes": [
     {
       "brawler": "Thunder Frogs",
@@ -12,14 +12,14 @@
     {
       "brawler": "Rey",
       "type": "new",
-      "tierChange": "Nuevo → Tier A",
-      "impact": "Tiro de élite Mítico con sinergia especial junto a Ruby. Marca rivales a distancia y su Súper dispara automáticamente a todos los enemigos visibles."
+      "tierChange": "Nuevo → Tier S",
+      "impact": "Tiro de élite Mítico (#2 en porcentaje de victorias global) con sinergia Pareja Poderosa junto a Ruby. Marca rivales incluso dentro de arbustos y su Súper dispara automáticamente con Posición Ganadora."
     },
     {
       "brawler": "Ruby",
       "type": "new",
-      "tierChange": "Nuevo → Tier A",
-      "impact": "Destructora Mítica que lanza palos de póker en patrón en ocho y su Súper inmoviliza en el suelo e inflige daño porcentual por vida máxima."
+      "tierChange": "Nuevo → Tier S",
+      "impact": "Destructora Mítica y líder #1 del meta (69,2 % de victorias). Lanza palos en ocho con bonificación de doble impacto y su Súper inmoviliza zonas enteras infligiendo daño porcentual por vida máxima."
     },
     {
       "brawler": "Lou",

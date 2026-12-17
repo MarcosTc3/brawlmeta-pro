@@ -5,16 +5,20 @@ import {
   aggregateBrawlifyMapStats,
   collectPublicMetaSources,
   computeMetaStatsDiff,
+  fetchSupercellOfficialBrawlers,
   fetchYouTubeProRadar,
   formatBatchSourcesContext,
   formatDiscoverySourcesContext,
+  parseBrawlPlanetTierPayload,
 } from './lib/public-sources.mjs';
 import {
   VALID_AUTO_UPDATE_CATEGORIES,
   VALID_MODES,
   VALID_PATCH_TYPES,
+  enrichContextWithMetaBrawlers,
   extractValidGears,
   fetchBrawlifyContext,
+  mergeSupercellBrawlersIntoContext,
   normalizeKey,
   sanitizeMetaEntry,
   slugifyBrawler,
@@ -918,12 +922,13 @@ function buildFallbackTrendingFromSources(publicSources, currentLog, ctx) {
     });
   };
 
-  for (const r of publicSources?.brawlifyStats?.diff?.risers ?? []) {
+  const activeStats = publicSources?.effectiveStats ?? publicSources?.brawlifyStats;
+  for (const r of activeStats?.diff?.risers ?? []) {
     if (rising.length >= 5) break;
     pushUnique(rising, seenRising, {
       brawler: r.name,
       metric: `${r.useRateDelta >= 0 ? '+' : ''}${r.useRateDelta}% Uso · ${r.winRateDelta >= 0 ? '+' : ''}${r.winRateDelta}% Victorias`,
-      reason: `Subida estadística en mapas 3v3 activos (${r.useRate}% de uso / ${r.winRate}% de victorias).`,
+      reason: `Subida estadística en directo (${r.useRate}% de uso / ${r.winRate}% de victorias).`,
     });
   }
 
@@ -936,12 +941,12 @@ function buildFallbackTrendingFromSources(publicSources, currentLog, ctx) {
     });
   }
 
-  for (const f of publicSources?.brawlifyStats?.diff?.fallers ?? []) {
+  for (const f of activeStats?.diff?.fallers ?? []) {
     if (falling.length >= 3) break;
     pushUnique(falling, seenFalling, {
       brawler: f.name,
       metric: `${f.useRateDelta}% Uso · ${f.winRateDelta}% Victorias`,
-      reason: `Descenso en mapas 3v3 de Brawlify (${f.useRate}% de uso / ${f.winRate}% de victorias).`,
+      reason: `Descenso estadístico en directo (${f.useRate}% de uso / ${f.winRate}% de victorias).`,
     });
   }
 
@@ -1016,10 +1021,12 @@ function buildDefaultCheckStatus(discovery, publicSources, diffChangesLength) {
     return discovery.checkSummary.trim();
   }
   const yt = publicSources?.youtubePro;
-  const bs = publicSources?.brawlifyStats;
+  const bs = publicSources?.effectiveStats ?? publicSources?.brawlifyStats;
   const ytText = yt?.ok ? `${yt.channelsOk} canales pro de YouTube (${yt.recentVideos.length} vídeos)` : 'YouTube';
   const bsText = bs?.hasLiveStats
-    ? `${bs.mapsWithStats} mapas 3v3 de Brawlify`
+    ? bs.brawlerCount > 0
+      ? `${bs.brawlerCount} brawlers con métricas en vivo (BrawlPlanet)`
+      : `${bs.mapsWithStats} mapas 3v3 de Brawlify`
     : `${bs?.fetchedCount ?? 0} mapas de Brawlify`;
   const verdict =
     diffChangesLength > 0
@@ -1135,12 +1142,29 @@ async function runFetchSourcesOnly() {
   const validGears = extractValidGears(matchSource);
 
   const ctx = await fetchBrawlifyContext('BrawlMetaPro-SourcesTest/1.0');
+  if (process.env.BRAWL_STARS_API_TOKEN?.trim()) {
+    const scRes = await fetchSupercellOfficialBrawlers({
+      token: process.env.BRAWL_STARS_API_TOKEN,
+      baseUrl: process.env.BRAWL_STARS_API_URL,
+      userAgent: 'BrawlMetaPro-SourcesTest/1.0',
+    });
+    if (scRes.ok) {
+      const mergedSc = mergeSupercellBrawlersIntoContext(ctx, scRes.brawlers, currentMeta);
+      console.log(
+        `[OK] Supercell /brawlers: ${scRes.brawlers.length} oficiales (+${mergedSc.addedFromSupercell.length} nuevos)`
+      );
+    } else {
+      console.log(`[OPT] Supercell /brawlers: ${scRes.error}`);
+    }
+  }
+
+  enrichContextWithMetaBrawlers(ctx, currentMeta);
   const preCheck = validateMetaDataset(currentMeta, ctx, validGears);
   const missingBrawlers = preCheck.missingFromMeta;
   const reworkedInApi = preCheck.reworkedInApi;
 
   console.log(
-    `[OK] Brawlify API: ${ctx.brawlers.length} brawlers | ${ctx.maps.length} mapas | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget: ${reworkedInApi.length}`
+    `[OK] Brawlify + Meta: ${ctx.brawlers.length} API | ${Object.keys(currentMeta).length} fichas (${preCheck.aheadOfApi.length} adelantadas a Brawlify) | ${ctx.maps.length} mapas | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget: ${reworkedInApi.length}`
   );
 
   const sources = await collectPublicMetaSources({
@@ -1194,6 +1218,7 @@ async function runSelfTest() {
   console.log(`Gears extraídos de GEAR_STYLES (${validGears.size}):`, [...validGears].join(', '));
 
   const ctx = await fetchBrawlifyContext('BrawlMetaPro-SelfTest/1.0');
+  enrichContextWithMetaBrawlers(ctx, currentMeta);
   const datasetCheck = validateMetaDataset(currentMeta, ctx, validGears);
   const patchCheck = validatePatchHistory(currentPatch);
   const logCheck = validateAutoUpdateLog(currentLog, ctx);
@@ -1210,7 +1235,36 @@ async function runSelfTest() {
       `El dataset actual tiene errores: missing=${datasetCheck.missingFromMeta.length}, metaErrors=${datasetCheck.errors.length}, patchErrors=${patchCheck.length}, logErrors=${logCheck.length}, snapshotErrors=${snapshotCheck.length}`
     );
   }
-  console.log(`Brawlify conectado OK (${ctx.brawlers.length} brawlers, 0 faltantes, 0 errores actuales).`);
+  console.log(
+    `Brawlify conectado OK (${ctx.brawlers.length} en API, ${Object.keys(currentMeta).length} fichas totales, ${datasetCheck.aheadOfApi.length} adelantadas a Brawlify, 0 errores).`
+  );
+
+  // Test parser de BrawlPlanet RSC payload
+  const sampleBpPayload = JSON.stringify({
+    tiers: [
+      {
+        tier: 'S',
+        brawlers: [
+          { name: 'RUBY', displayName: 'Ruby', slug: 'ruby', className: 'Damage Dealer' },
+          { name: 'REY', displayName: 'Rey', slug: 'rey', className: 'Marksman' },
+        ],
+        values: { RUBY: 69.2, REY: 68.0 },
+      },
+    ],
+  });
+  const encodedChunk = JSON.stringify(sampleBpPayload).slice(1, -1);
+  const sampleHtml = `<script>self.__next_f.push([1,"4:${encodedChunk}"])</script>`;
+  const bpParsed = parseBrawlPlanetTierPayload(sampleHtml);
+  if (
+    bpParsed.length !== 2 ||
+    bpParsed[0]?.displayName !== 'Ruby' ||
+    bpParsed[0]?.value !== 69.2 ||
+    bpParsed[1]?.displayName !== 'Rey' ||
+    bpParsed[1]?.value !== 68
+  ) {
+    throw new Error(`parseBrawlPlanetTierPayload falló en prueba unitaria: ${JSON.stringify(bpParsed)}`);
+  }
+  console.log('Parser de BrawlPlanet RSC (% victorias / % uso) OK.');
 
   // Test grounding desactivado por defecto y cadena de modelos
   if (
@@ -1757,15 +1811,36 @@ async function main() {
   const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
   const validGears = extractValidGears(matchSource);
 
-  console.log(`[1/5] Consultando API en vivo de Brawlify (${todayUtc})...`);
+  console.log(`[1/5] Consultando API oficial de Supercell y Brawlify (${todayUtc})...`);
   const ctx = await fetchBrawlifyContext('BrawlMetaPro-AutoUpdate/1.0');
+  const brawlifyBaseCount = ctx.brawlers.length;
+
+  let scAdded = [];
+  if (process.env.BRAWL_STARS_API_TOKEN?.trim()) {
+    const scRes = await fetchSupercellOfficialBrawlers({
+      token: process.env.BRAWL_STARS_API_TOKEN,
+      baseUrl: process.env.BRAWL_STARS_API_URL,
+      userAgent: 'BrawlMetaPro-AutoUpdate/1.0',
+    });
+    if (scRes.ok) {
+      const mergedSc = mergeSupercellBrawlersIntoContext(ctx, scRes.brawlers, currentMeta);
+      scAdded = mergedSc.addedFromSupercell;
+      console.log(
+        ` - [OK] ${scRes.name}: ${scRes.brawlers.length} oficiales (${scAdded.length} aún no listados en Brawlify${scAdded.length > 0 ? `: ${scAdded.join(', ')}` : ''})`
+      );
+    } else {
+      console.log(` - [OPT] ${scRes.name}: ${scRes.error}`);
+    }
+  }
+
+  enrichContextWithMetaBrawlers(ctx, currentMeta);
   const preCheck = validateMetaDataset(currentMeta, ctx, validGears);
 
   const missingBrawlers = preCheck.missingFromMeta;
   const reworkedInApi = preCheck.reworkedInApi;
 
   console.log(
-    `Brawlify API: ${ctx.brawlers.length} brawlers | ${ctx.maps.length} mapas | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget en API: ${reworkedInApi.length}`
+    `Brawlify API: ${brawlifyBaseCount} brawlers${scAdded.length > 0 ? ` (+${scAdded.length} Supercell)` : ''} | Fichas: ${Object.keys(currentMeta).length} | ${ctx.maps.length} mapas | Faltantes: ${missingBrawlers.length} | Reworks SP/Gadget en API: ${reworkedInApi.length}`
   );
   if (missingBrawlers.length > 0) {
     console.log('Nuevos brawlers detectados:', missingBrawlers.map((m) => m.name).join(', '));
@@ -1774,7 +1849,7 @@ async function main() {
     console.log('Reworks detectados en API:', reworkedInApi.map((r) => r.name).join(', '));
   }
 
-  console.log('[2/5] Recolectando Radar Diario gratuito (Brawlify Stats 3v3, YouTube Pros RSS, Reddit, Supercell y Wiki)...');
+  console.log('[2/5] Recolectando Radar Diario gratuito (Brawlify, BrawlPlanet Stats, YouTube Pros RSS, Reddit, Supercell y Wiki)...');
   const publicSources = await collectPublicMetaSources({
     ctx,
     currentMeta,
@@ -1797,14 +1872,16 @@ async function main() {
     );
   }
 
-  const nextStatsSnapshot = publicSources.brawlifyStats?.snapshotToSave ?? {
-    lastCheckedAt: todayIso,
-    updatedAt: previousSnapshot?.updatedAt ?? null,
-    sourceStatus: 'unavailable',
-    mapsSampled: 0,
-    mapsWithStats: 0,
-    brawlers: previousSnapshot?.brawlers ?? {},
-  };
+  const nextStatsSnapshot =
+    publicSources.effectiveStats?.snapshotToSave ??
+    publicSources.brawlifyStats?.snapshotToSave ?? {
+      lastCheckedAt: todayIso,
+      updatedAt: previousSnapshot?.updatedAt ?? null,
+      sourceStatus: 'unavailable',
+      mapsSampled: 0,
+      mapsWithStats: 0,
+      brawlers: previousSnapshot?.brawlers ?? {},
+    };
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {

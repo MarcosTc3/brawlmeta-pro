@@ -10,6 +10,7 @@ import { mapApiGearToSpanish, normalizeKey, slugifyBrawler } from '../utils/braw
 
 const STORAGE_KEY = 'brawlmeta_garage_v1';
 const ACCOUNT_STORAGE_KEY = 'brawlmeta_account_v1';
+const LAST_TAG_STORAGE_KEY = 'brawlmeta_last_tag_v1';
 
 const DEFAULT_ENTRY: GarageEntry = {
   level11: false,
@@ -111,6 +112,16 @@ function loadInitialAccount(): ImportedAccountSummary | null {
   }
 }
 
+function loadInitialLastTag(initialAccount: ImportedAccountSummary | null): string {
+  try {
+    const stored = localStorage.getItem(LAST_TAG_STORAGE_KEY)?.trim();
+    if (stored) return stored;
+  } catch {
+    // ignore storage read errors
+  }
+  return initialAccount?.tag ?? '';
+}
+
 function formatTitleCase(name: string): string {
   return name
     .toLowerCase()
@@ -123,6 +134,7 @@ function formatTitleCase(name: string): string {
 export function useGarage() {
   const [garage, setGarage] = useState<GarageState>(loadInitialGarage);
   const [account, setAccount] = useState<ImportedAccountSummary | null>(loadInitialAccount);
+  const [lastTag, setLastTag] = useState<string>(() => loadInitialLastTag(account));
 
   useEffect(() => {
     try {
@@ -136,6 +148,10 @@ export function useGarage() {
     try {
       if (account) {
         localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(account));
+        if (account.tag) {
+          localStorage.setItem(LAST_TAG_STORAGE_KEY, account.tag);
+          setLastTag(account.tag);
+        }
       } else {
         localStorage.removeItem(ACCOUNT_STORAGE_KEY);
       }
@@ -410,6 +426,7 @@ export function useGarage() {
   return {
     garage,
     account,
+    lastTag,
     getEntry,
     toggleField,
     setLevel11,

@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react';
-import { Ban, Check, Crown, Plus, Search, ShieldAlert, X } from 'lucide-react';
+import { Ban, Check, Crown, Flame, Plus, Search, ShieldAlert, X } from 'lucide-react';
 import type { ApiMap, EnrichedBrawler, GarageState } from '../types/brawl';
 import {
   TIER_STYLES,
   getLocalizedMapLabel,
   mapMatchesQuery,
+  normalizeKey,
   translateMapName,
   translateMode,
 } from '../utils/brawlerMatch';
 import { computeDraft } from '../utils/recommendations';
+import { BrawlerAvatar } from './BrawlerAvatar';
 
 interface DraftViewProps {
   maps: ApiMap[];
@@ -26,6 +28,15 @@ const RANKED_MODES = [
   'Heist',
 ];
 
+const RANKED_ROTATION_BY_MODE: Record<string, string[]> = {
+  'Gem Grab': ['Double Swoosh', 'Gem Fort', 'Hard Rock Mine', 'Undermine'],
+  'Brawl Ball': ['Center Stage', 'Pinball Dreams', 'Sneaky Fields', 'Triple Dribble'],
+  'Hot Zone': ['Dueling Beetles', 'Open Business', 'Parallel Plays', 'Ring Of Fire'],
+  Knockout: ['Belles Rock', 'Flaring Phoenix', 'New Horizons', 'Out In The Open'],
+  Bounty: ['Dry Season', 'Hideout', 'Layer Cake', 'Shooting Star'],
+  Heist: ['Bridge Too Far', 'Hot Potato', 'Kaboom Canyon', 'Safe Zone'],
+};
+
 export function DraftView({
   maps,
   brawlers,
@@ -40,35 +51,75 @@ export function DraftView({
   const [pickerOpen, setPickerOpen] = useState(false);
   const [enemySearch, setEnemySearch] = useState('');
 
-  const modeMaps = useMemo(() => {
+  const rankedNormSet = useMemo(() => {
+    const list = RANKED_ROTATION_BY_MODE[selectedMode] ?? [];
+    return new Set(list.map((name) => normalizeKey(name)));
+  }, [selectedMode]);
+
+  const { rankedMaps, otherMaps, allModeMaps } = useMemo(() => {
     const byName = new Map<string, ApiMap>();
     for (const m of maps) {
       if (m.gameMode?.name !== selectedMode) continue;
-      const key = m.name.toLowerCase();
+      const key = normalizeKey(m.name);
       const existing = byName.get(key);
       if (!existing || (m.version ?? 0) > (existing.version ?? 0)) {
         byName.set(key, m);
       }
     }
-    return Array.from(byName.values()).sort((a, b) =>
-      translateMapName(a.name).localeCompare(translateMapName(b.name), 'es')
-    );
-  }, [maps, selectedMode]);
 
-  const filteredModeMaps = useMemo(() => {
-    if (!mapSearch.trim()) return modeMaps;
-    return modeMaps.filter((m) => mapMatchesQuery(m.name, mapSearch));
-  }, [modeMaps, mapSearch]);
+    const ranked: ApiMap[] = [];
+    const others: ApiMap[] = [];
+    for (const m of byName.values()) {
+      if (rankedNormSet.has(normalizeKey(m.name))) {
+        ranked.push(m);
+      } else {
+        others.push(m);
+      }
+    }
+
+    const sortEs = (a: ApiMap, b: ApiMap) =>
+      translateMapName(a.name).localeCompare(translateMapName(b.name), 'es');
+
+    ranked.sort(sortEs);
+    others.sort(sortEs);
+
+    return {
+      rankedMaps: ranked,
+      otherMaps: others,
+      allModeMaps: [...ranked, ...others],
+    };
+  }, [maps, selectedMode, rankedNormSet]);
+
+  const filteredRankedMaps = useMemo(() => {
+    if (!mapSearch.trim()) return rankedMaps;
+    return rankedMaps.filter((m) => mapMatchesQuery(m.name, mapSearch));
+  }, [rankedMaps, mapSearch]);
+
+  const filteredOtherMaps = useMemo(() => {
+    if (!mapSearch.trim()) return otherMaps;
+    return otherMaps.filter((m) => mapMatchesQuery(m.name, mapSearch));
+  }, [otherMaps, mapSearch]);
+
+  const filteredAllModeMaps = useMemo(
+    () => [...filteredRankedMaps, ...filteredOtherMaps],
+    [filteredRankedMaps, filteredOtherMaps]
+  );
 
   const activeMap = useMemo(() => {
-    if (modeMaps.length === 0) return null;
-    if (mapSearch.trim() && filteredModeMaps.length > 0) {
-      return filteredModeMaps.find((m) => m.id === selectedMapId) ?? filteredModeMaps[0];
+    if (allModeMaps.length === 0) return null;
+    if (mapSearch.trim() && filteredAllModeMaps.length > 0) {
+      return (
+        filteredAllModeMaps.find((m) => m.id === selectedMapId) ??
+        filteredAllModeMaps[0]
+      );
     }
-    return modeMaps.find((m) => m.id === selectedMapId) ?? modeMaps[0];
-  }, [modeMaps, filteredModeMaps, mapSearch, selectedMapId]);
+    return allModeMaps.find((m) => m.id === selectedMapId) ?? allModeMaps[0];
+  }, [allModeMaps, filteredAllModeMaps, mapSearch, selectedMapId]);
 
   const activeMapLabel = activeMap ? getLocalizedMapLabel(activeMap.name) : null;
+  const activeIsRanked = activeMap
+    ? rankedNormSet.has(normalizeKey(activeMap.name))
+    : false;
 
   const draft = useMemo(
     () => computeDraft(activeMap, enemySlugs, brawlers, garage, onlyMyGarage),
@@ -138,21 +189,79 @@ export function DraftView({
         ))}
       </div>
 
-      {/* Map Selector + Bilingual Search + Preview */}
+      {/* Highlighted Ranked Rotation + Bilingual Search + Map Selector */}
       <div className="space-y-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3">
+        {/* Highlighted Current Ranked Rotation Group */}
+        {rankedMaps.length > 0 && (
+          <div className="rounded-xl border border-[#F5B800]/35 bg-[#F5B800]/8 p-2.5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-1.5">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFD43B]">
+                <Flame className="h-3.5 w-3.5" />
+                Rotación actual de Competitivo (Ranked)
+              </span>
+              <span className="text-[10px] font-semibold text-slate-400">
+                {translateMode(selectedMode)} · 4 mapas oficiales
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+              {rankedMaps.map((m) => {
+                const label = getLocalizedMapLabel(m.name);
+                const isSelected = activeMap?.id === m.id;
+                return (
+                  <button
+                    key={`ranked-${m.id}`}
+                    type="button"
+                    onClick={() => {
+                      setSelectedMapId(m.id);
+                      setMapSearch('');
+                    }}
+                    className={`rounded-xl border px-2.5 py-2 text-left transition active:scale-95 ${
+                      isSelected
+                        ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14] shadow-sm'
+                        : 'border-[#1F2D45] bg-[#0B111D] text-white hover:border-[#F5B800]/60'
+                    }`}
+                  >
+                    <span className="block truncate text-xs font-extrabold leading-tight">
+                      {label.primary}
+                    </span>
+                    {label.englishRef && (
+                      <span
+                        className={`block truncate text-[10px] font-medium leading-tight ${
+                          isSelected ? 'text-[#080C14]/75' : 'text-slate-400'
+                        }`}
+                      >
+                        ({label.englishRef})
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         <div className="flex items-start gap-3">
-          {activeMap && (
+          {activeMap && activeMap.imageUrl && (
             <img
               src={activeMap.imageUrl}
               alt={activeMapLabel?.primary ?? activeMap.name}
+              referrerPolicy="no-referrer"
               className="h-20 w-16 shrink-0 rounded-xl border border-[#1F2D45] bg-[#080C14] object-contain p-1"
             />
           )}
           <div className="min-w-0 flex-1 space-y-2">
             <div>
-              <span className="block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                Mapa de {translateMode(selectedMode)}
-              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                  Mapa de {translateMode(selectedMode)}
+                </span>
+                {activeIsRanked && (
+                  <span className="rounded bg-[#F5B800]/20 px-1.5 py-0.5 text-[9px] font-extrabold text-[#FFD43B]">
+                    Ranked
+                  </span>
+                )}
+              </div>
               {activeMapLabel && (
                 <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5">
                   <p className="text-base font-extrabold leading-tight text-white">
@@ -187,21 +296,41 @@ export function DraftView({
                 onChange={(e) => setSelectedMapId(Number(e.target.value))}
                 className="w-full rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2 text-xs font-bold text-white focus:border-[#F5B800] focus:outline-none"
               >
-                {filteredModeMaps.length === 0 ? (
+                {filteredAllModeMaps.length === 0 ? (
                   <option value="" disabled>
                     Sin coincidencias en {translateMode(selectedMode)}
                   </option>
                 ) : (
-                  filteredModeMaps.map((m) => {
-                    const label = getLocalizedMapLabel(m.name);
-                    return (
-                      <option key={m.id} value={m.id}>
-                        {label.englishRef
-                          ? `${label.primary} (${label.englishRef})`
-                          : label.primary}
-                      </option>
-                    );
-                  })
+                  <>
+                    {filteredRankedMaps.length > 0 && (
+                      <optgroup label="Rotación actual de Competitivo (Ranked)">
+                        {filteredRankedMaps.map((m) => {
+                          const label = getLocalizedMapLabel(m.name);
+                          return (
+                            <option key={m.id} value={m.id}>
+                              {label.englishRef
+                                ? `${label.primary} (${label.englishRef})`
+                                : label.primary}
+                            </option>
+                          );
+                        })}
+                      </optgroup>
+                    )}
+                    {filteredOtherMaps.length > 0 && (
+                      <optgroup label={`Otros mapas de ${translateMode(selectedMode)}`}>
+                        {filteredOtherMaps.map((m) => {
+                          const label = getLocalizedMapLabel(m.name);
+                          return (
+                            <option key={m.id} value={m.id}>
+                              {label.englishRef
+                                ? `${label.primary} (${label.englishRef})`
+                                : label.primary}
+                            </option>
+                          );
+                        })}
+                      </optgroup>
+                    )}
+                  </>
                 )}
               </select>
             </div>
@@ -210,13 +339,13 @@ export function DraftView({
 
         {mapSearch.trim() !== '' && (
           <div className="border-t border-[#1F2D45] pt-2">
-            {filteredModeMaps.length === 0 ? (
+            {filteredAllModeMaps.length === 0 ? (
               <p className="text-[11px] text-slate-400">
                 No se encontró ningún mapa con «{mapSearch}» en {translateMode(selectedMode)}.
               </p>
             ) : (
               <div className="flex flex-wrap gap-1.5">
-                {filteredModeMaps.slice(0, 8).map((m) => {
+                {filteredAllModeMaps.slice(0, 8).map((m) => {
                   const label = getLocalizedMapLabel(m.name);
                   const isActive = activeMap?.id === m.id;
                   return (
@@ -286,10 +415,13 @@ export function DraftView({
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
-                  <img
-                    src={enemy.api.imageUrl2 || enemy.api.imageUrl}
-                    alt={enemy.api.name}
-                    className="h-11 w-11 object-contain"
+                  <BrawlerAvatar
+                    name={enemy.api.name}
+                    imageUrl={enemy.api.imageUrl}
+                    imageUrl2={enemy.api.imageUrl2}
+                    rarityColor={enemy.api.rarity?.color}
+                    className="h-11 w-11"
+                    roundedClassName="rounded-lg"
                   />
                   <span className="mt-1 w-full truncate text-center text-xs font-bold text-white">
                     {enemy.api.name}
@@ -329,10 +461,13 @@ export function DraftView({
               onClick={() => onSelectBrawler(ban.brawler.slug)}
               className="flex items-center gap-2 rounded-xl border border-[#1F2D45] bg-[#162033]/80 p-2 text-left transition hover:border-rose-400 active:scale-95"
             >
-              <img
-                src={ban.brawler.api.imageUrl2 || ban.brawler.api.imageUrl}
-                alt={ban.brawler.api.name}
-                className="h-10 w-10 shrink-0 object-contain"
+              <BrawlerAvatar
+                name={ban.brawler.api.name}
+                imageUrl={ban.brawler.api.imageUrl}
+                imageUrl2={ban.brawler.api.imageUrl2}
+                rarityColor={ban.brawler.api.rarity?.color}
+                className="h-10 w-10"
+                roundedClassName="rounded-lg"
               />
               <div className="min-w-0">
                 <div className="flex items-center gap-1">
@@ -402,10 +537,13 @@ export function DraftView({
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#080C14] text-xs font-extrabold text-slate-300">
                   #{idx + 1}
                 </span>
-                <img
-                  src={pick.brawler.api.imageUrl2 || pick.brawler.api.imageUrl}
-                  alt={pick.brawler.api.name}
-                  className="h-12 w-12 shrink-0 object-contain"
+                <BrawlerAvatar
+                  name={pick.brawler.api.name}
+                  imageUrl={pick.brawler.api.imageUrl}
+                  imageUrl2={pick.brawler.api.imageUrl2}
+                  rarityColor={pick.brawler.api.rarity?.color}
+                  className="h-12 w-12"
+                  roundedClassName="rounded-lg"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
@@ -489,10 +627,13 @@ export function DraftView({
                   onClick={() => addEnemy(b.slug)}
                   className="flex flex-col items-center rounded-xl border border-[#1F2D45] bg-[#0F1624] p-2 text-center hover:border-rose-400 active:scale-95"
                 >
-                  <img
-                    src={b.api.imageUrl2 || b.api.imageUrl}
-                    alt={b.api.name}
-                    className="h-11 w-11 object-contain"
+                  <BrawlerAvatar
+                    name={b.api.name}
+                    imageUrl={b.api.imageUrl}
+                    imageUrl2={b.api.imageUrl2}
+                    rarityColor={b.api.rarity?.color}
+                    className="h-11 w-11"
+                    roundedClassName="rounded-lg"
                   />
                   <span className="mt-1 w-full truncate text-[11px] font-bold text-white">
                     {b.api.name}

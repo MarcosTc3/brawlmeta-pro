@@ -1,8 +1,18 @@
 {
-  "lastCheckedAt": "2026-12-17T13:56:11.895Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni ajustes de emergencia tras el 12 de diciembre; el meta 3v3 se mantiene estable con dominio claro de las nuevas incorporaciones y los lotes de Buffies recientes.",
+  "lastCheckedAt": "2026-12-17T20:55:00.000Z",
+  "lastCheckStatus": "Radar actualizado hoy: incorporados Rey (#110) y Ruby (#111) con 111/111 fichas en español y mapas de «Hoy» sincronizados en directo con la rotación oficial de Supercell.",
   "trending": {
     "rising": [
+      {
+        "brawler": "Ruby",
+        "metric": "69,2 % de victorias · #1 del meta",
+        "reason": "Lidera la clasificación global gracias a su doble impacto en ocho, la inmovilización de su Súper y su sinergia Pareja Poderosa con Rey."
+      },
+      {
+        "brawler": "Rey",
+        "metric": "68,0 % de victorias · #2 del meta",
+        "reason": "Domina mapas abiertos revelando y marcando rivales desde lejos mientras cura a Ruby y remata con Posición Ganadora."
+      },
       {
         "brawler": "Nori",
         "metric": "Mención destacada pro · Dominio en Atraco",
@@ -14,19 +24,9 @@
         "reason": "Su Barrera de viento y sus Buffies lo mantienen como la mejor respuesta obligatoria frente a composiciones de tanques y asesinos."
       },
       {
-        "brawler": "Lou",
-        "metric": "Control absoluto en Zona Restringida",
-        "reason": "La cobertura de congelación que aportan sus Buffies asegura el cierre total de zonas y castiga cualquier avance rival."
-      },
-      {
         "brawler": "Cosmo",
         "metric": "Alta presencia en Competitivo",
         "reason": "Su Hipercarga Captura cósmica ofrece dos segundos de inmovilización decisivos para resolver enfrentamientos grupales."
-      },
-      {
-        "brawler": "Bea",
-        "metric": "1 canal(es) pro(s)",
-        "reason": "Fuerte presencia en competitivo esta semana (iKaoss (ES))."
       }
     ],
     "falling": [
@@ -48,6 +48,27 @@
     ]
   },
   "updates": [
+    {
+      "id": "2026-12-17-v1",
+      "category": "new_brawler",
+      "date": "17 de diciembre de 2026",
+      "title": "Rey (#110), Ruby (#111) y Mapas en Directo · 111/111 brawlers",
+      "summary": "Incorporación completa de los dos nuevos brawlers de diciembre (Rey y Ruby con su sinergia Pareja Poderosa), conexión directa con los eventos oficiales de Supercell en la pestaña «Hoy» y cobertura 100 % verificada de los 111 brawlers.",
+      "changes": [
+        {
+          "brawler": "Ruby",
+          "changeType": "new_brawler",
+          "detail": "Nueva Destructora Mítica en Tier S · Preparar la Baraja + Doble o Nada · Hipercarga Con Todo",
+          "reason": "Encabeza el meta actual con un 69,2 % de victorias gracias a su enorme daño porcentual contra tanques y al control en área de su Súper."
+        },
+        {
+          "brawler": "Rey",
+          "changeType": "new_brawler",
+          "detail": "Nuevo Tiro de élite Mítico en Tier S · Gambito de Dama + Al Paso · Hipercarga Posición Ganadora",
+          "reason": "Segundo mejor brawler del meta (68,0 % de victorias); marca rivales incluso en arbustos y potencia cualquier composición junto a Ruby."
+        }
+      ]
+    },
     {
       "id": "2026-12-12-v1",
       "category": "patch",

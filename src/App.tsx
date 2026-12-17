@@ -37,6 +37,7 @@ export default function App() {
   const {
     garage,
     account,
+    lastTag,
     getEntry,
     toggleField,
     setLevel11,
@@ -85,12 +86,12 @@ export default function App() {
 
   const handleRefreshEvents = useCallback(async () => {
     try {
-      const nextEvents = await refreshLiveEventsOnly();
+      const nextEvents = await refreshLiveEventsOnly(maps);
       setEvents(nextEvents);
     } catch {
       // Keep current rotation if refresh fails transiently
     }
-  }, []);
+  }, [maps]);
 
   const enrichedBrawlers = useMemo<EnrichedBrawler[]>(() => {
     return apiBrawlers
@@ -141,10 +142,10 @@ export default function App() {
           <Loader2 className="h-9 w-9 animate-spin text-[#F5B800]" />
           <div>
             <p className="text-sm font-bold text-white">
-              Sincronizando con Brawlify API...
+              Sincronizando datos en directo...
             </p>
             <p className="mt-0.5 text-xs text-slate-400">
-              Cargando brawlers HD, gadgets, estelares y mapas activos.
+              Cargando brawlers, gadgets, estelares y mapas oficiales activos.
             </p>
           </div>
         </div>
@@ -202,6 +203,7 @@ export default function App() {
               apiBrawlers={apiBrawlers}
               garage={garage}
               account={account}
+              lastTag={lastTag}
               stats={stats}
               onToggleGarage={toggleField}
               onSetLevel11={setLevel11}

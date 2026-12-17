@@ -19,6 +19,8 @@ export interface ActiveRotationResult {
   slots: ApiEventSlot[];
   upcoming: ApiEventSlot[];
   isFallbackRotation: boolean;
+  source: 'supercell' | 'brawlify' | 'fallback';
+  fetchedAt?: string;
 }
 
 const ROTATION_MODES = [
@@ -100,6 +102,8 @@ export function buildActiveRotation(
       slots: events.active,
       upcoming: events.upcoming ?? [],
       isFallbackRotation: false,
+      source: events.source ?? 'brawlify',
+      fetchedAt: events.fetchedAt,
     };
   }
 
@@ -133,11 +137,16 @@ export function buildActiveRotation(
     slots,
     upcoming: [],
     isFallbackRotation: true,
+    source: 'fallback',
   };
 }
 
 export function formatCountdown(endTimeIso: string, nowMs: number): string {
-  const diffMs = Math.max(0, new Date(endTimeIso).getTime() - nowMs);
+  const targetMs = new Date(endTimeIso).getTime();
+  if (!Number.isFinite(targetMs)) {
+    return '--:--:--';
+  }
+  const diffMs = Math.max(0, targetMs - nowMs);
   const totalSeconds = Math.floor(diffMs / 1000);
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);

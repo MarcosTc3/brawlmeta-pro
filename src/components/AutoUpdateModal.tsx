@@ -8,6 +8,7 @@ import type {
   EnrichedBrawler,
 } from '../types/brawl';
 import { slugifyBrawler } from '../utils/brawlerMatch';
+import { BrawlerAvatar } from './BrawlerAvatar';
 
 export const AUTO_UPDATE_CATEGORY_META: Record<
   AutoUpdateCategory,
@@ -186,10 +187,13 @@ export function AutoUpdateModal({
                   className="flex w-full items-start gap-2.5 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3 text-left transition hover:border-[#F5B800]/60 active:scale-[0.99] disabled:cursor-default"
                 >
                   {matched ? (
-                    <img
-                      src={matched.api.imageUrl2 || matched.api.imageUrl}
-                      alt={item.brawler}
-                      className="h-11 w-11 shrink-0 rounded-xl border border-[#1F2D45] bg-[#080C14] p-1 object-contain"
+                    <BrawlerAvatar
+                      name={item.brawler}
+                      imageUrl={matched.api.imageUrl}
+                      imageUrl2={matched.api.imageUrl2}
+                      rarityColor={matched.api.rarity?.color}
+                      className="h-11 w-11 border border-[#1F2D45] bg-[#080C14] p-1"
+                      roundedClassName="rounded-xl"
                     />
                   ) : (
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#1F2D45] bg-[#162033] font-display text-sm font-extrabold text-[#FFD43B]">

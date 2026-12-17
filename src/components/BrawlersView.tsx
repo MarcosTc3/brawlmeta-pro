@@ -9,6 +9,7 @@ import {
   translateClass,
   translateRarity,
 } from '../utils/brawlerMatch';
+import { BrawlerAvatar } from './BrawlerAvatar';
 
 interface BrawlersViewProps {
   brawlers: EnrichedBrawler[];
@@ -79,7 +80,7 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
             BRAWLERS Y CONFIGURACIONES
           </h1>
           <p className="text-xs text-slate-400">
-            {analyzedCount} con análisis meta completo · {brawlers.length} en vivo desde Brawlify
+            {analyzedCount} con análisis meta completo · {brawlers.length} brawlers sincronizados en vivo
           </p>
         </div>
         {hasActiveFilter && (
@@ -242,12 +243,13 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
                     background: `radial-gradient(circle at 50% 35%, ${rarityColor}26, #0B111D 78%)`,
                   }}
                 >
-                  <img
-                    src={api.imageUrl2 || api.imageUrl}
-                    alt={api.name}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="h-24 w-24 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
+                  <BrawlerAvatar
+                    name={api.name}
+                    imageUrl={api.imageUrl}
+                    imageUrl2={api.imageUrl2}
+                    rarityColor={rarityColor}
+                    className="h-24 w-24 drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
+                    roundedClassName="rounded-2xl"
                   />
 
                   {/* Top-left Tier or Pending Badge */}

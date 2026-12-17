@@ -7,6 +7,7 @@ import {
   TIER_STYLES,
   translateClass,
 } from '../utils/brawlerMatch';
+import { BrawlerAvatar } from './BrawlerAvatar';
 
 interface TierListViewProps {
   brawlers: EnrichedBrawler[];
@@ -168,11 +169,13 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
                       {b.meta?.hasBuffies && (
                         <Sparkles className="absolute left-1.5 top-1.5 h-3 w-3 text-[#38BDF8]" />
                       )}
-                      <img
-                        src={b.api.imageUrl2 || b.api.imageUrl}
-                        alt={b.api.name}
-                        loading="lazy"
-                        className="h-12 w-12 object-contain"
+                      <BrawlerAvatar
+                        name={b.api.name}
+                        imageUrl={b.api.imageUrl}
+                        imageUrl2={b.api.imageUrl2}
+                        rarityColor={b.api.rarity?.color}
+                        className="h-12 w-12"
+                        roundedClassName="rounded-lg"
                       />
                       <span className="mt-1 w-full truncate text-[11px] font-bold text-white">
                         {b.api.name}
@@ -228,11 +231,13 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
                   {b.garage.level11 && (
                     <Crown className="absolute right-1.5 top-1.5 h-3 w-3 text-[#FFD43B]" />
                   )}
-                  <img
-                    src={b.api.imageUrl2 || b.api.imageUrl}
-                    alt={b.api.name}
-                    loading="lazy"
-                    className="h-10 w-10 object-contain opacity-90"
+                  <BrawlerAvatar
+                    name={b.api.name}
+                    imageUrl={b.api.imageUrl}
+                    imageUrl2={b.api.imageUrl2}
+                    rarityColor={b.api.rarity?.color}
+                    className="h-10 w-10 opacity-90"
+                    roundedClassName="rounded-lg"
                   />
                   <span className="mt-1 w-full truncate text-[10px] font-bold text-slate-200">
                     {b.api.name}

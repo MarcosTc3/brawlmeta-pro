@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
+import { useState } from 'react';
 import {
   Award,
   Clock,
   Crown,
   Flame,
+  RefreshCw,
   Shield,
   Swords,
   Users,
@@ -38,6 +40,42 @@ export function LayoutShell({
   children,
 }: LayoutShellProps) {
   const radarTime = formatRelativeRadarTime(lastCheckedAt);
+  const [reloading, setReloading] = useState(false);
+
+  const handleForceCleanReload = async () => {
+    setReloading(true);
+    try {
+      try {
+        for (const key of Object.keys(sessionStorage)) {
+          if (key.startsWith('brawlmeta_cache_')) {
+            sessionStorage.removeItem(key);
+          }
+        }
+      } catch {
+        // Ignorar errores de almacenamiento
+      }
+
+      if ('caches' in window) {
+        try {
+          const cacheKeys = await window.caches.keys();
+          await Promise.all(cacheKeys.map((k) => window.caches.delete(k)));
+        } catch {
+          // Ignorar errores de Cache Storage
+        }
+      }
+
+      if ('serviceWorker' in navigator) {
+        try {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((reg) => reg.update().catch(() => undefined)));
+        } catch {
+          // Ignorar errores del Service Worker
+        }
+      }
+    } finally {
+      window.location.reload();
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#080C14] text-slate-100 flex flex-col">
@@ -116,16 +154,29 @@ export function LayoutShell({
             })}
           </nav>
 
-          {/* Garage Quick Counter */}
-          <button
-            type="button"
-            onClick={() => onSelectTab('garage')}
-            className="flex items-center gap-1.5 rounded-xl border border-[#F5B800]/35 bg-[#F5B800]/10 px-2.5 py-1.5 text-xs font-bold text-[#FFD43B] transition hover:bg-[#F5B800]/20 active:scale-95"
-            title="Ir a Mi Garaje"
-          >
-            <Crown className="h-3.5 w-3.5 shrink-0" />
-            <span>{maxedCount} al 11</span>
-          </button>
+          {/* Header Actions: Clean Reload + Garage Quick Counter */}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => void handleForceCleanReload()}
+              disabled={reloading}
+              aria-label="Forzar recarga limpia"
+              title="Forzar recarga limpia sin caché"
+              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#1F2D45] bg-[#0F1624] text-slate-300 transition hover:border-[#1FA8FF] hover:text-white active:scale-95 disabled:opacity-60"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${reloading ? 'animate-spin text-[#1FA8FF]' : ''}`} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onSelectTab('garage')}
+              className="flex items-center gap-1.5 rounded-xl border border-[#F5B800]/35 bg-[#F5B800]/10 px-2.5 py-1.5 text-xs font-bold text-[#FFD43B] transition hover:bg-[#F5B800]/20 active:scale-95"
+              title="Ir a Mi Garaje"
+            >
+              <Crown className="h-3.5 w-3.5 shrink-0" />
+              <span>{maxedCount} al 11</span>
+            </button>
+          </div>
         </div>
       </header>
 

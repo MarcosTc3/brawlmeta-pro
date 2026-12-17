@@ -211,11 +211,127 @@ export async function fetchBrawlifyContext(userAgent = 'BrawlMetaPro-Validator/1
     brawlerById,
     brawlerNames,
     brawlerNameByNorm,
+    aheadOfApiSlugs: new Set(),
     maps,
     enabledMaps,
     enabledMapByNorm,
     mapsByMode,
   };
+}
+
+function formatOfficialDisplayName(rawName) {
+  const clean = String(rawName ?? '').trim();
+  if (!clean) return '';
+  return clean
+    .toLowerCase()
+    .replace(/(^|[\s\-./&])([a-záéíóúüñ0-9])/g, (_, sep, ch) => `${sep}${ch.toUpperCase()}`)
+    .replace(/\bMr\.\s*p\b/gi, 'Mr. P')
+    .replace(/\bL\s*&\s*L\b/gi, 'Larry & Lawrie')
+    .replace(/\bR-T\b/gi, 'R-T')
+    .replace(/\b8-Bit\b/gi, '8-Bit');
+}
+
+function slugToDisplayName(slug) {
+  return String(slug ?? '')
+    .split('-')
+    .filter(Boolean)
+    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
+    .join(' ');
+}
+
+export function mergeSupercellBrawlersIntoContext(ctx, officialBrawlers = [], currentMeta = {}) {
+  if (!ctx || !Array.isArray(officialBrawlers) || officialBrawlers.length === 0) {
+    return { addedFromSupercell: [], updatedAbilitiesFromSupercell: [] };
+  }
+
+  const addedFromSupercell = [];
+  const updatedAbilitiesFromSupercell = [];
+
+  for (const sc of officialBrawlers) {
+    if (!sc?.name) continue;
+    if (sc.name.trim().toLowerCase().includes('buzz lightyear')) continue;
+    const slug = slugifyBrawler(sc.name);
+    const metaEntry = currentMeta?.[slug];
+    const existing = ctx.brawlerById.get(Number(sc.id)) ?? ctx.brawlerBySlug.get(slug);
+
+    if (existing) {
+      let addedAbility = false;
+      existing.starPowers = Array.isArray(existing.starPowers) ? [...existing.starPowers] : [];
+      existing.gadgets = Array.isArray(existing.gadgets) ? [...existing.gadgets] : [];
+      for (const sp of sc.starPowers ?? []) {
+        const spNorm = normalizeKey(sp.name);
+        if (!existing.starPowers.some((e) => e.id === sp.id || normalizeKey(e.name) === spNorm)) {
+          existing.starPowers.push({ id: sp.id, name: formatOfficialDisplayName(sp.name) });
+          addedAbility = true;
+        }
+      }
+      for (const gd of sc.gadgets ?? []) {
+        const gdNorm = normalizeKey(gd.name);
+        if (!existing.gadgets.some((e) => e.id === gd.id || normalizeKey(e.name) === gdNorm)) {
+          existing.gadgets.push({ id: gd.id, name: formatOfficialDisplayName(gd.name) });
+          addedAbility = true;
+        }
+      }
+      if (addedAbility) {
+        updatedAbilitiesFromSupercell.push(existing.name);
+      }
+      continue;
+    }
+
+    const displayName = metaEntry?.displayName?.trim() || formatOfficialDisplayName(sc.name);
+    const rarityName = metaEntry?.rarity?.trim() || 'Mythic';
+    const className = metaEntry?.className?.trim() || 'Damage Dealer';
+    const synth = {
+      id: Number(sc.id),
+      name: displayName,
+      rarity: { name: rarityName },
+      class: { name: className },
+      starPowers: (sc.starPowers ?? []).map((sp) => ({
+        id: Number(sp.id),
+        name: formatOfficialDisplayName(sp.name),
+      })),
+      gadgets: (sc.gadgets ?? []).map((gd) => ({
+        id: Number(gd.id),
+        name: formatOfficialDisplayName(gd.name),
+      })),
+      source: 'supercell',
+    };
+
+    ctx.brawlers.push(synth);
+    ctx.brawlerBySlug.set(slug, synth);
+    if (Number.isFinite(synth.id)) {
+      ctx.brawlerById.set(synth.id, synth);
+    }
+    ctx.brawlerNames.add(displayName);
+    ctx.brawlerNameByNorm.set(normalizeKey(displayName), displayName);
+    ctx.brawlerNameByNorm.set(normalizeKey(sc.name), displayName);
+    addedFromSupercell.push(displayName);
+  }
+
+  return { addedFromSupercell, updatedAbilitiesFromSupercell };
+}
+
+export function enrichContextWithMetaBrawlers(ctx, meta = {}) {
+  if (!ctx || !meta || typeof meta !== 'object') return [];
+  ctx.aheadOfApiSlugs ??= new Set();
+  const aheadList = [];
+
+  for (const [slug, entry] of Object.entries(meta)) {
+    if (!entry || typeof entry !== 'object') continue;
+    if (ctx.brawlerBySlug.has(slug)) continue;
+    const displayName =
+      typeof entry.displayName === 'string' && entry.displayName.trim()
+        ? entry.displayName.trim()
+        : slugToDisplayName(slug);
+
+    ctx.aheadOfApiSlugs.add(slug);
+    ctx.brawlerNames.add(displayName);
+    ctx.brawlerNameByNorm.set(normalizeKey(displayName), displayName);
+    ctx.brawlerNameByNorm.set(normalizeKey(slug), displayName);
+    aheadList.push({ slug, name: displayName });
+  }
+
+  return aheadList;
 }
 
 export function extractValidGears(matchSource) {
@@ -434,7 +550,32 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
       ? cleanText(previousEntry.buildAlt.gearsSituationalReason)
       : undefined;
 
+  const cleanDisplayName = isNonEmptyString(entry.displayName)
+    ? cleanText(entry.displayName)
+    : isNonEmptyString(previousEntry?.displayName)
+      ? cleanText(previousEntry.displayName)
+      : undefined;
+  const cleanRarity = isNonEmptyString(entry.rarity)
+    ? cleanText(entry.rarity)
+    : isNonEmptyString(previousEntry?.rarity)
+      ? cleanText(previousEntry.rarity)
+      : undefined;
+  const cleanClassName = isNonEmptyString(entry.className)
+    ? cleanText(entry.className)
+    : isNonEmptyString(previousEntry?.className)
+      ? cleanText(previousEntry.className)
+      : undefined;
+  const cleanOfficialId = Number.isInteger(entry.officialId)
+    ? entry.officialId
+    : Number.isInteger(previousEntry?.officialId)
+      ? previousEntry.officialId
+      : undefined;
+
   return {
+    ...(cleanDisplayName ? { displayName: cleanDisplayName } : {}),
+    ...(cleanRarity ? { rarity: cleanRarity } : {}),
+    ...(cleanClassName ? { className: cleanClassName } : {}),
+    ...(cleanOfficialId !== undefined ? { officialId: cleanOfficialId } : {}),
     tier3v3: typeof entry.tier3v3 === 'string' ? entry.tier3v3.trim().toUpperCase() : entry.tier3v3,
     tierSolo: typeof entry.tierSolo === 'string' ? entry.tierSolo.trim().toUpperCase() : entry.tierSolo,
     metaVerdict: cleanText(entry.metaVerdict),
@@ -500,10 +641,14 @@ export function sanitizeMetaEntry(entry, apiBrawler, ctx, validGears, previousEn
 }
 
 export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, options = {}) {
-  const { requireSpanishNames = false, requireDetailedGears = false } = options ?? {};
+  const {
+    requireSpanishNames = false,
+    requireDetailedGears = false,
+    allowAheadOfApi = false,
+  } = options ?? {};
   const errors = [];
 
-  if (!apiBrawler) {
+  if (!apiBrawler && !allowAheadOfApi) {
     return [`[${slug}] Slug no encontrado en la API de Brawlify`];
   }
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
@@ -680,8 +825,14 @@ export function validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, opti
     errors.push(`[${slug}] difficulty inválido (debe ser entero 1-5): ${entry.difficulty}`);
   }
 
-  const hasApiStarPowers = Array.isArray(apiBrawler.starPowers) && apiBrawler.starPowers.length > 0;
-  const hasApiGadgets = Array.isArray(apiBrawler.gadgets) && apiBrawler.gadgets.length > 0;
+  const hasApiStarPowers =
+    Boolean(apiBrawler) &&
+    Array.isArray(apiBrawler.starPowers) &&
+    apiBrawler.starPowers.length > 0;
+  const hasApiGadgets =
+    Boolean(apiBrawler) &&
+    Array.isArray(apiBrawler.gadgets) &&
+    apiBrawler.gadgets.length > 0;
 
   if (hasApiStarPowers) {
     if (!abilityMatches(apiBrawler.starPowers, entry.build3v3?.starPower)) {
@@ -756,13 +907,17 @@ export function validateMetaDataset(meta, ctx, validGears) {
   if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
     return {
       missingFromMeta: [],
+      aheadOfApi: [],
       rarityStats: {},
       reworkedInApi: [],
       errors: ['metaBuilds.json debe ser un objeto indexado por slug'],
     };
   }
 
+  enrichContextWithMetaBrawlers(ctx, meta);
+
   const missingFromMeta = [];
+  const aheadOfApi = [];
   const rarityStats = {};
   const reworkedInApi = [];
   const errors = [];
@@ -781,7 +936,18 @@ export function validateMetaDataset(meta, ctx, validGears) {
 
   for (const [slug, entry] of Object.entries(meta)) {
     const apiBrawler = ctx.brawlerBySlug.get(slug);
-    const entryErrors = validateMetaEntry(slug, entry, apiBrawler, ctx, validGears);
+    if (!apiBrawler) {
+      aheadOfApi.push({
+        slug,
+        name:
+          typeof entry?.displayName === 'string' && entry.displayName.trim()
+            ? entry.displayName.trim()
+            : slugToDisplayName(slug),
+      });
+    }
+    const entryErrors = validateMetaEntry(slug, entry, apiBrawler, ctx, validGears, {
+      allowAheadOfApi: !apiBrawler,
+    });
     if (entryErrors.length > 0) {
       errors.push(...entryErrors);
     }
@@ -805,6 +971,7 @@ export function validateMetaDataset(meta, ctx, validGears) {
 
   return {
     missingFromMeta,
+    aheadOfApi,
     rarityStats,
     reworkedInApi,
     errors,

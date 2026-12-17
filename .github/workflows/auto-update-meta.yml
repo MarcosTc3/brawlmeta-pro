@@ -2,8 +2,8 @@ name: Radar Diario del Meta de Brawl Stars
 
 on:
   schedule:
-    # Todos los días a las 07:00 UTC
-    - cron: '0 7 * * *'
+    # Todos los días a las 05:37 UTC (minuto impar fuera de hora punta para reducir retrasos)
+    - cron: '37 5 * * *'
   workflow_dispatch:
     inputs:
       model:
@@ -36,14 +36,14 @@ jobs:
 
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Configurar Node.js 22
-        uses: actions/setup-node@v4
+      - name: Configurar Node.js 24
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'npm'
 
       - name: Instalar dependencias
@@ -64,6 +64,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ inputs.model || vars.GEMINI_MODEL || '' }}
           ENABLE_SEARCH_GROUNDING: ${{ inputs.enable_search_grounding || vars.ENABLE_SEARCH_GROUNDING || 'false' }}
+          BRAWL_STARS_API_TOKEN: ${{ secrets.BRAWL_STARS_API_TOKEN }}
+          BRAWL_STARS_API_URL: ${{ secrets.BRAWL_STARS_API_URL }}
           INPUT_DRY_RUN: ${{ inputs.dry_run || 'false' }}
         run: |
           if [ "${INPUT_DRY_RUN}" = "true" ]; then
@@ -72,7 +74,10 @@ jobs:
             node scripts/auto-update-meta.mjs
           fi
 
-      - name: Verificar integridad 100% con Brawlify API
+      - name: Verificar integridad 100% con API oficial y Brawlify
+        env:
+          BRAWL_STARS_API_TOKEN: ${{ secrets.BRAWL_STARS_API_TOKEN }}
+          BRAWL_STARS_API_URL: ${{ secrets.BRAWL_STARS_API_URL }}
         run: npm run verify:meta
 
       - name: Verificar compilación de producción (TSC + Vite)

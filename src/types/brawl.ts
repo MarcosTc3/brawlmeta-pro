@@ -105,6 +105,46 @@ export interface ApiEventSlot {
 export interface ApiEventsResponse {
   active: ApiEventSlot[];
   upcoming: ApiEventSlot[];
+  source?: 'supercell' | 'brawlify' | 'fallback';
+  fetchedAt?: string;
+}
+
+export interface SupercellEventRotationItem {
+  slotId: number;
+  startTime: string;
+  endTime: string;
+  event: {
+    id: number;
+    mode: string;
+    rawMode?: string;
+    map: string;
+    modifiers?: unknown[];
+  };
+}
+
+export interface SupercellEventsApiResponse {
+  ok: boolean;
+  source?: 'supercell';
+  fetchedAt?: string;
+  events?: SupercellEventRotationItem[];
+  code?: string;
+  error?: string;
+}
+
+export interface SupercellBrawlerItem {
+  id: number;
+  name: string;
+  starPowers?: { id: number; name: string }[];
+  gadgets?: { id: number; name: string }[];
+}
+
+export interface SupercellBrawlersApiResponse {
+  ok: boolean;
+  source?: 'supercell';
+  fetchedAt?: string;
+  brawlers?: SupercellBrawlerItem[];
+  code?: string;
+  error?: string;
 }
 
 export interface Build3v3 {
@@ -134,6 +174,10 @@ export interface BuildAlt {
 }
 
 export interface MetaBuildEntry {
+  displayName?: string;
+  rarity?: string;
+  className?: string;
+  officialId?: number;
   tier3v3: TierGrade;
   tierSolo: TierGrade;
   metaVerdict: string;
