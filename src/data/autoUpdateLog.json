@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-16T17:44:51.909Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni oscilaciones numéricas en Brawlify API; el meta se mantiene firme con alta presencia competitiva de Spike, Cosmo y Gale en el tramo final de temporada.",
+  "lastCheckedAt": "2026-12-17T13:56:11.895Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni ajustes de emergencia tras el 12 de diciembre; el meta 3v3 se mantiene estable con dominio claro de las nuevas incorporaciones y los lotes de Buffies recientes.",
   "trending": {
     "rising": [
       {
-        "brawler": "Spike",
-        "metric": "2 canales pro · Alta prioridad",
-        "reason": "Destacado por analistas profesionales como una de las opciones más fiables por su daño expansivo y control frente a tanques."
-      },
-      {
-        "brawler": "Cosmo",
-        "metric": "1 canal pro · Consenso competitivo",
-        "reason": "Mantiene una posición privilegiada gracias a la inmovilización de su Hipercarga y su mayor reserva de salud."
+        "brawler": "Nori",
+        "metric": "Mención destacada pro · Dominio en Atraco",
+        "reason": "Prioridad competitiva máxima en Atraco gracias a su capacidad de infligir un castigo masivo a la caja fuerte desde posiciones seguras."
       },
       {
         "brawler": "Gale",
-        "metric": "Consolidado tras rediseño",
-        "reason": "Se mantiene como la mejor respuesta obligatoria frente a composiciones de asalto rápido en Balón Brawl."
+        "metric": "Referencia defensiva en Balón Brawl",
+        "reason": "Su Barrera de viento y sus Buffies lo mantienen como la mejor respuesta obligatoria frente a composiciones de tanques y asesinos."
       },
       {
         "brawler": "Lou",
-        "metric": "Referente de control",
-        "reason": "Lidera las elecciones en Zona Restringida por su capacidad de congelar objetivos y asegurar zonas clave."
+        "metric": "Control absoluto en Zona Restringida",
+        "reason": "La cobertura de congelación que aportan sus Buffies asegura el cierre total de zonas y castiga cualquier avance rival."
+      },
+      {
+        "brawler": "Cosmo",
+        "metric": "Alta presencia en Competitivo",
+        "reason": "Su Hipercarga Captura cósmica ofrece dos segundos de inmovilización decisivos para resolver enfrentamientos grupales."
       },
       {
         "brawler": "Bea",
-        "metric": "1 canal pro · Uso en mapas abiertos",
-        "reason": "Recupera protagonismo en rangos altos para castigar a distancia y frenar avances pesados sin fallar disparos cargados."
+        "metric": "1 canal(es) pro(s)",
+        "reason": "Fuerte presencia en competitivo esta semana (iKaoss (ES))."
       }
     ],
     "falling": [
       {
-        "brawler": "Vince",
-        "metric": "Impacto tras ajuste a la baja",
-        "reason": "La reducción de orugas en su Súper hipercargado y la pérdida acelerada de salud le restan pegada inmediata."
+        "brawler": "Amber",
+        "metric": "Menor presencia competitiva",
+        "reason": "Acusa la reducción en su daño de ataque básico y la menor recarga de Súper, perdiendo pegada al disputar el carril central."
       },
       {
         "brawler": "Wendy",
-        "metric": "Pérdida de presencia asesina",
-        "reason": "El recorte de daño en su ataque básico limita su eficacia eliminando rivales en Noqueo y Caza Estelar."
+        "metric": "Descenso en Noqueo y Caza estelar",
+        "reason": "El recorte de daño directo en su ataque básico la ha desplazado hacia un papel secundario de apoyo con escudos."
       },
       {
-        "brawler": "Amber",
-        "metric": "Menor ciclo de control",
-        "reason": "La bajada de daño principal y la menor recarga de Súper reducen su capacidad de asfixiar rivales continuamente."
+        "brawler": "Vince",
+        "metric": "Menor prioridad de selección",
+        "reason": "El mayor desgaste de sus orugas y la reducción en su cantidad generada durante la Hipercarga han frenado su impacto inmediato."
       }
     ]
   },
