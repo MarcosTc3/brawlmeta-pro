@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-17T20:55:00.000Z",
-  "lastCheckStatus": "Radar actualizado hoy: incorporados Rey (#110) y Ruby (#111) con 111/111 fichas en español y mapas de «Hoy» sincronizados en directo con la rotación oficial de Supercell.",
+  "lastCheckedAt": "2026-12-18T11:36:08.569Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni ajustes de emergencia tras el lanzamiento de ayer; Ruby y Rey ratifican su dominio en el juego competitivo.",
   "trending": {
     "rising": [
       {
         "brawler": "Ruby",
-        "metric": "69,2 % de victorias · #1 del meta",
-        "reason": "Lidera la clasificación global gracias a su doble impacto en ocho, la inmovilización de su Súper y su sinergia Pareja Poderosa con Rey."
+        "metric": "68,8 % victorias · 4 canales pro",
+        "reason": "Líder indiscutible en rendimiento gracias a su Súper de inmovilización en área y el daño porcentual por vida máxima."
       },
       {
         "brawler": "Rey",
-        "metric": "68,0 % de victorias · #2 del meta",
-        "reason": "Domina mapas abiertos revelando y marcando rivales desde lejos mientras cura a Ruby y remata con Posición Ganadora."
+        "metric": "67,4 % victorias · 5 canales pro",
+        "reason": "Tirador de élite de máxima prioridad competitiva por su sinergia Pareja Poderosa y su letal ejecución automática."
       },
       {
-        "brawler": "Nori",
-        "metric": "Mención destacada pro · Dominio en Atraco",
-        "reason": "Prioridad competitiva máxima en Atraco gracias a su capacidad de infligir un castigo masivo a la caja fuerte desde posiciones seguras."
+        "brawler": "Vince",
+        "metric": "65,0 % victorias · 2,2 % uso",
+        "reason": "Mantiene una efectividad altísima en modos de control pese a los recientes recortes en sus orugas hipercargadas."
       },
       {
-        "brawler": "Gale",
-        "metric": "Referencia defensiva en Balón Brawl",
-        "reason": "Su Barrera de viento y sus Buffies lo mantienen como la mejor respuesta obligatoria frente a composiciones de tanques y asesinos."
+        "brawler": "Amber",
+        "metric": "60,2 % victorias · 7,6 % uso",
+        "reason": "Gran presencia en composiciones de control de mapa, castigando con facilidad a los tiradores tradicionales."
       },
       {
-        "brawler": "Cosmo",
-        "metric": "Alta presencia en Competitivo",
-        "reason": "Su Hipercarga Captura cósmica ofrece dos segundos de inmovilización decisivos para resolver enfrentamientos grupales."
+        "brawler": "Bea",
+        "metric": "1 canal(es) pro(s)",
+        "reason": "Fuerte presencia en competitivo esta semana (iKaoss (ES))."
       }
     ],
     "falling": [
       {
-        "brawler": "Amber",
-        "metric": "Menor presencia competitiva",
-        "reason": "Acusa la reducción en su daño de ataque básico y la menor recarga de Súper, perdiendo pegada al disputar el carril central."
+        "brawler": "Edgar",
+        "metric": "42,5 % victorias · 25,7 % uso",
+        "reason": "Uso desmesurado en partidas clasificatorias con un castigo severo ante la presencia masiva de Gale y Lou."
       },
       {
-        "brawler": "Wendy",
-        "metric": "Descenso en Noqueo y Caza estelar",
-        "reason": "El recorte de daño directo en su ataque básico la ha desplazado hacia un papel secundario de apoyo con escudos."
+        "brawler": "Piper",
+        "metric": "42,7 % victorias · 22,7 % uso",
+        "reason": "Sufre mucho para mantener la distancia frente a la velocidad de proyectil de Rey y el control de Cosmo."
       },
       {
-        "brawler": "Vince",
-        "metric": "Menor prioridad de selección",
-        "reason": "El mayor desgaste de sus orugas y la reducción en su cantidad generada durante la Hipercarga han frenado su impacto inmediato."
+        "brawler": "Colt",
+        "metric": "43,2 % victorias · 20,4 % uso",
+        "reason": "Incapaz de sostener intercambios de daño frente a las barreras defensivas y el asedio constante de los nuevos personajes."
       }
     ]
   },
