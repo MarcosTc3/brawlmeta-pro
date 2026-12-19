@@ -1,27 +1,27 @@
 {
-  "lastCheckedAt": "2026-12-18T11:36:08.569Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni ajustes de emergencia tras el lanzamiento de ayer; Ruby y Rey ratifican su dominio en el juego competitivo.",
+  "lastCheckedAt": "2026-12-19T10:58:52.567Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni cambios de balance tras la actualización del 17 de diciembre, con Ruby y Rey consolidando su dominio absoluto en el juego competitivo.",
   "trending": {
     "rising": [
       {
         "brawler": "Ruby",
-        "metric": "68,8 % victorias · 4 canales pro",
-        "reason": "Líder indiscutible en rendimiento gracias a su Súper de inmovilización en área y el daño porcentual por vida máxima."
+        "metric": "68,1 % victorias · 4 canales pro",
+        "reason": "Se consolida como la destructora más determinante del juego gracias al área de inmovilización de su Súper y su daño porcentual por salud máxima."
       },
       {
         "brawler": "Rey",
-        "metric": "67,4 % victorias · 5 canales pro",
-        "reason": "Tirador de élite de máxima prioridad competitiva por su sinergia Pareja Poderosa y su letal ejecución automática."
+        "metric": "66,6 % victorias · 5 canales pro",
+        "reason": "Lidera las menciones de los profesionales por su capacidad de revelar rivales en arbustos y asegurar bajas a distancia con Posición Ganadora."
       },
       {
         "brawler": "Vince",
         "metric": "65,0 % victorias · 2,2 % uso",
-        "reason": "Mantiene una efectividad altísima en modos de control pese a los recientes recortes en sus orugas hipercargadas."
+        "reason": "Mantiene un rendimiento excelente en modos de control pese a los ajustes previos a la salud de sus orugas hipercargadas."
       },
       {
         "brawler": "Amber",
-        "metric": "60,2 % victorias · 7,6 % uso",
-        "reason": "Gran presencia en composiciones de control de mapa, castigando con facilidad a los tiradores tradicionales."
+        "metric": "60,2 % victorias · 7,5 % uso",
+        "reason": "Conserva una presencia masiva y gran regularidad para castigar composiciones de tanques gracias a su control de mapa continuo."
       },
       {
         "brawler": "Bea",
@@ -33,17 +33,17 @@
       {
         "brawler": "Edgar",
         "metric": "42,5 % victorias · 25,7 % uso",
-        "reason": "Uso desmesurado en partidas clasificatorias con un castigo severo ante la presencia masiva de Gale y Lou."
+        "reason": "Su altísima popularidad en partidas casuales choca frontalmente con la abundancia de respuestas defensivas como Gale y Lou en el meta."
       },
       {
         "brawler": "Piper",
         "metric": "42,7 % victorias · 22,7 % uso",
-        "reason": "Sufre mucho para mantener la distancia frente a la velocidad de proyectil de Rey y el control de Cosmo."
+        "reason": "Sufre mucho para mantener distancias frente a la presión combinada y la revelación continua que imponen Ruby y Rey."
       },
       {
         "brawler": "Colt",
-        "metric": "43,2 % victorias · 20,4 % uso",
-        "reason": "Incapaz de sostener intercambios de daño frente a las barreras defensivas y el asedio constante de los nuevos personajes."
+        "metric": "43,3 % victorias · 20,4 % uso",
+        "reason": "Su baja consistencia para asegurar impactos frente a la movilidad y ralentizaciones actuales lastra notablemente su porcentaje de victorias."
       }
     ]
   },
