@@ -78,7 +78,7 @@ export function LayoutShell({
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#080C14] text-slate-100 flex flex-col">
+    <div className="min-h-dvh overflow-x-clip bg-[#080C14] text-slate-100 flex flex-col">
       {/* Top App Header */}
       <header className="sticky top-0 z-30 border-b border-[#1F2D45] bg-[#080C14]/95 backdrop-blur-md pt-safe">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6">

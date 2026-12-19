@@ -173,7 +173,7 @@ export function DraftView({
 
       {/* Mode Tabs */}
       <div className="relative -mx-3.5 sm:mx-0">
-        <div className="flex gap-1.5 overflow-x-auto scroll-smooth px-3.5 pr-10 pb-1 scrollbar-none sm:px-0 sm:pr-0">
+        <div className="flex gap-1.5 overflow-x-auto scroll-smooth px-3.5 pr-10 pb-1 scrollbar-none [touch-action:pan-x_pan-y] sm:px-0 sm:pr-0">
           {RANKED_MODES.map((m) => (
             <button
               key={m}

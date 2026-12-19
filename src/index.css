@@ -16,8 +16,6 @@
     background-color: #080c14;
     color: #f1f5f9;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    overscroll-behavior-y: contain;
-    overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
 }
