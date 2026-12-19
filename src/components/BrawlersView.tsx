@@ -75,11 +75,11 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
     <section className="space-y-3.5 animate-fade-in">
       {/* Intro Heading + Summary */}
       <div className="flex items-end justify-between gap-2">
-        <div>
+        <div className="min-w-0">
           <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
             BRAWLERS Y CONFIGURACIONES
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="break-words text-xs text-slate-400">
             {analyzedCount} con análisis meta completo · {brawlers.length} brawlers sincronizados en vivo
           </p>
         </div>
@@ -118,57 +118,63 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
       </div>
 
       {/* Tier Chips Row */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-        <button
-          type="button"
-          onClick={() => setTierFilter('ALL')}
-          className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
-            tierFilter === 'ALL'
-              ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14]'
-              : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
-          }`}
-        >
-          Todos ({brawlers.length})
-        </button>
-        {TIER_ORDER.map((t) => {
-          const active = tierFilter === t;
-          return (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTierFilter(active ? 'ALL' : t)}
-              className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
-                active
-                  ? TIER_STYLES[t].badge
-                  : 'border-[#1F2D45] bg-[#0F1624] text-slate-300 hover:border-slate-500'
-              }`}
-            >
-              Tier {t}
-            </button>
-          );
-        })}
-        <button
-          type="button"
-          onClick={() => setTierFilter(tierFilter === 'PENDING' ? 'ALL' : 'PENDING')}
-          className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
-            tierFilter === 'PENDING'
-              ? 'border-[#1FA8FF] bg-[#1FA8FF] text-[#080C14]'
-              : 'border-[#1F2D45] bg-[#0F1624] text-slate-400'
-          }`}
-        >
-          Pendientes
-        </button>
+      <div className="relative -mx-3.5 sm:mx-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto scroll-smooth px-3.5 pr-10 pb-1 scrollbar-none sm:px-0 sm:pr-0">
+          <button
+            type="button"
+            onClick={() => setTierFilter('ALL')}
+            className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+              tierFilter === 'ALL'
+                ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14]'
+                : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
+            }`}
+          >
+            Todos ({brawlers.length})
+          </button>
+          {TIER_ORDER.map((t) => {
+            const active = tierFilter === t;
+            return (
+              <button
+                key={t}
+                type="button"
+                onClick={() => setTierFilter(active ? 'ALL' : t)}
+                className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
+                  active
+                    ? TIER_STYLES[t].badge
+                    : 'border-[#1F2D45] bg-[#0F1624] text-slate-300 hover:border-slate-500'
+                }`}
+              >
+                Tier {t}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setTierFilter(tierFilter === 'PENDING' ? 'ALL' : 'PENDING')}
+            className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+              tierFilter === 'PENDING'
+                ? 'border-[#1FA8FF] bg-[#1FA8FF] text-[#080C14]'
+                : 'border-[#1F2D45] bg-[#0F1624] text-slate-400'
+            }`}
+          >
+            Pendientes
+          </button>
+        </div>
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#080C14] via-[#080C14]/85 to-transparent sm:hidden"
+          aria-hidden="true"
+        />
       </div>
 
       {/* Quick Toggles & Class Filter */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative flex items-center">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        <div className="relative col-span-2 flex items-center sm:col-span-1">
           <Filter className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400" />
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
             aria-label="Filtrar por clase"
-            className="rounded-xl border border-[#1F2D45] bg-[#0F1624] py-2 pl-8 pr-7 text-xs font-semibold text-slate-200 focus:border-[#1FA8FF] focus:outline-none"
+            className="w-full rounded-xl border border-[#1F2D45] bg-[#0F1624] py-2 pl-8 pr-7 text-xs font-semibold text-slate-200 focus:border-[#1FA8FF] focus:outline-none sm:w-auto"
           >
             <option value="ALL">Todas las clases</option>
             {Object.entries(CLASS_ES).map(([eng, es]) => (
@@ -182,27 +188,27 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
         <button
           type="button"
           onClick={() => setOnlyBuffies((v) => !v)}
-          className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-95 ${
+          className={`flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-95 sm:w-auto ${
             onlyBuffies
               ? 'border-[#1FA8FF] bg-[#1FA8FF]/15 text-[#38BDF8]'
               : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
           }`}
         >
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>Con Buffies</span>
+          <Sparkles className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Con Buffies</span>
         </button>
 
         <button
           type="button"
           onClick={() => setOnlyMaxed((v) => !v)}
-          className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-95 ${
+          className={`flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-95 sm:w-auto ${
             onlyMaxed
               ? 'border-[#F5B800] bg-[#F5B800]/15 text-[#FFD43B]'
               : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
           }`}
         >
-          <Crown className="h-3.5 w-3.5" />
-          <span>Solo al Nivel 11</span>
+          <Crown className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Solo al Nivel 11</span>
         </button>
       </div>
 
@@ -238,7 +244,7 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
               >
                 {/* Portrait Header */}
                 <div
-                  className="relative flex h-28 w-full items-center justify-center overflow-hidden px-2 pt-2"
+                  className="relative flex h-24 w-full items-center justify-center overflow-hidden px-2 pt-2 sm:h-28"
                   style={{
                     background: `radial-gradient(circle at 50% 35%, ${rarityColor}26, #0B111D 78%)`,
                   }}
@@ -248,59 +254,69 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
                     imageUrl={api.imageUrl}
                     imageUrl2={api.imageUrl2}
                     rarityColor={rarityColor}
-                    className="h-24 w-24 drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105"
+                    className="h-[74px] w-[74px] drop-shadow-[0_6px_10px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105 sm:h-24 sm:w-24"
                     roundedClassName="rounded-2xl"
                   />
 
                   {/* Top-left Tier or Pending Badge */}
                   {meta && tierStyle ? (
                     <span
-                      className={`absolute left-2 top-2 rounded-lg border px-2 py-0.5 font-display text-sm font-extrabold leading-none shadow-sm ${tierStyle.badge}`}
+                      className={`absolute left-1.5 top-1.5 rounded-md border px-1.5 py-0.5 font-display text-xs font-extrabold leading-none shadow-sm sm:left-2 sm:top-2 sm:rounded-lg sm:px-2 sm:text-sm ${tierStyle.badge}`}
                     >
                       {meta.tier3v3}
                     </span>
                   ) : (
-                    <span className="absolute left-2 top-2 rounded-md border border-slate-600/60 bg-[#080C14]/85 px-1.5 py-0.5 text-[9px] font-bold text-slate-300">
-                      Análisis meta pendiente
+                    <span className="absolute left-1.5 top-1.5 max-w-[75%] truncate rounded-md border border-slate-600/60 bg-[#080C14]/85 px-1.5 py-0.5 text-[9px] font-bold text-slate-300 sm:left-2 sm:top-2">
+                      Pendiente
                     </span>
                   )}
 
                   {/* Top-right Garage / Buffies Icons */}
-                  <div className="absolute right-2 top-2 flex flex-col items-end gap-1">
+                  <div className="absolute right-1.5 top-1.5 flex flex-col items-end gap-0.5 sm:right-2 sm:top-2 sm:gap-1">
                     {garage.level11 && (
                       <span
                         title="Nivel 11 en tu Garaje"
-                        className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#F5B800] text-[#080C14] shadow"
+                        className="flex h-5 w-5 items-center justify-center rounded-md bg-[#F5B800] text-[#080C14] shadow sm:h-6 sm:w-6 sm:rounded-lg"
                       >
-                        <Crown className="h-3.5 w-3.5 stroke-[2.5]" />
+                        <Crown className="h-3 w-3 stroke-[2.5] sm:h-3.5 sm:w-3.5" />
                       </span>
                     )}
                     {meta?.hasBuffies && (
                       <span
                         title="Tiene Buffies en el juego"
-                        className="flex items-center gap-0.5 rounded-md border border-[#1FA8FF]/50 bg-[#080C14]/85 px-1.5 py-0.5 text-[9px] font-extrabold text-[#38BDF8]"
+                        className="flex items-center gap-0.5 rounded border border-[#1FA8FF]/50 bg-[#080C14]/85 px-1 py-0.5 text-[8px] font-extrabold leading-none text-[#38BDF8] sm:rounded-md sm:px-1.5 sm:text-[9px]"
                       >
-                        <Sparkles className="h-2.5 w-2.5" />
+                        <Sparkles className="h-2 w-2 sm:h-2.5 sm:w-2.5" />
                         BF
                       </span>
                     )}
                     {garage.hypercharge && (
                       <span
                         title="Hipercarga desbloqueada"
-                        className="flex h-5 w-5 items-center justify-center rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40"
+                        className="flex h-4 w-4 items-center justify-center rounded border border-amber-400/40 bg-amber-500/20 text-amber-300 sm:h-5 sm:w-5 sm:rounded-md"
                       >
-                        <Zap className="h-3 w-3" />
+                        <Zap className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                       </span>
                     )}
                   </div>
                 </div>
 
                 {/* Card Footer */}
-                <div className="flex flex-1 flex-col justify-between p-2.5">
+                <div className="flex flex-1 flex-col justify-between p-2 sm:p-2.5">
                   <div>
-                    <h2 className="truncate text-sm font-extrabold text-white">
-                      {api.name}
-                    </h2>
+                    <div className="flex items-center justify-between gap-1">
+                      <h2 className="min-w-0 truncate text-sm font-extrabold text-white">
+                        {api.name}
+                      </h2>
+                      {meta && (
+                        <span
+                          title={`Tier en Supervivencia: ${meta.tierSolo}`}
+                          className="shrink-0 rounded-md border border-[#1F2D45] bg-[#162033] px-1.5 py-0.5 text-[9px] font-bold leading-none text-slate-300"
+                        >
+                          Superv. {meta.tierSolo}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-0.5 truncate text-[11px] font-medium text-slate-400">
                       {translateClass(api.class.name)} ·{' '}
                       <span style={{ color: rarityColor }}>
@@ -316,20 +332,15 @@ export function BrawlersView({ brawlers, onSelectBrawler }: BrawlersViewProps) {
                         meta.build3v3.starPowerEs
                       );
                       return (
-                        <div className="mt-2 flex items-end justify-between gap-1.5">
-                          <div className="min-w-0 flex-1 rounded-lg bg-[#162033] px-2 py-1">
-                            <p className="truncate text-[11px] font-bold leading-tight text-slate-100">
-                              {spLabel.primary}
+                        <div className="mt-2 w-full rounded-lg bg-[#162033] px-2 py-1.5">
+                          <p className="line-clamp-2 break-words text-[11px] font-bold leading-snug text-slate-100">
+                            {spLabel.primary}
+                          </p>
+                          {spLabel.englishRef && (
+                            <p className="mt-0.5 hidden truncate text-[9px] font-medium leading-tight text-slate-400 sm:block">
+                              ({spLabel.englishRef})
                             </p>
-                            {spLabel.englishRef && (
-                              <p className="truncate text-[9px] font-medium leading-tight text-slate-400">
-                                ({spLabel.englishRef})
-                              </p>
-                            )}
-                          </div>
-                          <span className="shrink-0 pb-0.5 text-[10px] font-bold text-slate-400">
-                            Superv. {meta.tierSolo}
-                          </span>
+                          )}
                         </div>
                       );
                     })()

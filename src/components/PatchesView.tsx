@@ -117,11 +117,11 @@ export function PatchesView({
     <section className="space-y-5 animate-fade-in">
       {/* Header + Subtle Preview Button */}
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
+        <div className="min-w-0 flex-1">
           <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
             RADAR DEL META Y PARCHES
           </h1>
-          <p className="text-xs text-slate-400">
+          <p className="break-words text-xs text-slate-400">
             Vigilancia diaria de tendencias competitivas, estadísticas de Brawlify, jugadores pro y parches oficiales.
           </p>
         </div>
@@ -129,9 +129,9 @@ export function PatchesView({
         <button
           type="button"
           onClick={onPreviewUpdateModal}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-2.5 py-1.5 text-[11px] font-bold text-slate-300 transition hover:border-[#F5B800] hover:text-white active:scale-95"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-2.5 py-1.5 text-[11px] font-bold text-slate-300 transition hover:border-[#F5B800] hover:text-white active:scale-95"
         >
-          <BellRing className="h-3.5 w-3.5 text-[#F5B800]" />
+          <BellRing className="h-3.5 w-3.5 shrink-0 text-[#F5B800]" />
           <span>Probar aviso de novedades</span>
         </button>
       </div>
@@ -139,13 +139,13 @@ export function PatchesView({
       {/* Live Radar Status Banner */}
       <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-[#0F1624] to-[#1FA8FF]/10 p-3.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <span className="relative flex h-2.5 w-2.5 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
             </span>
-            <Activity className="h-4 w-4 text-emerald-400" />
-            <span className="text-xs font-extrabold text-white sm:text-sm">
+            <Activity className="h-4 w-4 shrink-0 text-emerald-400" />
+            <span className="break-words text-xs font-extrabold text-white sm:text-sm">
               Radar diario: revisado {radarTime.relative}
             </span>
           </div>
@@ -154,7 +154,7 @@ export function PatchesView({
           </span>
         </div>
         {lastCheckStatus && (
-          <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+          <p className="mt-1.5 break-words text-[11px] leading-relaxed text-slate-300">
             {lastCheckStatus}
           </p>
         )}
@@ -165,7 +165,7 @@ export function PatchesView({
         <div className="rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5 sm:p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#F5B800]" />
+              <Sparkles className="h-4 w-4 shrink-0 text-[#F5B800]" />
               <h2 className="text-xs font-extrabold uppercase tracking-wider text-white sm:text-sm">
                 Tendencias del Meta Ahora
               </h2>
@@ -177,9 +177,9 @@ export function PatchesView({
 
           <div className="grid gap-3 md:grid-cols-2">
             {/* Rising */}
-            <div className="space-y-2 rounded-xl border border-emerald-500/25 bg-[#080C14]/70 p-2.5 sm:p-3">
+            <div className="min-w-0 space-y-2 rounded-xl border border-emerald-500/25 bg-[#080C14]/70 p-2.5 sm:p-3">
               <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
-                <TrendingUp className="h-4 w-4" />
+                <TrendingUp className="h-4 w-4 shrink-0" />
                 <span>En subida 📈 ({trending?.rising?.length ?? 0})</span>
               </div>
               <div className="space-y-2">
@@ -212,15 +212,15 @@ export function PatchesView({
                         <div className="flex flex-wrap items-center justify-between gap-1">
                           <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-white">
                             {item.brawler}
-                            {match && <ChevronRight className="h-3 w-3 text-slate-400" />}
+                            {match && <ChevronRight className="h-3 w-3 shrink-0 text-slate-400" />}
                           </span>
                           {item.metric && (
-                            <span className="rounded border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300">
+                            <span className="break-words rounded border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-300">
                               {item.metric}
                             </span>
                           )}
                         </div>
-                        <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                        <p className="mt-1 break-words text-[11px] leading-snug text-slate-300">
                           {item.reason}
                         </p>
                       </div>
@@ -231,13 +231,13 @@ export function PatchesView({
             </div>
 
             {/* Falling */}
-            <div className="space-y-2 rounded-xl border border-rose-500/25 bg-[#080C14]/70 p-2.5 sm:p-3">
+            <div className="min-w-0 space-y-2 rounded-xl border border-rose-500/25 bg-[#080C14]/70 p-2.5 sm:p-3">
               <div className="flex items-center gap-1.5 text-xs font-extrabold text-rose-300">
-                <TrendingDown className="h-4 w-4" />
+                <TrendingDown className="h-4 w-4 shrink-0" />
                 <span>En bajada 📉 ({trending?.falling?.length ?? 0})</span>
               </div>
               {(trending?.falling?.length ?? 0) === 0 ? (
-                <p className="rounded-xl border border-[#1F2D45] bg-[#162033]/40 p-3 text-xs text-slate-400">
+                <p className="break-words rounded-xl border border-[#1F2D45] bg-[#162033]/40 p-3 text-xs text-slate-400">
                   Sin caídas pronunciadas detectadas en la revisión de hoy.
                 </p>
               ) : (
@@ -271,15 +271,15 @@ export function PatchesView({
                           <div className="flex flex-wrap items-center justify-between gap-1">
                             <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-white">
                               {item.brawler}
-                              {match && <ChevronRight className="h-3 w-3 text-slate-400" />}
+                              {match && <ChevronRight className="h-3 w-3 shrink-0 text-slate-400" />}
                             </span>
                             {item.metric && (
-                              <span className="rounded border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-300">
+                              <span className="break-words rounded border border-rose-500/40 bg-rose-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-rose-300">
                                 {item.metric}
                               </span>
                             )}
                           </div>
-                          <p className="mt-1 text-[11px] leading-snug text-slate-300">
+                          <p className="mt-1 break-words text-[11px] leading-snug text-slate-300">
                             {item.reason}
                           </p>
                         </div>
@@ -296,9 +296,9 @@ export function PatchesView({
       {/* Historial de Auto-Actualizaciones (Collapsible by date) */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Bot className="h-4 w-4 text-[#1FA8FF]" />
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#38BDF8]">
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <Bot className="h-4 w-4 shrink-0 text-[#1FA8FF]" />
+            <h2 className="break-words text-xs font-extrabold uppercase tracking-wider text-[#38BDF8]">
               Historial de Auto-Actualizaciones ({updates.length})
             </h2>
             {hasUnreadUpdates && (
@@ -313,7 +313,7 @@ export function PatchesView({
             <button
               type="button"
               onClick={onMarkUpdatesSeen}
-              className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300 active:scale-95"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold text-emerald-300 active:scale-95"
             >
               <Check className="h-3 w-3" />
               <span>Marcar leído</span>
@@ -369,7 +369,7 @@ export function PatchesView({
                           </span>
                         )}
                       </div>
-                      <h3 className="mt-1.5 text-sm font-extrabold text-white">
+                      <h3 className="mt-1.5 break-words text-sm font-extrabold text-white">
                         {entry.title}
                       </h3>
                     </div>
@@ -385,7 +385,7 @@ export function PatchesView({
 
                   {isOpen && (
                     <div className="border-t border-[#1F2D45] px-3.5 pb-3.5 pt-3 space-y-2.5">
-                      <p className="text-xs leading-relaxed text-slate-300">
+                      <p className="break-words text-xs leading-relaxed text-slate-300">
                         {entry.summary}
                       </p>
 
@@ -403,7 +403,7 @@ export function PatchesView({
                               type="button"
                               onClick={() => match && onSelectBrawler(match.slug)}
                               disabled={!match}
-                              className="flex items-start gap-2.5 rounded-xl border border-[#1F2D45] bg-[#162033]/65 p-2.5 text-left transition hover:border-[#F5B800]/60 active:scale-[0.99] disabled:cursor-default"
+                              className="flex min-w-0 items-start gap-2.5 rounded-xl border border-[#1F2D45] bg-[#162033]/65 p-2.5 text-left transition hover:border-[#F5B800]/60 active:scale-[0.99] disabled:cursor-default"
                             >
                               {match ? (
                                 <BrawlerAvatar
@@ -425,7 +425,7 @@ export function PatchesView({
                                   <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-white">
                                     {item.brawler}
                                     {match && (
-                                      <ChevronRight className="h-3 w-3 text-slate-400" />
+                                      <ChevronRight className="h-3 w-3 shrink-0 text-slate-400" />
                                     )}
                                   </span>
                                   <span
@@ -434,10 +434,10 @@ export function PatchesView({
                                     {badge.label}
                                   </span>
                                 </div>
-                                <p className="mt-1 text-[11px] font-bold text-slate-100">
+                                <p className="mt-1 break-words text-[11px] font-bold text-slate-100">
                                   {item.detail}
                                 </p>
-                                <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
+                                <p className="mt-0.5 break-words text-[11px] leading-snug text-slate-400">
                                   {item.reason}
                                 </p>
                               </div>
@@ -458,50 +458,56 @@ export function PatchesView({
       <div className="space-y-3 border-t border-[#1F2D45] pt-4">
         <div className="rounded-2xl border border-[#F5B800]/35 bg-[#0F1624] p-4 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="rounded-lg bg-[#F5B800]/15 px-2.5 py-1 text-xs font-extrabold text-[#FFD43B]">
+            <span className="break-words rounded-lg bg-[#F5B800]/15 px-2.5 py-1 text-xs font-extrabold text-[#FFD43B]">
               {patchHistory.seasonName}
             </span>
             <span className="flex items-center gap-1 text-xs font-semibold text-slate-400">
-              <Calendar className="h-3.5 w-3.5" />
+              <Calendar className="h-3.5 w-3.5 shrink-0" />
               Actualizado: {patchHistory.lastUpdated}
             </span>
           </div>
-          <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
+          <p className="break-words text-xs leading-relaxed text-slate-200 sm:text-sm">
             {patchHistory.summary}
           </p>
         </div>
 
         {/* Type Filters */}
-        <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-          <button
-            type="button"
-            onClick={() => setFilterType('ALL')}
-            className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
-              filterType === 'ALL'
-                ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14]'
-                : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
-            }`}
-          >
-            Todos ({patchHistory.changes.length})
-          </button>
-          {(['new', 'buff', 'nerf', 'rework'] as PatchChange['type'][]).map((t) => {
-            const meta = TYPE_META[t];
-            const count = patchHistory.changes.filter((c) => c.type === t).length;
-            return (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setFilterType(t)}
-                className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
-                  filterType === t
-                    ? meta.badge
-                    : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
-                }`}
-              >
-                {meta.label} ({count})
-              </button>
-            );
-          })}
+        <div className="relative -mx-3.5 sm:mx-0">
+          <div className="flex gap-1.5 overflow-x-auto scroll-smooth px-3.5 pr-10 pb-1 scrollbar-none sm:px-0 sm:pr-0">
+            <button
+              type="button"
+              onClick={() => setFilterType('ALL')}
+              className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
+                filterType === 'ALL'
+                  ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14]'
+                  : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
+              }`}
+            >
+              Todos ({patchHistory.changes.length})
+            </button>
+            {(['new', 'buff', 'nerf', 'rework'] as PatchChange['type'][]).map((t) => {
+              const meta = TYPE_META[t];
+              const count = patchHistory.changes.filter((c) => c.type === t).length;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setFilterType(t)}
+                  className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition ${
+                    filterType === t
+                      ? meta.badge
+                      : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
+                  }`}
+                >
+                  {meta.label} ({count})
+                </button>
+              );
+            })}
+          </div>
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#080C14] via-[#080C14]/85 to-transparent sm:hidden"
+            aria-hidden="true"
+          />
         </div>
 
         {/* Changes List */}
@@ -518,7 +524,7 @@ export function PatchesView({
                 type="button"
                 onClick={() => match && onSelectBrawler(match.slug)}
                 disabled={!match}
-                className="flex items-start gap-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5 text-left transition hover:border-slate-500 active:scale-[0.99] disabled:cursor-default disabled:opacity-95"
+                className="flex min-w-0 items-start gap-3 rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5 text-left transition hover:border-slate-500 active:scale-[0.99] disabled:cursor-default disabled:opacity-95"
               >
                 {match ? (
                   <BrawlerAvatar
@@ -537,22 +543,22 @@ export function PatchesView({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <h3 className="text-sm font-extrabold text-white">
+                    <h3 className="break-words text-sm font-extrabold text-white">
                       {item.brawler}
                     </h3>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <span className="rounded bg-[#162033] px-1.5 py-0.5 text-[10px] font-bold text-slate-300">
                         {item.tierChange}
                       </span>
                       <span
                         className={`inline-flex items-center gap-0.5 rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${meta.badge}`}
                       >
-                        <Icon className="h-3 w-3" />
+                        <Icon className="h-3 w-3 shrink-0" />
                         {meta.label}
                       </span>
                     </div>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                  <p className="mt-1.5 break-words text-xs leading-relaxed text-slate-300">
                     {item.impact}
                   </p>
                 </div>

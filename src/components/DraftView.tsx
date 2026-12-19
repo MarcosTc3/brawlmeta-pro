@@ -172,21 +172,27 @@ export function DraftView({
       </div>
 
       {/* Mode Tabs */}
-      <div className="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-        {RANKED_MODES.map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => handleSelectMode(m)}
-            className={`shrink-0 rounded-xl border px-3 py-2 text-xs font-extrabold transition ${
-              selectedMode === m
-                ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14]'
-                : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
-            }`}
-          >
-            {translateMode(m)}
-          </button>
-        ))}
+      <div className="relative -mx-3.5 sm:mx-0">
+        <div className="flex gap-1.5 overflow-x-auto scroll-smooth px-3.5 pr-10 pb-1 scrollbar-none sm:px-0 sm:pr-0">
+          {RANKED_MODES.map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => handleSelectMode(m)}
+              className={`shrink-0 rounded-xl border px-3 py-2 text-xs font-extrabold transition ${
+                selectedMode === m
+                  ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14]'
+                  : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
+              }`}
+            >
+              {translateMode(m)}
+            </button>
+          ))}
+        </div>
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#080C14] via-[#080C14]/85 to-transparent sm:hidden"
+          aria-hidden="true"
+        />
       </div>
 
       {/* Highlighted Ranked Rotation + Bilingual Search + Map Selector */}
@@ -196,8 +202,8 @@ export function DraftView({
           <div className="rounded-xl border border-[#F5B800]/35 bg-[#F5B800]/8 p-2.5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FFD43B]">
-                <Flame className="h-3.5 w-3.5" />
-                Rotación actual de Competitivo (Ranked)
+                <Flame className="h-3.5 w-3.5 shrink-0" />
+                <span>Rotación actual de Competitivo (Ranked)</span>
               </span>
               <span className="text-[10px] font-semibold text-slate-400">
                 {translateMode(selectedMode)} · 4 mapas oficiales
@@ -216,7 +222,7 @@ export function DraftView({
                       setSelectedMapId(m.id);
                       setMapSearch('');
                     }}
-                    className={`rounded-xl border px-2.5 py-2 text-left transition active:scale-95 ${
+                    className={`min-w-0 rounded-xl border px-2.5 py-2 text-left transition active:scale-95 ${
                       isSelected
                         ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14] shadow-sm'
                         : 'border-[#1F2D45] bg-[#0B111D] text-white hover:border-[#F5B800]/60'
@@ -264,11 +270,11 @@ export function DraftView({
               </div>
               {activeMapLabel && (
                 <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5">
-                  <p className="text-base font-extrabold leading-tight text-white">
+                  <p className="break-words text-base font-extrabold leading-tight text-white">
                     {activeMapLabel.primary}
                   </p>
                   {activeMapLabel.englishRef && (
-                    <span className="text-[11px] font-medium text-slate-400">
+                    <span className="break-words text-[11px] font-medium text-slate-400">
                       ({activeMapLabel.englishRef})
                     </span>
                   )}
@@ -276,8 +282,8 @@ export function DraftView({
               )}
             </div>
 
-            <div className="grid gap-2 sm:grid-cols-2">
-              <div className="relative">
+            <div className="grid min-w-0 gap-2 sm:grid-cols-2">
+              <div className="relative min-w-0">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
                 <input
                   type="search"
@@ -285,7 +291,7 @@ export function DraftView({
                   onChange={(e) => setMapSearch(e.target.value)}
                   placeholder="Buscar mapa (español o inglés)..."
                   aria-label="Buscar mapa en español o inglés"
-                  className="w-full rounded-xl border border-[#1F2D45] bg-[#080C14] py-2 pl-8 pr-3 text-xs font-medium text-white placeholder:text-slate-500 focus:border-[#F5B800] focus:outline-none"
+                  className="w-full min-w-0 rounded-xl border border-[#1F2D45] bg-[#080C14] py-2 pl-8 pr-3 text-xs font-medium text-white placeholder:text-slate-500 focus:border-[#F5B800] focus:outline-none"
                 />
               </div>
 
@@ -294,7 +300,7 @@ export function DraftView({
                 aria-label={`Seleccionar mapa de ${translateMode(selectedMode)}`}
                 value={activeMap?.id ?? ''}
                 onChange={(e) => setSelectedMapId(Number(e.target.value))}
-                className="w-full rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2 text-xs font-bold text-white focus:border-[#F5B800] focus:outline-none"
+                className="w-full min-w-0 max-w-full rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2 text-xs font-bold text-white focus:border-[#F5B800] focus:outline-none"
               >
                 {filteredAllModeMaps.length === 0 ? (
                   <option value="" disabled>
@@ -378,12 +384,12 @@ export function DraftView({
 
       {/* Enemy Picks Selector (1 to 3) */}
       <div className="rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-3.5">
-        <div className="flex items-center justify-between gap-2">
-          <div>
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-rose-400">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <h2 className="break-words text-xs font-extrabold uppercase tracking-wider text-rose-400">
               Elecciones del Equipo Rival ({enemySlugs.length}/3)
             </h2>
-            <p className="text-[11px] text-slate-400">
+            <p className="break-words text-[11px] text-slate-400">
               Opcional: añade de 1 a 3 rivales para calcular las mejores respuestas (sin rivales verás las mejores primeras elecciones).
             </p>
           </div>
@@ -391,7 +397,7 @@ export function DraftView({
             <button
               type="button"
               onClick={() => setEnemySlugs([])}
-              className="rounded-lg border border-[#1F2D45] bg-[#162033] px-2.5 py-1 text-[11px] font-bold text-slate-300"
+              className="shrink-0 rounded-lg border border-[#1F2D45] bg-[#162033] px-2.5 py-1 text-[11px] font-bold text-slate-300"
             >
               Reiniciar
             </button>
@@ -591,22 +597,23 @@ export function DraftView({
           onClick={() => setPickerOpen(false)}
         >
           <div
-            className="flex max-h-[82vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#1F2D45] bg-[#0B111D] sm:rounded-3xl"
+            className="flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl border border-[#1F2D45] bg-[#0B111D] sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#1F2D45] p-3.5">
+            <div className="flex shrink-0 items-center justify-between border-b border-[#1F2D45] p-3.5">
               <h3 className="text-sm font-extrabold text-white">
                 Elegir Brawler Rival
               </h3>
               <button
                 type="button"
                 onClick={() => setPickerOpen(false)}
-                className="rounded-xl bg-[#162033] p-2 text-slate-300"
+                aria-label="Cerrar selector"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#162033] text-slate-300 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="border-b border-[#1F2D45] p-3">
+            <div className="shrink-0 border-b border-[#1F2D45] p-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
@@ -619,13 +626,13 @@ export function DraftView({
                 />
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-2 overflow-y-auto p-3 sm:grid-cols-4">
+            <div className="grid flex-1 grid-cols-3 gap-2 overflow-y-auto p-3 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:grid-cols-4 sm:pb-3">
               {pickerCandidates.map((b) => (
                 <button
                   key={b.slug}
                   type="button"
                   onClick={() => addEnemy(b.slug)}
-                  className="flex flex-col items-center rounded-xl border border-[#1F2D45] bg-[#0F1624] p-2 text-center hover:border-rose-400 active:scale-95"
+                  className="flex min-w-0 flex-col items-center rounded-xl border border-[#1F2D45] bg-[#0F1624] p-2 text-center hover:border-rose-400 active:scale-95"
                 >
                   <BrawlerAvatar
                     name={b.api.name}

@@ -88,14 +88,14 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
         <div className="relative flex items-center">
           <Filter className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-slate-400" />
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}
             aria-label="Filtrar clasificación por clase"
-            className="rounded-xl border border-[#1F2D45] bg-[#0F1624] py-2 pl-8 pr-7 text-xs font-semibold text-slate-200 focus:border-[#1FA8FF] focus:outline-none"
+            className="w-full rounded-xl border border-[#1F2D45] bg-[#0F1624] py-2 pl-8 pr-7 text-xs font-semibold text-slate-200 focus:border-[#1FA8FF] focus:outline-none sm:w-auto"
           >
             <option value="ALL">Todas las clases</option>
             {Object.entries(CLASS_ES).map(([eng, es]) => (
@@ -109,14 +109,14 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
         <button
           type="button"
           onClick={() => setOnlyMaxed((v) => !v)}
-          className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-95 ${
+          className={`flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition active:scale-95 sm:w-auto ${
             onlyMaxed
               ? 'border-[#F5B800] bg-[#F5B800]/15 text-[#FFD43B]'
               : 'border-[#1F2D45] bg-[#0F1624] text-slate-300'
           }`}
         >
-          <Crown className="h-3.5 w-3.5" />
-          <span>Solo al Nivel 11</span>
+          <Crown className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">Solo al Nivel 11</span>
         </button>
       </div>
 
@@ -130,18 +130,18 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
               key={tier}
               className={`overflow-hidden rounded-2xl border ${style.rowBg}`}
             >
-              <div className="flex items-center justify-between border-b border-white/5 px-3.5 py-2">
-                <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-between gap-2 border-b border-white/5 px-3.5 py-2">
+                <div className="flex min-w-0 items-center gap-2.5">
                   <span
-                    className={`flex h-7 w-7 items-center justify-center rounded-lg border font-display text-lg font-extrabold leading-none ${style.badge}`}
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border font-display text-lg font-extrabold leading-none ${style.badge}`}
                   >
                     {tier}
                   </span>
-                  <span className={`text-xs font-extrabold uppercase tracking-wide ${style.text}`}>
+                  <span className={`truncate text-xs font-extrabold uppercase tracking-wide ${style.text}`}>
                     {style.label}
                   </span>
                 </div>
-                <span className="text-[11px] font-bold text-slate-400">
+                <span className="shrink-0 whitespace-nowrap text-[11px] font-bold text-slate-400">
                   {list.length} {list.length === 1 ? 'brawler' : 'brawlers'}
                 </span>
               </div>
@@ -157,7 +157,7 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
                       key={b.api.id}
                       type="button"
                       onClick={() => onSelectBrawler(b.slug)}
-                      className={`relative flex flex-col items-center rounded-xl border p-2 text-center transition active:scale-95 ${
+                      className={`relative flex min-w-0 flex-col items-center rounded-xl border p-2 text-center transition active:scale-95 ${
                         b.garage.level11
                           ? 'border-[#F5B800] bg-[#F5B800]/10'
                           : 'border-[#1F2D45] bg-[#0F1624] hover:border-slate-500'
@@ -198,20 +198,20 @@ export function TierListView({ brawlers, onSelectBrawler }: TierListViewProps) {
           <button
             type="button"
             onClick={() => setShowPending((v) => !v)}
-            className="flex w-full items-center justify-between px-4 py-3 text-left"
+            className="flex w-full items-center justify-between gap-2 px-4 py-3 text-left"
           >
-            <div>
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-300">
+            <div className="min-w-0">
+              <h2 className="break-words text-xs font-extrabold uppercase tracking-wider text-slate-300">
                 Análisis meta pendiente ({grouped.pending.length})
               </h2>
-              <p className="text-[11px] text-slate-500">
+              <p className="break-words text-[11px] text-slate-500">
                 Resto de brawlers de la API listos para consultar sus Gadgets y Estelares
               </p>
             </div>
             {showPending ? (
-              <ChevronUp className="h-5 w-5 text-slate-400" />
+              <ChevronUp className="h-5 w-5 shrink-0 text-slate-400" />
             ) : (
-              <ChevronDown className="h-5 w-5 text-slate-400" />
+              <ChevronDown className="h-5 w-5 shrink-0 text-slate-400" />
             )}
           </button>
 

@@ -78,50 +78,52 @@ export function LayoutShell({
   };
 
   return (
-    <div className="min-h-screen bg-[#080C14] text-slate-100 flex flex-col">
+    <div className="min-h-screen overflow-x-hidden bg-[#080C14] text-slate-100 flex flex-col">
       {/* Top App Header */}
       <header className="sticky top-0 z-30 border-b border-[#1F2D45] bg-[#080C14]/95 backdrop-blur-md pt-safe">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2 md:flex-initial">
             <button
               type="button"
               onClick={() => onSelectTab('brawlers')}
-              className="flex items-center gap-2.5 text-left focus:outline-none"
+              aria-label="Ir al inicio de BrawlMeta Pro"
+              className="shrink-0 transition focus:outline-none active:scale-95"
             >
               <img
                 src="/icons/icon.svg"
                 alt="BrawlMeta Pro"
-                className="h-9 w-9 shrink-0 rounded-xl border border-[#1F2D45]"
+                className="h-8 w-8 rounded-xl border border-[#1F2D45] sm:h-9 sm:w-9"
               />
-              <div className="leading-none">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-display text-xl font-extrabold tracking-wide text-white">
-                    BRAWLMETA
-                  </span>
-                  <span className="rounded bg-[#F5B800] px-1.5 py-0.5 font-display text-xs font-extrabold text-[#080C14]">
-                    PRO
-                  </span>
-                </div>
-                <p className="mt-0.5 text-[11px] font-medium text-slate-400">
-                  Meta T57 · Brawlidays
-                </p>
+            </button>
+            <div className="min-w-0 flex-1 leading-none">
+              <button
+                type="button"
+                onClick={() => onSelectTab('brawlers')}
+                className="flex max-w-full items-center gap-1.5 text-left focus:outline-none"
+              >
+                <span className="truncate font-display text-lg font-extrabold tracking-wide text-white sm:text-xl">
+                  BRAWLMETA
+                </span>
+                <span className="shrink-0 rounded bg-[#F5B800] px-1.5 py-0.5 font-display text-[11px] font-extrabold text-[#080C14] sm:text-xs">
+                  PRO
+                </span>
+              </button>
+              <div className="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] font-medium leading-tight text-slate-400">
+                <span className="shrink-0">Meta T57</span>
+                <span className="shrink-0 text-slate-600" aria-hidden="true">
+                  ·
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onSelectTab('patches')}
+                  title={`Radar diario: revisado ${radarTime.relative} (${radarTime.exact})`}
+                  className="inline-flex min-w-0 items-center gap-1 truncate font-semibold text-emerald-300 transition hover:text-emerald-200 focus:outline-none"
+                >
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="truncate">Radar {radarTime.relative}</span>
+                </button>
               </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onSelectTab('patches')}
-              title={`Radar diario: revisado ${radarTime.relative} (${radarTime.exact})`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] font-bold text-emerald-300 transition hover:border-emerald-400/60 hover:bg-emerald-500/15 active:scale-95"
-            >
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="sm:hidden truncate max-w-[115px]">
-                Radar: {radarTime.relative}
-              </span>
-              <span className="hidden sm:inline">
-                Radar diario: revisado {radarTime.relative}
-              </span>
-            </button>
+            </div>
           </div>
 
           {/* Desktop Navigation */}
@@ -135,14 +137,14 @@ export function LayoutShell({
                   key={item.id}
                   type="button"
                   onClick={() => onSelectTab(item.id)}
-                  className={`relative flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-colors ${
+                  className={`relative flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors lg:px-3 ${
                     isActive
                       ? 'bg-[#F5B800] text-[#080C14]'
                       : 'text-slate-300 hover:bg-[#162033] hover:text-white'
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="whitespace-nowrap">{item.label}</span>
                   {showBadge && (
                     <span
                       className="h-2 w-2 rounded-full bg-rose-500 ring-2 ring-[#080C14]"
@@ -162,7 +164,7 @@ export function LayoutShell({
               disabled={reloading}
               aria-label="Forzar recarga limpia"
               title="Forzar recarga limpia sin caché"
-              className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#1F2D45] bg-[#0F1624] text-slate-300 transition hover:border-[#1FA8FF] hover:text-white active:scale-95 disabled:opacity-60"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#1F2D45] bg-[#0F1624] text-slate-300 transition hover:border-[#1FA8FF] hover:text-white active:scale-95 disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${reloading ? 'animate-spin text-[#1FA8FF]' : ''}`} />
             </button>
@@ -170,7 +172,7 @@ export function LayoutShell({
             <button
               type="button"
               onClick={() => onSelectTab('garage')}
-              className="flex items-center gap-1.5 rounded-xl border border-[#F5B800]/35 bg-[#F5B800]/10 px-2.5 py-1.5 text-xs font-bold text-[#FFD43B] transition hover:bg-[#F5B800]/20 active:scale-95"
+              className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xl border border-[#F5B800]/35 bg-[#F5B800]/10 px-2 py-1.5 text-[11px] font-bold text-[#FFD43B] transition hover:bg-[#F5B800]/20 active:scale-95 sm:gap-1.5 sm:px-2.5 sm:text-xs"
               title="Ir a Mi Garaje"
             >
               <Crown className="h-3.5 w-3.5 shrink-0" />
@@ -181,7 +183,7 @@ export function LayoutShell({
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-3.5 pb-24 pt-3.5 sm:px-6 md:pb-10 md:pt-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-3.5 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-3.5 sm:px-6 md:pb-10 md:pt-6">
         {children}
       </main>
 
@@ -200,7 +202,7 @@ export function LayoutShell({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-colors active:scale-95 ${
+                className={`relative flex min-h-[52px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-colors active:scale-95 ${
                   isActive
                     ? 'bg-[#F5B800]/15 text-[#FFD43B]'
                     : 'text-slate-400 hover:text-slate-200'

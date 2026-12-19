@@ -262,26 +262,26 @@ export function GarageAndDuelView({
         <button
           type="button"
           onClick={() => setSubTab('garage')}
-          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition ${
+          className={`flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-extrabold transition sm:px-3 ${
             subTab === 'garage'
               ? 'bg-[#F5B800] text-[#080C14]'
               : 'text-slate-300 hover:text-white'
           }`}
         >
-          <Crown className="h-4 w-4" />
-          <span>Mi Garaje y Mejoras</span>
+          <Crown className="h-4 w-4 shrink-0" />
+          <span className="truncate">Mi Garaje y Mejoras</span>
         </button>
         <button
           type="button"
           onClick={() => setSubTab('duel')}
-          className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold transition ${
+          className={`flex min-h-[44px] min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-extrabold transition sm:px-3 ${
             subTab === 'duel'
               ? 'bg-[#1FA8FF] text-[#080C14]'
               : 'text-slate-300 hover:text-white'
           }`}
         >
-          <Swords className="h-4 w-4" />
-          <span>Comparador 1v1</span>
+          <Swords className="h-4 w-4 shrink-0" />
+          <span className="truncate">Comparador 1v1</span>
         </button>
       </div>
 
@@ -300,7 +300,7 @@ export function GarageAndDuelView({
                       {account.tag}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate text-[11px] text-slate-400">
+                  <p className="mt-0.5 break-words text-[11px] text-slate-400">
                     {account.clubName ? `Club: ${account.clubName} · ` : ''}
                     {account.brawlersUnlocked} brawlers desbloqueados · Récord{' '}
                     {account.highestTrophies.toLocaleString('es-ES')} 🏆
@@ -309,7 +309,7 @@ export function GarageAndDuelView({
 
                 <div className="shrink-0 rounded-xl border border-[#F5B800]/40 bg-[#F5B800]/15 px-2.5 py-1.5 text-right">
                   <div className="flex items-center justify-end gap-1 text-sm font-extrabold text-[#FFD43B]">
-                    <Trophy className="h-3.5 w-3.5" />
+                    <Trophy className="h-3.5 w-3.5 shrink-0" />
                     <span>{account.trophies.toLocaleString('es-ES')}</span>
                   </div>
                   <p className="text-[9px] font-bold uppercase tracking-wider text-slate-300">
@@ -318,19 +318,19 @@ export function GarageAndDuelView({
                 </div>
               </div>
 
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2 sm:flex-nowrap">
                 <button
                   type="button"
                   disabled={tagLoading}
                   onClick={() => void handleSyncByTag(account.tag)}
-                  className="flex flex-1 min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#1FA8FF]/40 bg-[#1FA8FF]/15 px-3 py-1.5 text-xs font-extrabold text-[#38BDF8] active:scale-95 disabled:opacity-60"
+                  className="flex flex-1 min-w-0 min-h-[38px] items-center justify-center gap-1.5 rounded-xl border border-[#1FA8FF]/40 bg-[#1FA8FF]/15 px-3 py-1.5 text-xs font-extrabold text-[#38BDF8] active:scale-95 disabled:opacity-60"
                 >
                   {tagLoading ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" />
                   ) : (
-                    <RefreshCw className="h-3.5 w-3.5" />
+                    <RefreshCw className="h-3.5 w-3.5 shrink-0" />
                   )}
-                  <span>Sincronizar cuenta ({account.tag})</span>
+                  <span className="truncate">Sincronizar cuenta ({account.tag})</span>
                 </button>
                 <button
                   type="button"
@@ -338,7 +338,7 @@ export function GarageAndDuelView({
                     onClearAccount();
                     showToast('Cuenta desvinculada (tus marcas locales se conservan)');
                   }}
-                  className="min-h-[38px] rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white active:scale-95"
+                  className="shrink-0 min-h-[38px] rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-1.5 text-xs font-bold text-slate-300 hover:text-white active:scale-95"
                 >
                   Desvincular
                 </button>
@@ -378,11 +378,11 @@ export function GarageAndDuelView({
                 className="flex w-full min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#1FA8FF]/55 bg-[#1FA8FF]/15 px-4 py-2.5 text-xs font-extrabold text-[#38BDF8] transition hover:bg-[#1FA8FF]/25 active:scale-[0.99] disabled:opacity-60"
               >
                 {tagLoading ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
                 ) : (
-                  <RefreshCw className="h-4 w-4" />
+                  <RefreshCw className="h-4 w-4 shrink-0" />
                 )}
-                <span>Sincronizar cuenta ({savedTag})</span>
+                <span className="truncate">Sincronizar cuenta ({savedTag})</span>
               </button>
             )}
 
@@ -391,8 +391,8 @@ export function GarageAndDuelView({
               onClick={handleOpenTagModal}
               className="flex w-full min-h-[46px] items-center justify-center gap-2 rounded-2xl border border-[#F5B800]/50 bg-gradient-to-r from-[#F5B800]/20 via-[#162033] to-[#1FA8FF]/20 px-4 py-2.5 text-xs font-extrabold text-white transition hover:border-[#F5B800] active:scale-[0.99]"
             >
-              <Hash className="h-4 w-4 text-[#FFD43B]" />
-              <span>
+              <Hash className="h-4 w-4 shrink-0 text-[#FFD43B]" />
+              <span className="truncate">
                 {savedTag
                   ? `Cambiar o importar otro #TAG (${savedTag})`
                   : 'Importar mi cuenta con #TAG (Opcional)'}
@@ -405,7 +405,7 @@ export function GarageAndDuelView({
                 onClick={handleExport}
                 className="flex flex-1 min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#F5B800] active:scale-95"
               >
-                <Download className="h-4 w-4 text-[#F5B800]" />
+                <Download className="h-4 w-4 shrink-0 text-[#F5B800]" />
                 <span>Exportar JSON</span>
               </button>
               <button
@@ -413,7 +413,7 @@ export function GarageAndDuelView({
                 onClick={() => setImportOpen(true)}
                 className="flex flex-1 min-h-[42px] items-center justify-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 hover:border-[#1FA8FF] active:scale-95"
               >
-                <Upload className="h-4 w-4 text-[#1FA8FF]" />
+                <Upload className="h-4 w-4 shrink-0 text-[#1FA8FF]" />
                 <span>Importar JSON</span>
               </button>
             </div>
@@ -423,10 +423,10 @@ export function GarageAndDuelView({
           <div className="rounded-2xl border border-[#F5B800]/40 bg-[#0F1624] p-3.5 space-y-3">
             <div>
               <h2 className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#FFD43B]">
-                <ArrowUpCircle className="h-4 w-4" />
-                ¿A quién subo al 11? (Para cubrir tu cuenta)
+                <ArrowUpCircle className="h-4 w-4 shrink-0" />
+                <span className="break-words">¿A quién subo al 11? (Para cubrir tu cuenta)</span>
               </h2>
-              <p className="mt-1 text-xs text-slate-300">
+              <p className="mt-1 break-words text-xs text-slate-300">
                 {upgradeReport.missingClasses.length > 0 || upgradeReport.missingModes.length > 0
                   ? `Huecos actuales: ${
                       upgradeReport.missingClasses
@@ -479,7 +479,7 @@ export function GarageAndDuelView({
                           </span>
                           {rec.brawler.meta && (
                             <span
-                              className={`rounded px-1.5 py-0.5 text-[9px] font-extrabold ${TIER_STYLES[rec.brawler.meta.tier3v3].badge}`}
+                              className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-extrabold ${TIER_STYLES[rec.brawler.meta.tier3v3].badge}`}
                             >
                               {rec.brawler.meta.tier3v3}
                             </span>
@@ -494,7 +494,7 @@ export function GarageAndDuelView({
                     <button
                       type="button"
                       onClick={() => onSetLevel11(rec.brawler.slug, true)}
-                      className="shrink-0 rounded-xl bg-[#F5B800] px-2.5 py-2 text-[11px] font-extrabold text-[#080C14] active:scale-95"
+                      className="shrink-0 whitespace-nowrap rounded-xl bg-[#F5B800] px-2.5 py-2 text-[11px] font-extrabold text-[#080C14] active:scale-95"
                     >
                       + Subir 11
                     </button>
@@ -530,18 +530,18 @@ export function GarageAndDuelView({
                   <button
                     type="button"
                     onClick={() => onSelectBrawler(b.slug)}
-                    className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-2 text-left sm:gap-2.5"
                   >
                     <BrawlerAvatar
                       name={b.api.name}
                       imageUrl={b.api.imageUrl}
                       imageUrl2={b.api.imageUrl2}
                       rarityColor={b.api.rarity?.color}
-                      className="h-11 w-11"
+                      className="h-10 w-10 sm:h-11 sm:w-11"
                       roundedClassName="rounded-xl"
                     />
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1">
                         <p className="truncate text-sm font-extrabold text-white">
                           {b.api.name}
                         </p>
@@ -590,12 +590,12 @@ export function GarageAndDuelView({
                     </div>
                   </button>
 
-                  <div className="flex shrink-0 items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
                     <button
                       type="button"
                       onClick={() => onToggleGarage(b.slug, 'level11')}
                       aria-label={`${b.api.name} Nivel 11`}
-                      className={`flex h-9 w-11 items-center justify-center rounded-xl border text-xs font-extrabold transition active:scale-95 ${
+                      className={`flex h-8 w-9 items-center justify-center rounded-xl border text-xs font-extrabold transition active:scale-95 sm:h-9 sm:w-11 ${
                         b.garage.level11
                           ? 'border-[#F5B800] bg-[#F5B800] text-[#080C14]'
                           : 'border-[#1F2D45] bg-[#162033] text-slate-400'
@@ -607,25 +607,25 @@ export function GarageAndDuelView({
                       type="button"
                       onClick={() => onToggleGarage(b.slug, 'hypercharge')}
                       aria-label={`${b.api.name} Hipercarga`}
-                      className={`flex h-9 w-10 items-center justify-center rounded-xl border transition active:scale-95 ${
+                      className={`flex h-8 w-8 items-center justify-center rounded-xl border transition active:scale-95 sm:h-9 sm:w-10 ${
                         b.garage.hypercharge
                           ? 'border-amber-400 bg-amber-400/20 text-amber-300'
                           : 'border-[#1F2D45] bg-[#162033] text-slate-500'
                       }`}
                     >
-                      <Zap className="h-4 w-4" />
+                      <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onToggleGarage(b.slug, 'buffies')}
                       aria-label={`${b.api.name} Buffies`}
-                      className={`flex h-9 w-10 items-center justify-center rounded-xl border transition active:scale-95 ${
+                      className={`flex h-8 w-8 items-center justify-center rounded-xl border transition active:scale-95 sm:h-9 sm:w-10 ${
                         b.garage.buffies
                           ? 'border-[#1FA8FF] bg-[#1FA8FF]/20 text-[#38BDF8]'
                           : 'border-[#1F2D45] bg-[#162033] text-slate-500'
                       }`}
                     >
-                      <Sparkles className="h-4 w-4" />
+                      <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     </button>
                   </div>
                 </div>
@@ -720,14 +720,14 @@ export function GarageAndDuelView({
 
             {/* Verdict Bar */}
             <div className="rounded-2xl border border-[#1F2D45] bg-[#0F1624] p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#FFD43B]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 truncate text-xs font-extrabold text-[#FFD43B]">
                   {brawlerA.api.name} {duelResult.scoreA}%
                 </span>
-                <span className="rounded-lg bg-[#162033] px-2.5 py-1 text-xs font-extrabold text-white">
+                <span className="order-first w-full rounded-lg bg-[#162033] px-2.5 py-1 text-center text-xs font-extrabold text-white break-words sm:order-none sm:w-auto">
                   {duelResult.headline}
                 </span>
-                <span className="text-xs font-extrabold text-[#38BDF8]">
+                <span className="min-w-0 truncate text-xs font-extrabold text-[#38BDF8]">
                   {duelResult.scoreB}% {brawlerB.api.name}
                 </span>
               </div>
@@ -743,7 +743,7 @@ export function GarageAndDuelView({
                 />
               </div>
 
-              <p className="text-xs leading-relaxed text-slate-300">
+              <p className="break-words text-xs leading-relaxed text-slate-300">
                 {duelResult.summary}
               </p>
 
@@ -751,56 +751,68 @@ export function GarageAndDuelView({
                 {duelResult.tips.map((t, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-xs text-slate-200">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F5B800]" />
-                    <span>{t}</span>
+                    <span className="min-w-0 break-words">{t}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* Side-by-side comparison table */}
-            <div className="overflow-hidden rounded-2xl border border-[#1F2D45] bg-[#0F1624]">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#1F2D45] bg-[#162033] text-[11px] font-extrabold uppercase text-slate-300">
+            <div className="overflow-x-auto rounded-2xl border border-[#1F2D45] bg-[#0F1624]">
+              <table className="w-full table-fixed text-left text-xs">
+                <thead className="border-b border-[#1F2D45] bg-[#162033] text-[10px] font-extrabold uppercase text-slate-300 sm:text-[11px]">
                   <tr>
-                    <th className="px-3 py-2.5">Métrica</th>
-                    <th className="px-3 py-2.5 text-[#FFD43B]">{brawlerA.api.name}</th>
-                    <th className="px-3 py-2.5 text-[#38BDF8]">{brawlerB.api.name}</th>
+                    <th className="w-[28%] px-2 py-2 sm:w-[24%] sm:px-3 sm:py-2.5">Métrica</th>
+                    <th className="w-[36%] break-words px-2 py-2 text-[#FFD43B] sm:w-[38%] sm:px-3 sm:py-2.5">
+                      {brawlerA.api.name}
+                    </th>
+                    <th className="w-[36%] break-words px-2 py-2 text-[#38BDF8] sm:w-[38%] sm:px-3 sm:py-2.5">
+                      {brawlerB.api.name}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#1F2D45]">
                   <tr>
-                    <td className="px-3 py-2.5 font-semibold text-slate-400">Tier 3v3</td>
-                    <td className="px-3 py-2.5 font-extrabold text-white">
+                    <td className="break-words px-2 py-2 font-semibold text-slate-400 sm:px-3 sm:py-2.5">
+                      Tier 3v3
+                    </td>
+                    <td className="break-words px-2 py-2 font-extrabold text-white sm:px-3 sm:py-2.5">
                       {brawlerA.meta ? brawlerA.meta.tier3v3 : 'Pendiente'}
                     </td>
-                    <td className="px-3 py-2.5 font-extrabold text-white">
+                    <td className="break-words px-2 py-2 font-extrabold text-white sm:px-3 sm:py-2.5">
                       {brawlerB.meta ? brawlerB.meta.tier3v3 : 'Pendiente'}
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-semibold text-slate-400">Tier Supervivencia</td>
-                    <td className="px-3 py-2.5 font-extrabold text-white">
+                    <td className="break-words px-2 py-2 font-semibold text-slate-400 sm:px-3 sm:py-2.5">
+                      Tier Supervivencia
+                    </td>
+                    <td className="break-words px-2 py-2 font-extrabold text-white sm:px-3 sm:py-2.5">
                       {brawlerA.meta ? brawlerA.meta.tierSolo : 'Pendiente'}
                     </td>
-                    <td className="px-3 py-2.5 font-extrabold text-white">
+                    <td className="break-words px-2 py-2 font-extrabold text-white sm:px-3 sm:py-2.5">
                       {brawlerB.meta ? brawlerB.meta.tierSolo : 'Pendiente'}
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-semibold text-slate-400">Buffies</td>
-                    <td className="px-3 py-2.5 text-slate-200">
+                    <td className="break-words px-2 py-2 font-semibold text-slate-400 sm:px-3 sm:py-2.5">
+                      Buffies
+                    </td>
+                    <td className="break-words px-2 py-2 text-slate-200 sm:px-3 sm:py-2.5">
                       {brawlerA.meta ? (brawlerA.meta.hasBuffies ? 'Sí' : 'No aún') : '—'}
                     </td>
-                    <td className="px-3 py-2.5 text-slate-200">
+                    <td className="break-words px-2 py-2 text-slate-200 sm:px-3 sm:py-2.5">
                       {brawlerB.meta ? (brawlerB.meta.hasBuffies ? 'Sí' : 'No aún') : '—'}
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 font-semibold text-slate-400">Hipercarga</td>
+                    <td className="break-words px-2 py-2 font-semibold text-slate-400 sm:px-3 sm:py-2.5">
+                      Hipercarga
+                    </td>
                     {[brawlerA, brawlerB].map((b) => {
                       if (!b.meta) {
                         return (
-                          <td key={b.slug} className="px-3 py-2.5 text-slate-200">
+                          <td key={b.slug} className="px-2 py-2 text-slate-200 sm:px-3 sm:py-2.5">
                             —
                           </td>
                         );
@@ -810,12 +822,12 @@ export function GarageAndDuelView({
                         b.meta.hyperchargeNameEs
                       );
                       return (
-                        <td key={b.slug} className="px-3 py-2.5">
-                          <div className="text-xs font-bold leading-tight text-white">
+                        <td key={b.slug} className="break-words px-2 py-2 sm:px-3 sm:py-2.5">
+                          <div className="break-words text-xs font-bold leading-tight text-white">
                             {hcLabel.primary}
                           </div>
                           {hcLabel.englishRef && (
-                            <div className="text-[10px] font-medium text-slate-400">
+                            <div className="break-words text-[10px] font-medium text-slate-400">
                               ({hcLabel.englishRef})
                             </div>
                           )}
@@ -824,13 +836,13 @@ export function GarageAndDuelView({
                     })}
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 align-top font-semibold text-slate-400">
+                    <td className="break-words px-2 py-2 align-top font-semibold text-slate-400 sm:px-3 sm:py-2.5">
                       Configuración 3v3
                     </td>
                     {[brawlerA, brawlerB].map((b) => {
                       if (!b.meta) {
                         return (
-                          <td key={b.slug} className="px-3 py-2.5 text-[11px] text-slate-400">
+                          <td key={b.slug} className="px-2 py-2 text-[11px] text-slate-400 sm:px-3 sm:py-2.5">
                             Ver ficha
                           </td>
                         );
@@ -844,42 +856,42 @@ export function GarageAndDuelView({
                         b.meta.build3v3.gadgetEs
                       );
                       return (
-                        <td key={b.slug} className="px-3 py-2.5 space-y-2 align-top">
-                          <div className="flex items-start gap-1.5">
+                        <td key={b.slug} className="space-y-2 px-2 py-2 align-top sm:px-3 sm:py-2.5">
+                          <div className="flex items-start gap-1 sm:gap-1.5">
                             <AbilityIcon
                               kind="starPower"
                               name={b.meta.build3v3.starPower}
                               abilities={b.api.starPowers}
                               fallbackIndex={0}
                               size="xs"
-                              className="mt-0.5"
+                              className="mt-0.5 shrink-0"
                             />
-                            <div className="min-w-0">
-                              <div className="text-xs font-bold leading-tight text-white">
+                            <div className="min-w-0 flex-1">
+                              <div className="break-words text-[11px] font-bold leading-tight text-white sm:text-xs">
                                 {spLabel.primary}
                               </div>
                               {spLabel.englishRef && (
-                                <div className="text-[10px] font-medium leading-tight text-slate-400">
+                                <div className="break-words text-[9px] font-medium leading-tight text-slate-400 sm:text-[10px]">
                                   ({spLabel.englishRef})
                                 </div>
                               )}
                             </div>
                           </div>
-                          <div className="flex items-start gap-1.5">
+                          <div className="flex items-start gap-1 sm:gap-1.5">
                             <AbilityIcon
                               kind="gadget"
                               name={b.meta.build3v3.gadget}
                               abilities={b.api.gadgets}
                               fallbackIndex={0}
                               size="xs"
-                              className="mt-0.5"
+                              className="mt-0.5 shrink-0"
                             />
-                            <div className="min-w-0">
-                              <div className="text-xs font-bold leading-tight text-white">
+                            <div className="min-w-0 flex-1">
+                              <div className="break-words text-[11px] font-bold leading-tight text-white sm:text-xs">
                                 {gdLabel.primary}
                               </div>
                               {gdLabel.englishRef && (
-                                <div className="text-[10px] font-medium leading-tight text-slate-400">
+                                <div className="break-words text-[9px] font-medium leading-tight text-slate-400 sm:text-[10px]">
                                   ({gdLabel.englishRef})
                                 </div>
                               )}
@@ -890,29 +902,29 @@ export function GarageAndDuelView({
                     })}
                   </tr>
                   <tr>
-                    <td className="px-3 py-2.5 align-top font-semibold text-slate-400">
+                    <td className="break-words px-2 py-2 align-top font-semibold text-slate-400 sm:px-3 sm:py-2.5">
                       Refuerzos
                     </td>
                     {[brawlerA, brawlerB].map((b) => {
                       if (!b.meta) {
                         return (
-                          <td key={b.slug} className="px-3 py-2.5 text-[11px] text-slate-400">
+                          <td key={b.slug} className="px-2 py-2 text-[11px] text-slate-400 sm:px-3 sm:py-2.5">
                             Ver ficha
                           </td>
                         );
                       }
                       return (
-                        <td key={b.slug} className="px-3 py-2.5 align-top">
-                          <div className="flex flex-wrap gap-1.5">
+                        <td key={b.slug} className="px-2 py-2 align-top sm:px-3 sm:py-2.5">
+                          <div className="flex flex-wrap gap-1 sm:gap-1.5">
                             {b.meta.build3v3.gearsPrimary.slice(0, 2).map((g) => {
                               const gearMeta = getGearMeta(g);
                               return (
                                 <span
                                   key={g}
-                                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-bold ${gearMeta.color}`}
+                                  className={`inline-flex max-w-full items-center gap-1 rounded-lg border px-1.5 py-0.5 text-[10px] font-bold sm:px-2 sm:text-[11px] ${gearMeta.color}`}
                                 >
                                   <GearIcon name={g} size="xs" />
-                                  <span>{gearMeta.label}</span>
+                                  <span className="break-words">{gearMeta.label}</span>
                                 </span>
                               );
                             })}
@@ -939,19 +951,19 @@ export function GarageAndDuelView({
             onClick={() => setTagModalOpen(false)}
           >
             <div
-              className="w-full max-w-md rounded-t-3xl border border-[#1F2D45] bg-[#0F1624] p-4 pb-6 sm:rounded-3xl sm:pb-4 space-y-3 animate-slide-up"
+              className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-[#1F2D45] bg-[#0F1624] sm:rounded-3xl animate-slide-up"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F5B800]/15 text-[#FFD43B]">
+              <div className="flex shrink-0 items-start justify-between gap-2 border-b border-[#1F2D45]/70 px-4 pt-4 pb-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#F5B800]/15 text-[#FFD43B]">
                     <Hash className="h-4 w-4" />
                   </div>
-                  <div>
-                    <h3 className="text-sm font-extrabold text-white">
+                  <div className="min-w-0">
+                    <h3 className="break-words text-sm font-extrabold text-white">
                       Importar cuenta con #TAG
                     </h3>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="break-words text-[11px] text-slate-400">
                       Rellena trofeos, nivel, Gadgets, Estelares y Refuerzos al instante.
                     </p>
                   </div>
@@ -960,92 +972,101 @@ export function GarageAndDuelView({
                   type="button"
                   onClick={() => setTagModalOpen(false)}
                   aria-label="Cerrar modal"
-                  className="rounded-xl bg-[#162033] p-2 text-slate-300"
+                  className="shrink-0 rounded-xl bg-[#162033] p-2 text-slate-300 hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void handleSyncByTag();
-                }}
-                className="space-y-3"
-              >
-                <div>
-                  <label
-                    htmlFor="player-tag-input"
-                    className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300"
-                  >
-                    Tu código #TAG de Brawl Stars
-                  </label>
-                  <input
-                    id="player-tag-input"
-                    type="text"
-                    value={tagInput}
-                    onChange={(e) => setTagInput(formatInputTag(e.target.value))}
-                    placeholder="#2PP"
-                    autoCapitalize="characters"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    className="w-full rounded-2xl border border-[#1F2D45] bg-[#080C14] px-3.5 py-3 font-mono text-sm font-bold uppercase text-white placeholder:text-slate-500 focus:border-[#F5B800] focus:outline-none"
-                  />
-                  <p className="mt-1 text-[11px] text-slate-400">
-                    Lo encuentras en tu perfil dentro del juego, debajo de tu icono.
-                  </p>
-                </div>
+              <div className="flex-1 overflow-y-auto px-4 py-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-4">
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleSyncByTag();
+                  }}
+                  className="space-y-3"
+                >
+                  <div>
+                    <label
+                      htmlFor="player-tag-input"
+                      className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-slate-300"
+                    >
+                      Tu código #TAG de Brawl Stars
+                    </label>
+                    <input
+                      id="player-tag-input"
+                      type="text"
+                      value={tagInput}
+                      onChange={(e) => setTagInput(formatInputTag(e.target.value))}
+                      placeholder="#2PP"
+                      autoCapitalize="characters"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      className="w-full rounded-2xl border border-[#1F2D45] bg-[#080C14] px-3.5 py-3 font-mono text-sm font-bold uppercase text-white placeholder:text-slate-500 focus:border-[#F5B800] focus:outline-none"
+                    />
+                    <p className="mt-1 break-words text-[11px] text-slate-400">
+                      Lo encuentras en tu perfil dentro del juego, debajo de tu icono.
+                    </p>
+                  </div>
 
-                {tagFeedback && (
-                  <div
-                    className={`rounded-2xl border p-3 text-xs leading-relaxed ${
-                      tagFeedback.kind === 'info'
-                        ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                        : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
-                    }`}
-                  >
-                    <div className="flex items-start gap-2">
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                      <div className="space-y-1">
-                        <p className="font-bold">{tagFeedback.message}</p>
-                        {tagFeedback.code === 'MISSING_TOKEN' && (
-                          <p className="text-[11px] text-amber-100/80">
-                            Configura <code className="rounded bg-black/30 px-1">BRAWL_STARS_API_TOKEN</code> (y opcionalmente{' '}
-                            <code className="rounded bg-black/30 px-1">BRAWL_STARS_API_URL=https://bsproxy.royaleapi.dev/v1</code>) en Vercel → Ajustes (Settings) → Variables de entorno.
-                          </p>
-                        )}
+                  {tagFeedback && (
+                    <div
+                      className={`rounded-2xl border p-3 text-xs leading-relaxed ${
+                        tagFeedback.kind === 'info'
+                          ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
+                          : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                        <div className="min-w-0 space-y-1 break-words">
+                          <p className="font-bold">{tagFeedback.message}</p>
+                          {tagFeedback.code === 'MISSING_TOKEN' && (
+                            <p className="text-[11px] text-amber-100/80">
+                              Configura{' '}
+                              <code className="break-all rounded bg-black/30 px-1">
+                                BRAWL_STARS_API_TOKEN
+                              </code>{' '}
+                              (y opcionalmente{' '}
+                              <code className="break-all rounded bg-black/30 px-1">
+                                BRAWL_STARS_API_URL=https://bsproxy.royaleapi.dev/v1
+                              </code>
+                              ) en Vercel → Ajustes (Settings) → Variables de entorno.
+                            </p>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setTagModalOpen(false)}
-                    className="flex-1 min-h-[44px] rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2.5 text-xs font-bold text-slate-200 active:scale-95"
-                  >
-                    Seguir en manual
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={tagLoading}
-                    className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5B800] px-3 py-2.5 text-xs font-extrabold text-[#080C14] active:scale-95 disabled:opacity-60"
-                  >
-                    {tagLoading ? (
-                      <>
-                        <Loader2 className="h-4 w-4 animate-spin" />
-                        <span>Buscando...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Trophy className="h-4 w-4" />
-                        <span>Importar cuenta</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setTagModalOpen(false)}
+                      className="flex-1 min-h-[44px] rounded-xl border border-[#1F2D45] bg-[#162033] px-3 py-2.5 text-xs font-bold text-slate-200 active:scale-95"
+                    >
+                      Seguir en manual
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={tagLoading}
+                      className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F5B800] px-3 py-2.5 text-xs font-extrabold text-[#080C14] active:scale-95 disabled:opacity-60"
+                    >
+                      {tagLoading ? (
+                        <>
+                          <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+                          <span>Buscando...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Trophy className="h-4 w-4 shrink-0" />
+                          <span>Importar cuenta</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>,
           document.body
@@ -1061,35 +1082,38 @@ export function GarageAndDuelView({
             onClick={() => setImportOpen(false)}
           >
             <div
-              className="w-full max-w-md rounded-t-3xl border border-[#1F2D45] bg-[#0F1624] p-4 pb-6 sm:rounded-3xl sm:pb-4 animate-slide-up"
+              className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-[#1F2D45] bg-[#0F1624] sm:rounded-3xl animate-slide-up"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-sm font-extrabold text-white">
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#1F2D45]/70 px-4 pt-4 pb-3">
+                <h3 className="min-w-0 break-words text-sm font-extrabold text-white">
                   Importar respaldo de Mi Garaje
                 </h3>
                 <button
                   type="button"
                   onClick={() => setImportOpen(false)}
-                  className="rounded-xl bg-[#162033] p-2 text-slate-300"
+                  aria-label="Cerrar modal"
+                  className="shrink-0 rounded-xl bg-[#162033] p-2 text-slate-300 hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <textarea
-                rows={6}
-                value={importText}
-                onChange={(e) => setImportText(e.target.value)}
-                placeholder='Pega aquí el contenido de brawlmeta-garaje.json...'
-                className="w-full rounded-2xl border border-[#1F2D45] bg-[#080C14] p-3 font-mono text-xs text-slate-200 focus:border-[#1FA8FF] focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={handleImportSubmit}
-                className="mt-3 w-full rounded-xl bg-[#1FA8FF] py-3 text-xs font-extrabold text-[#080C14] active:scale-95"
-              >
-                Guardar en Mi Garaje
-              </button>
+              <div className="flex-1 overflow-y-auto px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-4">
+                <textarea
+                  rows={6}
+                  value={importText}
+                  onChange={(e) => setImportText(e.target.value)}
+                  placeholder='Pega aquí el contenido de brawlmeta-garaje.json...'
+                  className="w-full rounded-2xl border border-[#1F2D45] bg-[#080C14] p-3 font-mono text-xs text-slate-200 focus:border-[#1FA8FF] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleImportSubmit}
+                  className="mt-3 min-h-[44px] w-full rounded-xl bg-[#1FA8FF] py-3 text-xs font-extrabold text-[#080C14] active:scale-95"
+                >
+                  Guardar en Mi Garaje
+                </button>
+              </div>
             </div>
           </div>,
           document.body

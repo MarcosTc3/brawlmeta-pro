@@ -110,15 +110,15 @@ export function LiveEventsView({
 
   return (
     <section className="space-y-4 animate-fade-in">
-      <div className="flex items-start justify-between gap-2">
-        <div>
+      <div className="flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap">
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-display text-2xl font-extrabold tracking-wide text-white sm:text-3xl">
               MAPAS ACTIVOS HOY
             </h1>
             {isSupercellLive && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-300">
-                <span className="relative flex h-2 w-2">
+                <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
                 </span>
@@ -126,7 +126,7 @@ export function LiveEventsView({
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 break-words text-xs text-slate-400">
             Mejores elecciones para cada mapa. Los tuyos al Nivel 11 brillan en dorado.
           </p>
         </div>
@@ -137,7 +137,7 @@ export function LiveEventsView({
           disabled={refreshing}
           className="flex shrink-0 items-center gap-1.5 rounded-xl border border-[#1F2D45] bg-[#0F1624] px-3 py-2 text-xs font-bold text-slate-200 transition hover:border-[#1FA8FF] active:scale-95 disabled:opacity-60"
         >
-          <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-3.5 w-3.5 shrink-0 ${refreshing ? 'animate-spin' : ''}`} />
           <span>Actualizar mapas</span>
         </button>
       </div>
@@ -153,7 +153,7 @@ export function LiveEventsView({
         }`}
       >
         <Info className="mt-0.5 h-4 w-4 shrink-0" />
-        <p className="leading-relaxed">
+        <p className="min-w-0 break-words leading-relaxed">
           {rotation.isFallbackRotation
             ? 'Sin conexión temporal con la rotación en vivo; mostramos una rotación recomendada con mapas oficiales hasta el próximo reinicio (08:00 UTC).'
             : isSupercellLive
@@ -248,7 +248,7 @@ export function LiveEventsView({
                   )}
                 </button>
 
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Mejores elecciones recomendadas
                   </p>
@@ -304,19 +304,19 @@ export function LiveEventsView({
           onClick={() => setPreviewMap(null)}
         >
           <div
-            className="w-full max-w-md overflow-hidden rounded-3xl border border-[#1F2D45] bg-[#0F1624] p-4"
+            className="flex max-h-[90dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-[#1F2D45] bg-[#0F1624] p-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex items-center justify-between">
-              <div>
+            <div className="mb-3 flex shrink-0 items-start justify-between gap-2">
+              <div className="min-w-0">
                 <span className="text-xs font-bold text-[#1FA8FF]">
                   {translateMode(previewMap.gameMode.name)}
                 </span>
-                <h3 className="text-lg font-extrabold leading-tight text-white">
+                <h3 className="break-words text-lg font-extrabold leading-tight text-white">
                   {previewLabel.primary}
                 </h3>
                 {previewLabel.englishRef && (
-                  <p className="text-[11px] font-medium text-slate-400">
+                  <p className="break-words text-[11px] font-medium text-slate-400">
                     ({previewLabel.englishRef})
                   </p>
                 )}
@@ -325,18 +325,20 @@ export function LiveEventsView({
                 type="button"
                 onClick={() => setPreviewMap(null)}
                 aria-label="Cerrar mapa"
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#1F2D45] bg-[#162033] text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#1F2D45] bg-[#162033] text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <MapImageThumb
-              imageUrl={previewMap.imageUrl}
-              alt={previewLabel.primary}
-              modeColor={previewMap.gameMode?.color || '#1FA8FF'}
-              modeLabel={translateMode(previewMap.gameMode.name)}
-              className="mx-auto max-h-[65vh] min-h-[180px] w-full rounded-2xl bg-[#080C14] object-contain p-2"
-            />
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              <MapImageThumb
+                imageUrl={previewMap.imageUrl}
+                alt={previewLabel.primary}
+                modeColor={previewMap.gameMode?.color || '#1FA8FF'}
+                modeLabel={translateMode(previewMap.gameMode.name)}
+                className="mx-auto max-h-[65dvh] min-h-[180px] w-full rounded-2xl bg-[#080C14] object-contain p-2"
+              />
+            </div>
           </div>
         </div>
       )}

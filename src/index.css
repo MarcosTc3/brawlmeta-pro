@@ -17,11 +17,8 @@
     color: #f1f5f9;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overscroll-behavior-y: contain;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  body {
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -30,12 +27,14 @@
   letter-spacing: 0.02em;
 }
 
-.no-scrollbar {
+.no-scrollbar,
+.scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-.no-scrollbar::-webkit-scrollbar {
+.no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
   display: none;
 }
 
