@@ -1,6 +1,6 @@
 {
-  "lastCheckedAt": "2026-12-19T10:58:52.567Z",
-  "updatedAt": "2026-12-19T10:58:52.567Z",
+  "lastCheckedAt": "2026-12-19T13:07:11.034Z",
+  "updatedAt": "2026-12-19T13:07:11.034Z",
   "sourceStatus": "ok_brawlplanet",
   "mapsSampled": 1,
   "mapsWithStats": 1,
@@ -876,6 +876,7 @@
       ]
     },
     "rey": {
+      "id": 16000112,
       "name": "Rey",
       "winRate": 66.6,
       "useRate": 0.5,
@@ -905,6 +906,7 @@
       ]
     },
     "ruby": {
+      "id": 16000113,
       "name": "Ruby",
       "winRate": 68.1,
       "useRate": 0.7,
@@ -1044,6 +1046,7 @@
       ]
     },
     "thunder-frogs": {
+      "id": 16000111,
       "name": "Thunder Frogs",
       "winRate": 64.9,
       "useRate": 1.9,

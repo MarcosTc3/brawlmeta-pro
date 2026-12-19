@@ -1,53 +1,68 @@
 {
-  "lastCheckedAt": "2026-12-19T10:58:52.567Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni cambios de balance tras la actualización del 17 de diciembre, con Ruby y Rey consolidando su dominio absoluto en el juego competitivo.",
+  "lastCheckedAt": "2026-12-19T13:07:11.034Z",
+  "lastCheckStatus": "Radar revisado hoy: no se han registrado parches ni modificaciones de equilibrio posteriores al 17 de diciembre; la jerarquía competitiva permanece estable con Ruby y Rey como elecciones dominantes.",
   "trending": {
     "rising": [
       {
         "brawler": "Ruby",
-        "metric": "68,1 % victorias · 4 canales pro",
-        "reason": "Se consolida como la destructora más determinante del juego gracias al área de inmovilización de su Súper y su daño porcentual por salud máxima."
+        "metric": "4 canales pro · 68,1 % victorias",
+        "reason": "Se consolida como la brawler número uno del juego con su inmovilización en área y daño porcentual por salud máxima."
       },
       {
         "brawler": "Rey",
-        "metric": "66,6 % victorias · 5 canales pro",
-        "reason": "Lidera las menciones de los profesionales por su capacidad de revelar rivales en arbustos y asegurar bajas a distancia con Posición Ganadora."
+        "metric": "5 canales pro · 66,6 % victorias",
+        "reason": "Excelente tirador de élite que revela enemigos en la maleza y aprovecha su sinergia de daño junto a Ruby."
+      },
+      {
+        "brawler": "Thunder Frogs",
+        "metric": "64,9 % victorias · 1,9 % uso",
+        "reason": "Artillero demoledor que impone su ataque electrificado triangular y su transformación gigante con triple salto."
       },
       {
         "brawler": "Vince",
         "metric": "65,0 % victorias · 2,2 % uso",
-        "reason": "Mantiene un rendimiento excelente en modos de control pese a los ajustes previos a la salud de sus orugas hipercargadas."
+        "reason": "Conserva una presencia intratable en el carril central manteniendo una presión constante con sus orugas."
       },
       {
         "brawler": "Amber",
         "metric": "60,2 % victorias · 7,5 % uso",
-        "reason": "Conserva una presencia masiva y gran regularidad para castigar composiciones de tanques gracias a su control de mapa continuo."
-      },
-      {
-        "brawler": "Bea",
-        "metric": "1 canal(es) pro(s)",
-        "reason": "Fuerte presencia en competitivo esta semana (iKaoss (ES))."
+        "reason": "A pesar de sus ajustes previos, sigue ofreciendo el control de mapa continuo más fiable en Zona Restringida."
       }
     ],
     "falling": [
       {
         "brawler": "Edgar",
         "metric": "42,5 % victorias · 25,7 % uso",
-        "reason": "Su altísima popularidad en partidas casuales choca frontalmente con la abundancia de respuestas defensivas como Gale y Lou en el meta."
+        "reason": "Uso desmesurado en partidas clasificatorias que resulta ineficaz contra los abundantes controladores de zona del meta."
       },
       {
         "brawler": "Piper",
         "metric": "42,7 % victorias · 22,7 % uso",
-        "reason": "Sufre mucho para mantener distancias frente a la presión combinada y la revelación continua que imponen Ruby y Rey."
+        "reason": "Sufre enormemente en duelos a larga distancia frente a la superioridad de presión y revelado de Rey."
       },
       {
-        "brawler": "Colt",
-        "metric": "43,3 % victorias · 20,4 % uso",
-        "reason": "Su baja consistencia para asegurar impactos frente a la movilidad y ralentizaciones actuales lastra notablemente su porcentaje de victorias."
+        "brawler": "Brock",
+        "metric": "44,1 % victorias · 21,2 % uso",
+        "reason": "Pierde con asiduidad frente a defensas con escudos y proyectiles acelerados que neutralizan sus cohetes."
       }
     ]
   },
   "updates": [
+    {
+      "id": "2026-12-19-v1",
+      "category": "new_brawler",
+      "date": "19 de diciembre de 2026",
+      "title": "Nuevo brawler + revisión del radar (19 de diciembre de 2026)",
+      "summary": "El radar detectó 1 actualización(es) competitiva(s) (1 brawler(s) nuevo(s)) tras analizar estadísticas de Brawlify, jugadores pro en YouTube y notas oficiales.",
+      "changes": [
+        {
+          "brawler": "Thunder Frogs",
+          "changeType": "new_brawler",
+          "detail": "Nuevo en Tier S (Aterrizaje Absorbevida (Leech Landing) + Ranapulta (Double Jumpers))",
+          "reason": "Thunder Frogs se posiciona en lo más alto del panorama competitivo gracias a una capacidad de control de área y zonificación eléctrica sin rival. Su mecánica de impacto perimetral castiga con severidad las formaciones enemigas agrupadas, otorgándole un asombroso porcentaje de victorias del 64.9% en las modalidades de tres contra tres tras el ajuste previo a su estreno."
+        }
+      ]
+    },
     {
       "id": "2026-12-17-v1",
       "category": "new_brawler",

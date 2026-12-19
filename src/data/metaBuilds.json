@@ -9333,5 +9333,84 @@
       "Tick"
     ],
     "difficulty": 4
+  },
+  "thunder-frogs": {
+    "tier3v3": "S",
+    "tierSolo": "B",
+    "metaVerdict": "Thunder Frogs se posiciona en lo más alto del panorama competitivo gracias a una capacidad de control de área y zonificación eléctrica sin rival. Su mecánica de impacto perimetral castiga con severidad las formaciones enemigas agrupadas, otorgándole un asombroso porcentaje de victorias del 64.9% en las modalidades de tres contra tres tras el ajuste previo a su estreno.",
+    "hasBuffies": false,
+    "buffiesSummary": "Aún sin Buffies en la temporada actual.",
+    "hyperchargeName": "Static Surge",
+    "hyperchargeNameEs": "Sobrecarga estática",
+    "hyperchargeTip": "Activa la hipercarga justo antes de ejecutar el súper sobre zonas cerradas; el incremento de velocidad y daño garantiza que los impactos de los bordes del triángulo eliminen de inmediato a los rivales atrapados en el centro.",
+    "build3v3": {
+      "starPower": "Leech Landing",
+      "starPowerEs": "Aterrizaje Absorbevida",
+      "starPowerReason": "La curación del 50% del daño infligido al aterrizar el súper ofrece una resistencia colosal durante las refriegas clave, permitiendo resistir castigos continuados y mantener la posición ofensiva.",
+      "gadget": "Double Jumpers",
+      "gadgetEs": "Ranapulta",
+      "gadgetReason": "Desplegar dos ranas de forma simultánea acelera drásticamente la formación del triángulo eléctrico, cerrando rutas de escape rivales y asegurando impactos críticos de bordes en momentos cruciales.",
+      "gearsPrimary": [
+        "Daño",
+        "Enfriamiento de Gadget"
+      ],
+      "gearsPrimaryReason": "El refuerzo de daño potencia los bordes del triángulo cuando se baja del 50% de vida, mientras que acelerar la recarga del artefacto maximiza las activaciones de Ranapulta.",
+      "gearsSituational": [
+        "Escudo"
+      ],
+      "gearsSituationalReason": "Reemplaza el refuerzo de daño por escudo en enfrentamientos contra tiradores de largo alcance para evitar eliminaciones tempranas al asomarse."
+    },
+    "buildAlt": {
+      "modeLabel": "Zona Restringida y Caza de Gemas defensiva",
+      "starPower": "Swamp Stomps",
+      "starPowerEs": "Pisotones pantanosos",
+      "gadget": "Soothing Shock",
+      "gadgetEs": "Electroterapia",
+      "reason": "Configuración orientada al desgaste y al aguante sostenido en sectores estáticos donde la supervivencia prima sobre la agresividad.",
+      "gearsPrimary": [
+        "Salud",
+        "Escudo"
+      ],
+      "gearsPrimaryReason": "Asegura una regeneración rápida y un colchón de salud extra para conservar áreas disputadas sin necesidad de retroceder hacia la base.",
+      "gearsSituational": [
+        "Daño"
+      ],
+      "gearsSituationalReason": "Cambia el escudo por daño si el equipo rival cuenta con varios tanques con mucha salud que requieren un castigo continuo."
+    },
+    "howToPlay": [
+      "Apunta tu ataque básico para que los vértices exteriores del triángulo rocen a los rivales, ya que los bordes infligen un daño sustancialmente mayor que la zona central.",
+      "Coordina el despliegue del súper con el avance de tus aliados; al caer sobre los adversarios recuperarás salud de inmediato gracias a Aterrizaje Absorbevida.",
+      "Aprovecha el artefacto Ranapulta cuando tengas las tres ranas cargadas para cerrar cuellos de botella en mapas cerrados como Círculo de Fuego y Escarabajos Peleones.",
+      "Mantén las distancias frente a asesinos ágiles guardando al menos un salto de repliegue para evitar emboscadas directas."
+    ],
+    "bestModes": [
+      "Hot Zone",
+      "Gem Grab",
+      "Knockout"
+    ],
+    "bestMaps": [
+      "Ring Of Fire",
+      "Dueling Beetles",
+      "Hard Rock Mine",
+      "Parallel Plays"
+    ],
+    "avoidMaps": [
+      "Shooting Star",
+      "Deep End",
+      "Backyard Bowl"
+    ],
+    "strongAgainst": [
+      "Frank",
+      "Ash",
+      "Buster",
+      "Jacky"
+    ],
+    "weakAgainst": [
+      "Piper",
+      "Mandy",
+      "Mortis",
+      "Edgar"
+    ],
+    "difficulty": 4
   }
 }

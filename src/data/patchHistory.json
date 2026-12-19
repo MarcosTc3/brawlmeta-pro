@@ -1,13 +1,13 @@
 {
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-19",
   "seasonName": "Temporada 57: Brawlidays (Parche V70 + Llegada de Rey y Ruby)",
-  "summary": "Plantilla sincronizada al completo con 111/111 brawlers oficiales y mapas en directo desde Supercell. Ruby (#111) y Rey (#110) lideran el meta competitivo en Tier S gracias a su sinergia Pareja Poderosa, junto a los 6 nuevos lotes de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry) y los ajustes a Vince, Wendy, Amber, Shade y Gus.",
+  "summary": "Plantilla sincronizada al completo con 111/111 brawlers oficiales y mapas en directo desde Supercell. Ruby (#111) y Rey (#110) lideran el meta competitivo en Tier S gracias a su sinergia Pareja Poderosa, junto a los 6 nuevos lotes de Buffies (Lou, Gale, Mr. P, Mandy, Chester y Berry) y los ajustes a Vince, Wendy, Amber, Shade y Gus. Sincronización automática: añadidos Thunder Frogs desde Brawlify API.",
   "changes": [
     {
       "brawler": "Thunder Frogs",
       "type": "new",
       "tierChange": "Nuevo → Tier S",
-      "impact": "Artillero Legendario que ataca en triángulo electrificado y se fusiona en forma gigante con 3 saltos. Pese al recorte previo en curación, domina todos los modos 3v3."
+      "impact": "Thunder Frogs se posiciona en lo más alto del panorama competitivo gracias a una capacidad de control de área y zonificación eléctrica sin rival. Su mecánica de impacto perimetral castiga con severidad las formaciones enemigas agrupadas, otorgándole un asombroso porcentaje de victorias del 64.9% en las modalidades de tres contra tres tras el ajuste previo a su estreno."
     },
     {
       "brawler": "Rey",
