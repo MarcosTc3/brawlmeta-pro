@@ -1,6 +1,6 @@
 {
-  "lastCheckedAt": "2026-12-19T13:07:11.034Z",
-  "updatedAt": "2026-12-19T13:07:11.034Z",
+  "lastCheckedAt": "2026-12-20T11:06:50.995Z",
+  "updatedAt": "2026-12-20T11:06:50.995Z",
   "sourceStatus": "ok_brawlplanet",
   "mapsSampled": 1,
   "mapsWithStats": 1,
@@ -68,7 +68,7 @@
     "bea": {
       "id": 16000029,
       "name": "Bea",
-      "winRate": 47.3,
+      "winRate": 47.4,
       "useRate": 4.8,
       "mapsCount": 1,
       "modes": [
@@ -88,7 +88,7 @@
     "berry": {
       "id": 16000082,
       "name": "Berry",
-      "winRate": 49.1,
+      "winRate": 49.2,
       "useRate": 4.6,
       "mapsCount": 1,
       "modes": [
@@ -108,7 +108,7 @@
     "bo": {
       "id": 16000014,
       "name": "Bo",
-      "winRate": 51.2,
+      "winRate": 51.1,
       "useRate": 10.7,
       "mapsCount": 1,
       "modes": [
@@ -148,7 +148,7 @@
     "bull": {
       "id": 16000002,
       "name": "Bull",
-      "winRate": 43.5,
+      "winRate": 43.6,
       "useRate": 7.8,
       "mapsCount": 1,
       "modes": [
@@ -198,7 +198,7 @@
     "charlie": {
       "id": 16000074,
       "name": "Charlie",
-      "winRate": 50.5,
+      "winRate": 50.6,
       "useRate": 1.1,
       "mapsCount": 1,
       "modes": [
@@ -208,7 +208,7 @@
     "chester": {
       "id": 16000063,
       "name": "Chester",
-      "winRate": 50.6,
+      "winRate": 50.7,
       "useRate": 5.9,
       "mapsCount": 1,
       "modes": [
@@ -228,7 +228,7 @@
     "clancy": {
       "id": 16000083,
       "name": "Clancy",
-      "winRate": 47.1,
+      "winRate": 47.2,
       "useRate": 2.6,
       "mapsCount": 1,
       "modes": [
@@ -249,7 +249,7 @@
       "id": 16000001,
       "name": "Colt",
       "winRate": 43.3,
-      "useRate": 20.4,
+      "useRate": 20.5,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -268,7 +268,7 @@
     "cosmo": {
       "id": 16000109,
       "name": "Cosmo",
-      "winRate": 59.9,
+      "winRate": 59.8,
       "useRate": 1,
       "mapsCount": 1,
       "modes": [
@@ -339,7 +339,7 @@
       "id": 16000043,
       "name": "Edgar",
       "winRate": 42.5,
-      "useRate": 25.7,
+      "useRate": 25.6,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -348,7 +348,7 @@
     "el-primo": {
       "id": 16000010,
       "name": "El Primo",
-      "winRate": 48.6,
+      "winRate": 48.5,
       "useRate": 7.4,
       "mapsCount": 1,
       "modes": [
@@ -458,8 +458,8 @@
     "griff": {
       "id": 16000050,
       "name": "Griff",
-      "winRate": 47.6,
-      "useRate": 12.6,
+      "winRate": 47.7,
+      "useRate": 12.5,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -478,8 +478,8 @@
     "gus": {
       "id": 16000061,
       "name": "Gus",
-      "winRate": 57.2,
-      "useRate": 12.4,
+      "winRate": 57.1,
+      "useRate": 12.2,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -508,7 +508,7 @@
     "jae-yong": {
       "id": 16000093,
       "name": "Jae-Yong",
-      "winRate": 51.1,
+      "winRate": 51,
       "useRate": 0.6,
       "mapsCount": 1,
       "modes": [
@@ -518,8 +518,8 @@
     "janet": {
       "id": 16000057,
       "name": "Janet",
-      "winRate": 54,
-      "useRate": 1.8,
+      "winRate": 54.1,
+      "useRate": 1.9,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -589,7 +589,7 @@
       "id": 16000023,
       "name": "Leon",
       "winRate": 43,
-      "useRate": 6.5,
+      "useRate": 6.4,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -608,7 +608,7 @@
     "lola": {
       "id": 16000053,
       "name": "Lola",
-      "winRate": 52.4,
+      "winRate": 52.5,
       "useRate": 1,
       "mapsCount": 1,
       "modes": [
@@ -618,7 +618,7 @@
     "lou": {
       "id": 16000041,
       "name": "Lou",
-      "winRate": 54.8,
+      "winRate": 54.9,
       "useRate": 4.4,
       "mapsCount": 1,
       "modes": [
@@ -649,7 +649,7 @@
       "id": 16000065,
       "name": "Mandy",
       "winRate": 46.8,
-      "useRate": 13.9,
+      "useRate": 14,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -668,7 +668,7 @@
     "meeple": {
       "id": 16000089,
       "name": "Meeple",
-      "winRate": 50.8,
+      "winRate": 50.7,
       "useRate": 1.9,
       "mapsCount": 1,
       "modes": [
@@ -678,7 +678,7 @@
     "meg": {
       "id": 16000052,
       "name": "Meg",
-      "winRate": 44.4,
+      "winRate": 44.5,
       "useRate": 2.9,
       "mapsCount": 1,
       "modes": [
@@ -688,7 +688,7 @@
     "melodie": {
       "id": 16000078,
       "name": "Melodie",
-      "winRate": 54.7,
+      "winRate": 54.8,
       "useRate": 10.3,
       "mapsCount": 1,
       "modes": [
@@ -729,7 +729,7 @@
       "id": 16000011,
       "name": "Mortis",
       "winRate": 45.1,
-      "useRate": 22.3,
+      "useRate": 22.4,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -739,7 +739,7 @@
       "id": 16000031,
       "name": "Mr. P",
       "winRate": 56.6,
-      "useRate": 4.2,
+      "useRate": 4.3,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -768,7 +768,7 @@
     "nita": {
       "id": 16000008,
       "name": "Nita",
-      "winRate": 46.5,
+      "winRate": 46.6,
       "useRate": 6.4,
       "mapsCount": 1,
       "modes": [
@@ -788,7 +788,7 @@
     "ollie": {
       "id": 16000090,
       "name": "Ollie",
-      "winRate": 53.6,
+      "winRate": 53.5,
       "useRate": 1.1,
       "mapsCount": 1,
       "modes": [
@@ -839,7 +839,7 @@
       "id": 16000099,
       "name": "Pierce",
       "winRate": 54.2,
-      "useRate": 4.8,
+      "useRate": 4.7,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -848,8 +848,8 @@
     "piper": {
       "id": 16000015,
       "name": "Piper",
-      "winRate": 42.7,
-      "useRate": 22.7,
+      "winRate": 42.6,
+      "useRate": 22.8,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -859,7 +859,7 @@
       "id": 16000013,
       "name": "Poco",
       "winRate": 45.6,
-      "useRate": 6.2,
+      "useRate": 6.1,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -868,7 +868,7 @@
     "r-t": {
       "id": 16000066,
       "name": "R-T",
-      "winRate": 57.9,
+      "winRate": 58,
       "useRate": 1.6,
       "mapsCount": 1,
       "modes": [
@@ -878,7 +878,7 @@
     "rey": {
       "id": 16000112,
       "name": "Rey",
-      "winRate": 66.6,
+      "winRate": 66.2,
       "useRate": 0.5,
       "mapsCount": 1,
       "modes": [
@@ -888,8 +888,8 @@
     "rico": {
       "id": 16000004,
       "name": "Rico",
-      "winRate": 46.7,
-      "useRate": 17,
+      "winRate": 46.6,
+      "useRate": 16.9,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -908,8 +908,8 @@
     "ruby": {
       "id": 16000113,
       "name": "Ruby",
-      "winRate": 68.1,
-      "useRate": 0.7,
+      "winRate": 67.6,
+      "useRate": 0.8,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -918,7 +918,7 @@
     "ruffs": {
       "id": 16000044,
       "name": "Ruffs",
-      "winRate": 53.8,
+      "winRate": 53.7,
       "useRate": 1.2,
       "mapsCount": 1,
       "modes": [
@@ -948,8 +948,8 @@
     "shade": {
       "id": 16000086,
       "name": "Shade",
-      "winRate": 57.7,
-      "useRate": 11,
+      "winRate": 57.5,
+      "useRate": 10.7,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -958,7 +958,7 @@
     "shelly": {
       "id": 16000000,
       "name": "Shelly",
-      "winRate": 39.1,
+      "winRate": 39.2,
       "useRate": 4.6,
       "mapsCount": 1,
       "modes": [
@@ -1009,7 +1009,7 @@
       "id": 16000105,
       "name": "Starr Nova",
       "winRate": 57,
-      "useRate": 4.5,
+      "useRate": 4.6,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -1018,7 +1018,7 @@
     "stu": {
       "id": 16000045,
       "name": "Stu",
-      "winRate": 50.2,
+      "winRate": 50.3,
       "useRate": 5.9,
       "mapsCount": 1,
       "modes": [
@@ -1028,8 +1028,8 @@
     "surge": {
       "id": 16000038,
       "name": "Surge",
-      "winRate": 45.6,
-      "useRate": 11.3,
+      "winRate": 45.7,
+      "useRate": 11.4,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -1038,7 +1038,7 @@
     "tara": {
       "id": 16000017,
       "name": "Tara",
-      "winRate": 46.9,
+      "winRate": 47,
       "useRate": 3.5,
       "mapsCount": 1,
       "modes": [
@@ -1068,7 +1068,7 @@
     "trunk": {
       "id": 16000096,
       "name": "Trunk",
-      "winRate": 55.2,
+      "winRate": 55.1,
       "useRate": 1.1,
       "mapsCount": 1,
       "modes": [
@@ -1079,7 +1079,7 @@
       "id": 16000110,
       "name": "Vince",
       "winRate": 65,
-      "useRate": 2.2,
+      "useRate": 2.3,
       "mapsCount": 1,
       "modes": [
         "Global"
@@ -1108,7 +1108,7 @@
     "ziggy": {
       "id": 16000098,
       "name": "Ziggy",
-      "winRate": 50,
+      "winRate": 50.1,
       "useRate": 0.8,
       "mapsCount": 1,
       "modes": [

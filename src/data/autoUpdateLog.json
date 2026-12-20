@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-19T13:07:11.034Z",
-  "lastCheckStatus": "Radar revisado hoy: no se han registrado parches ni modificaciones de equilibrio posteriores al 17 de diciembre; la jerarquía competitiva permanece estable con Ruby y Rey como elecciones dominantes.",
+  "lastCheckedAt": "2026-12-20T11:06:50.995Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni oscilaciones anómalas en el metajuego; Ruby, Rey y Thunder Frogs continúan reinando en la escena competitiva.",
   "trending": {
     "rising": [
       {
-        "brawler": "Ruby",
-        "metric": "4 canales pro · 68,1 % victorias",
-        "reason": "Se consolida como la brawler número uno del juego con su inmovilización en área y daño porcentual por salud máxima."
+        "brawler": "Rey",
+        "metric": "5 canales pro · 66,2 % Victorias",
+        "reason": "Dominio indiscutible entre los jugadores profesionales como tirador de élite gracias a su revelación de arbustos y su sinergia de Pareja Poderosa."
       },
       {
-        "brawler": "Rey",
-        "metric": "5 canales pro · 66,6 % victorias",
-        "reason": "Excelente tirador de élite que revela enemigos en la maleza y aprovecha su sinergia de daño junto a Ruby."
+        "brawler": "Ruby",
+        "metric": "4 canales pro · 67,6 % Victorias",
+        "reason": "Líder absoluta en porcentaje de victorias global, destacando por su control de masas y el daño porcentual por salud máxima de su Súper."
       },
       {
         "brawler": "Thunder Frogs",
-        "metric": "64,9 % victorias · 1,9 % uso",
-        "reason": "Artillero demoledor que impone su ataque electrificado triangular y su transformación gigante con triple salto."
+        "metric": "64,9 % Victorias · 1,9 % Uso",
+        "reason": "Consolida un control de zona implacable con su impacto perimetral eléctrico frente a composiciones enemigas agrupadas."
       },
       {
         "brawler": "Vince",
-        "metric": "65,0 % victorias · 2,2 % uso",
-        "reason": "Conserva una presencia intratable en el carril central manteniendo una presión constante con sus orugas."
+        "metric": "65,0 % Victorias · 2,3 % Uso",
+        "reason": "Mantiene una efectividad sobresaliente en manos expertas a pesar de los ajustes previos a sus orugas hipercargadas."
       },
       {
         "brawler": "Amber",
-        "metric": "60,2 % victorias · 7,5 % uso",
-        "reason": "A pesar de sus ajustes previos, sigue ofreciendo el control de mapa continuo más fiable en Zona Restringida."
+        "metric": "60,2 % Victorias · 7,5 % Uso",
+        "reason": "Excelente equilibrio entre presencia continua en partidas clasificatorias y una de las tasas de éxito más altas del metajuego."
       }
     ],
     "falling": [
       {
         "brawler": "Edgar",
-        "metric": "42,5 % victorias · 25,7 % uso",
-        "reason": "Uso desmesurado en partidas clasificatorias que resulta ineficaz contra los abundantes controladores de zona del meta."
+        "metric": "42,5 % Victorias · 25,6 % Uso",
+        "reason": "Sufre un porcentaje de victorias pésimo debido a la saturación de elecciones populares y al dominio de respuestas defensivas eficaces."
       },
       {
         "brawler": "Piper",
-        "metric": "42,7 % victorias · 22,7 % uso",
-        "reason": "Sufre enormemente en duelos a larga distancia frente a la superioridad de presión y revelado de Rey."
+        "metric": "42,6 % Victorias · 22,8 % Uso",
+        "reason": "Se ve completamente eclipsada en los duelos de tiradores de élite por la presión y el alcance de Rey."
       },
       {
         "brawler": "Brock",
-        "metric": "44,1 % victorias · 21,2 % uso",
-        "reason": "Pierde con asiduidad frente a defensas con escudos y proyectiles acelerados que neutralizan sus cohetes."
+        "metric": "44,1 % Victorias · 21,2 % Uso",
+        "reason": "Poco castigo efectivo frente a las formaciones con escudos y el asedio constante de proyectiles rápidos en el meta actual."
       }
     ]
   },
