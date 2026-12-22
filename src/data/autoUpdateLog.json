@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-21T13:29:27.690Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni oscilaciones anómalas en el meta competitivo respecto al registro del 19 de diciembre; Ruby, Rey y Melodie mantienen su excelente dinámica.",
+  "lastCheckedAt": "2026-12-22T12:57:03.418Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni oscilaciones anómalas de nivel desde el 19 de diciembre; se confirma el dominio absoluto de Ruby, Rey y Thunder Frogs en el juego competitivo.",
   "trending": {
     "rising": [
       {
         "brawler": "Ruby",
-        "metric": "5 canales pro · 67,3% victorias",
-        "reason": "Mantiene el liderato absoluto del juego gracias a su control de área, daño porcentual devastador y sinergia directa con Rey."
+        "metric": "3 canales pro · 66,8% victorias",
+        "reason": "Mantiene el liderato absoluto en porcentaje de victorias gracias al devastador control de su Súper y la efectividad de su Hipercarga."
       },
       {
         "brawler": "Rey",
-        "metric": "5 canales pro · 66,0% victorias",
-        "reason": "Consolidado como el tirador de élite de referencia por su capacidad de revelar enemigos en la hierba y la presión constante de su súper."
-      },
-      {
-        "brawler": "Melodie",
-        "metric": "+0,4% uso · 55,0% victorias",
-        "reason": "Continúa en ascenso en Atraco y Balón Brawl tras conservar sus notas orbitales potenciadas y la retención de cargas tras reaparecer."
+        "metric": "2 canales pro · 65,6% victorias",
+        "reason": "Tirador de élite implacable en carriles abiertos que maximiza su rendimiento al combinarse con Ruby mediante su sinergia de pareja."
       },
       {
         "brawler": "Thunder Frogs",
-        "metric": "64,7% victorias · 2,1% uso",
-        "reason": "Efectividad altísima en partidas de tres contra tres al castigar con gran severidad a formaciones enemigas agrupadas."
+        "metric": "64,6% victorias · 2,2% uso",
+        "reason": "Su asfixiante zonificación eléctrica castiga severamente a los equipos que avanzan agrupados en modalidades de tres contra tres."
       },
       {
         "brawler": "Vince",
-        "metric": "65,0% victorias · 2,4% uso",
-        "reason": "Se sostiene con gran solidez en el juego de control gracias a su desgaste a distancia y generación de presión continua."
+        "metric": "65,0% victorias · 2,5% uso",
+        "reason": "Conserva un porcentaje de victorias sobresaliente tras los ajustes gracias a su capacidad de presión sostenida con orugas."
+      },
+      {
+        "brawler": "Cosmo",
+        "metric": "59,6% victorias · 0,9% uso",
+        "reason": "La inmovilización de su Hipercarga Captura cósmica y su aumento de salud le permiten resolver enfrentamientos clave."
       }
     ],
     "falling": [
       {
-        "brawler": "Gus",
-        "metric": "-0,4% uso · 57,0% victorias",
-        "reason": "Pierde cuota de elección de forma progresiva ante la preferencia de apoyos con mayor capacidad ofensiva inmediata."
-      },
-      {
         "brawler": "Edgar",
-        "metric": "42,6% victorias · 25,8% uso",
-        "reason": "Sufre un porcentaje de victorias pésimo por el dominio abrumador de brawlers anti-tanques y asesinos como Gale y Lou."
+        "metric": "25,5% uso · 42,3% victorias",
+        "reason": "Su desmedida popularidad contrasta con un pobre porcentaje de victorias al ser neutralizado con facilidad por el control reinante."
       },
       {
         "brawler": "Piper",
-        "metric": "42,6% victorias · 22,6% uso",
-        "reason": "Su eficacia decae en duelos de larga distancia frente a la presión más consistente y revelación de Rey."
+        "metric": "22,6% uso · 42,8% victorias",
+        "reason": "Pierde eficacia en duelos a larga distancia frente a la presión coordinada de los nuevos tiradores y las barreras protectoras."
+      },
+      {
+        "brawler": "Brock",
+        "metric": "21,1% uso · 43,9% victorias",
+        "reason": "Rendimiento deficiente lastrado por su baja cadencia de disparo ante formaciones con alta regeneración y escudos."
       }
     ]
   },
