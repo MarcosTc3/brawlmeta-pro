@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-22T12:57:03.418Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni oscilaciones anómalas de nivel desde el 19 de diciembre; se confirma el dominio absoluto de Ruby, Rey y Thunder Frogs en el juego competitivo.",
+  "lastCheckedAt": "2026-12-23T12:39:37.697Z",
+  "lastCheckStatus": "Radar revisado hoy: no se registran parches oficiales ni alteraciones de nivel; el panorama competitivo continúa estable bajo el dominio de la pareja mítica.",
   "trending": {
     "rising": [
       {
         "brawler": "Ruby",
-        "metric": "3 canales pro · 66,8% victorias",
-        "reason": "Mantiene el liderato absoluto en porcentaje de victorias gracias al devastador control de su Súper y la efectividad de su Hipercarga."
+        "metric": "3 canales pro · 66,5% victorias",
+        "reason": "Se consolida como la destructora más determinante del juego gracias a la inmovilización de su súper y el castigo por daño porcentual de vida máxima."
       },
       {
         "brawler": "Rey",
-        "metric": "2 canales pro · 65,6% victorias",
-        "reason": "Tirador de élite implacable en carriles abiertos que maximiza su rendimiento al combinarse con Ruby mediante su sinergia de pareja."
+        "metric": "2 canales pro · 65,3% victorias",
+        "reason": "Excelente rendimiento a larga distancia, revelando rivales en la maleza y ejecutando disparos certeros al combinar su súper con su compañera de sinergia."
       },
       {
         "brawler": "Thunder Frogs",
-        "metric": "64,6% victorias · 2,2% uso",
-        "reason": "Su asfixiante zonificación eléctrica castiga severamente a los equipos que avanzan agrupados en modalidades de tres contra tres."
+        "metric": "64,5% victorias · 2,2% uso",
+        "reason": "Impresionante control perimetral que desbarata formaciones agrupadas en modos de objetivo fijo como Zona Restringida y Atrapagemas."
       },
       {
         "brawler": "Vince",
-        "metric": "65,0% victorias · 2,5% uso",
-        "reason": "Conserva un porcentaje de victorias sobresaliente tras los ajustes gracias a su capacidad de presión sostenida con orugas."
+        "metric": "65,0% victorias · 2,6% uso",
+        "reason": "Conserva una efectividad altísima en manos expertas una vez cargado, dominando los intercambios cuerpo a cuerpo con gran solvencia."
       },
       {
-        "brawler": "Cosmo",
-        "metric": "59,6% victorias · 0,9% uso",
-        "reason": "La inmovilización de su Hipercarga Captura cósmica y su aumento de salud le permiten resolver enfrentamientos clave."
+        "brawler": "Amber",
+        "metric": "60,0% victorias · 7,4% uso",
+        "reason": "Mantiene un elevado porcentaje de victorias y un uso masivo gracias a su constante presión de fuego y zonificación continua del terreno."
       }
     ],
     "falling": [
       {
         "brawler": "Edgar",
         "metric": "25,5% uso · 42,3% victorias",
-        "reason": "Su desmedida popularidad contrasta con un pobre porcentaje de victorias al ser neutralizado con facilidad por el control reinante."
+        "reason": "Altísima popularidad en partidas convencionales pero con resultados pésimos al chocar frontalmente contra el control helado de Gale y Lou."
       },
       {
         "brawler": "Piper",
         "metric": "22,6% uso · 42,8% victorias",
-        "reason": "Pierde eficacia en duelos a larga distancia frente a la presión coordinada de los nuevos tiradores y las barreras protectoras."
+        "reason": "Pierde terreno en los duelos de tiradores de élite frente a la consistencia y detección de arbustos que ofrece Rey."
       },
       {
-        "brawler": "Brock",
-        "metric": "21,1% uso · 43,9% victorias",
-        "reason": "Rendimiento deficiente lastrado por su baja cadencia de disparo ante formaciones con alta regeneración y escudos."
+        "brawler": "Mortis",
+        "metric": "22,8% uso · 45,0% victorias",
+        "reason": "Sufre enormemente para cerrar bajas ante la abundancia de ralentizaciones, trampas e inmovilizaciones presentes en las composiciones actuales."
       }
     ]
   },
