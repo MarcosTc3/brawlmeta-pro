@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-24T12:46:39.244Z",
-  "lastCheckStatus": "Radar revisado hoy: se verificaron las estadísticas en vivo y los registros oficiales sin detectarse nuevos parches ni variaciones de nivel, consolidando la estabilidad del meta de Brawlidays.",
+  "lastCheckedAt": "2026-12-25T12:35:04.449Z",
+  "lastCheckStatus": "Radar revisado hoy: Sin cambios de equilibrio ni parches oficiales tras el 19 de diciembre; el metajuego se mantiene estable con Ruby y Rey liderando la efectividad competitiva.",
   "trending": {
     "rising": [
       {
         "brawler": "Ruby",
-        "metric": "66,3% Victorias · 2 canales pro",
-        "reason": "Mantiene el liderato absoluto en porcentaje de victorias gracias al control zonal de su Súper y la sinergia letal de Pareja Poderosa."
+        "metric": "3 canales pro · 66,2 % Victorias",
+        "reason": "Líder indiscutible del metajuego gracias a su inmovilización en área con daño porcentual y a la sinergia Pareja Poderosa junto a Rey en tres contra tres."
       },
       {
         "brawler": "Rey",
-        "metric": "65,0% Victorias · 2 canales pro",
-        "reason": "Eficacia sobresaliente como tirador de élite marcando objetivos en arbustos y castigando a larga distancia junto a Ruby."
-      },
-      {
-        "brawler": "Vince",
-        "metric": "65,0% Victorias · 2,6% Uso",
-        "reason": "Excelente consistencia en modos de tres contra tres al aprovechar al máximo su conjunto de habilidades cargado."
+        "metric": "2 canales pro · 64,7 % Victorias",
+        "reason": "Tirador de élite con gran rendimiento por su capacidad de marcar rivales dentro de arbustos y castigar a distancia sin exponerse."
       },
       {
         "brawler": "Thunder Frogs",
-        "metric": "64,4% Victorias · 2,2% Uso",
-        "reason": "Dominio constante en el control de mapa y castigo a formaciones enemigas agrupadas mediante daño perimetral."
+        "metric": "64,2 % Victorias · 2,3 % Uso",
+        "reason": "Mantiene una efectividad sobresaliente en el control perimetral y zonificación eléctrica contra composiciones agrupadas."
       },
       {
-        "brawler": "Amber",
-        "metric": "60,1% Victorias · 7,2% Uso",
-        "reason": "Gran presencia competitiva manteniendo un elevado porcentaje de victorias con una tasa de elección muy destacada."
+        "brawler": "Vince",
+        "metric": "65,0 % Victorias · 2,6 % Uso",
+        "reason": "Se consolida como una de las mejores elecciones estables en modos por objetivos cuando cuenta con apoyo en su carril."
+      },
+      {
+        "brawler": "Mandy",
+        "metric": "2 canales pro · Cobertura constante",
+        "reason": "Mantiene relevancia en mapas despejados tras sus ajustes de Caramelización, destacando en el análisis de los jugadores profesionales."
       }
     ],
     "falling": [
       {
         "brawler": "Edgar",
-        "metric": "42,6% Victorias · 25,8% Uso",
-        "reason": "Uso masivo en partidas informales pero severamente castigado en partidas clasificatorias frente a composiciones organizadas."
+        "metric": "25,8 % Uso · 42,6 % Victorias",
+        "reason": "Su altísima popularidad en partidas informales contrasta con su bajo éxito competitivo ante la abundancia de respuestas anti-tanques y asesinos."
       },
       {
         "brawler": "Piper",
-        "metric": "42,6% Victorias · 22,7% Uso",
-        "reason": "Sufre un porcentaje de victorias muy deficiente debido a la sobreutilización y a la presión de los nuevos líderes del meta."
+        "metric": "22,8 % Uso · 42,6 % Victorias",
+        "reason": "Sufre para mantener presencia y efectividad directa frente al asedio de tiradores con detección en arbustos y la presión constante de la vanguardia."
       },
       {
         "brawler": "Brock",
-        "metric": "43,9% Victorias · 21,1% Uso",
-        "reason": "Rendimiento bajo al verse superado en los intercambios directos por tiradores con mayor impacto e inmovilización."
+        "metric": "21,0 % Uso · 43,9 % Victorias",
+        "reason": "Presenta dificultades para asegurar objetivos y cerrar eliminaciones ante defensas reforzadas con escudos y ralentizaciones continuas."
       }
     ]
   },
