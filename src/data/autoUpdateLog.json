@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-25T12:35:04.449Z",
-  "lastCheckStatus": "Radar revisado hoy: Sin cambios de equilibrio ni parches oficiales tras el 19 de diciembre; el metajuego se mantiene estable con Ruby y Rey liderando la efectividad competitiva.",
+  "lastCheckedAt": "2026-12-26T11:54:59.179Z",
+  "lastCheckStatus": "Radar revisado hoy: no se registran nuevos parches oficiales ni variaciones drásticas en las configuraciones, manteniéndose un meta estable liderado con solidez por las incorporaciones recientes.",
   "trending": {
     "rising": [
       {
         "brawler": "Ruby",
-        "metric": "3 canales pro · 66,2 % Victorias",
-        "reason": "Líder indiscutible del metajuego gracias a su inmovilización en área con daño porcentual y a la sinergia Pareja Poderosa junto a Rey en tres contra tres."
+        "metric": "66,0 % victorias · 3 canales pro",
+        "reason": "Mantiene el liderato absoluto en porcentaje de victorias gracias a su control de zonas y la enorme presión de su Súper con daño porcentual."
       },
       {
         "brawler": "Rey",
-        "metric": "2 canales pro · 64,7 % Victorias",
-        "reason": "Tirador de élite con gran rendimiento por su capacidad de marcar rivales dentro de arbustos y castigar a distancia sin exponerse."
+        "metric": "64,5 % victorias · 2 canales pro",
+        "reason": "Consolidado en la cima competitiva como tirador de élite gracias a su revelación de arbustos y la letal sinergia de Pareja Poderosa junto a Ruby."
       },
       {
         "brawler": "Thunder Frogs",
-        "metric": "64,2 % Victorias · 2,3 % Uso",
-        "reason": "Mantiene una efectividad sobresaliente en el control perimetral y zonificación eléctrica contra composiciones agrupadas."
+        "metric": "64,1 % victorias · 2,4 % uso",
+        "reason": "Su zonificación eléctrica perimetral continúa castigando con contundencia a los equipos que avanzan agrupados en partidas de tres contra tres."
       },
       {
         "brawler": "Vince",
-        "metric": "65,0 % Victorias · 2,6 % Uso",
-        "reason": "Se consolida como una de las mejores elecciones estables en modos por objetivos cuando cuenta con apoyo en su carril."
+        "metric": "64,9 % victorias · 2,6 % uso",
+        "reason": "Pese a los ajustes a la baja en su Hipercarga, se mantiene extremadamente solvente como una de las opciones con mejor rendimiento del juego."
       },
       {
-        "brawler": "Mandy",
-        "metric": "2 canales pro · Cobertura constante",
-        "reason": "Mantiene relevancia en mapas despejados tras sus ajustes de Caramelización, destacando en el análisis de los jugadores profesionales."
+        "brawler": "Amber",
+        "metric": "60,0 % victorias · 7,2 % uso",
+        "reason": "Excelente equilibrio entre alta presencia y efectividad, asegurando el dominio espacial del mapa frente a composiciones estándar."
       }
     ],
     "falling": [
       {
         "brawler": "Edgar",
-        "metric": "25,8 % Uso · 42,6 % Victorias",
-        "reason": "Su altísima popularidad en partidas informales contrasta con su bajo éxito competitivo ante la abundancia de respuestas anti-tanques y asesinos."
+        "metric": "42,6 % victorias · 25,8 % uso",
+        "reason": "Sufre un desplome severo en efectividad debido a la saturación de elecciones populares y al férreo control defensivo del meta actual."
       },
       {
         "brawler": "Piper",
-        "metric": "22,8 % Uso · 42,6 % Victorias",
-        "reason": "Sufre para mantener presencia y efectividad directa frente al asedio de tiradores con detección en arbustos y la presión constante de la vanguardia."
+        "metric": "42,5 % victorias · 22,8 % uso",
+        "reason": "Rendimiento muy castigado al no poder competir contra la presión constante de los nuevos personajes y el dominio de Rey en duelos a larga distancia."
       },
       {
-        "brawler": "Brock",
-        "metric": "21,0 % Uso · 43,9 % Victorias",
-        "reason": "Presenta dificultades para asegurar objetivos y cerrar eliminaciones ante defensas reforzadas con escudos y ralentizaciones continuas."
+        "brawler": "Mortis",
+        "metric": "45,1 % victorias · 22,8 % uso",
+        "reason": "Su alta tasa de selección en partidas casuales no se traduce en victorias ante la abundancia de escudos y herramientas de contención."
       }
     ]
   },
