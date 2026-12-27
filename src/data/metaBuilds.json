@@ -341,29 +341,29 @@
   "shade": {
     "tier3v3": "B",
     "tierSolo": "B",
-    "metaVerdict": "Golpeado por los ajustes a la baja de noviembre (menos vida, Súper de 4s y menor escudo en Sudadera antibalas), pero sigue siendo un terror en mapas con muros gruesos gracias a sus Buffies.",
+    "metaVerdict": "A pesar de las reducciones en salud y duración de su Forma Incorpórea, sus Buffies le otorgan un tremendo potencial de emboscada a través de muros gruesos, manteniéndolo como un asesino muy efectivo en manos precisas.",
     "hasBuffies": true,
-    "buffiesSummary": "Brazos largos Buffie atrae al centro del abrazo; Aparición abrumadora Buffie da 400 de escudo; Esprint espectral Buffie reduce enfriamiento de gadget en críticos; Sudadera antibalas Buffie alarga el Súper +2s.",
+    "buffiesSummary": "Brazos largos con Buffie atrae a los adversarios hacia el centro del ataque; Aparición abrumadora otorga escudo al aterrizar; Esprint espectral reduce enfriamientos tras golpes críticos; Sudadera antibalas amplía la Forma Incorpórea dos segundos adicionales.",
     "hyperchargeName": "The Frightener",
     "hyperchargeNameEs": "Maestro del miedo",
-    "hyperchargeTip": "Con su Buffie aumenta un 50% el tamaño y daño del centro del abrazo y te cura dentro de muros: úsalo para aniquilar equipos apiñados.",
+    "hyperchargeTip": "Amplía el tamaño y daño del núcleo de su ataque y proporciona curación dentro de muros: aprovéchalo para sorprender a escuadrones agrupados.",
     "build3v3": {
       "starPower": "Hardened Hoodie",
       "starPowerEs": "Sudadera antibalas",
-      "starPowerReason": "El 20% de reducción de daño más los +2s extra de duración de su Buffie compensan el ajuste a la baja a 4s de su Forma Incorpórea.",
+      "starPowerReason": "La reducción de daño sumada a los dos segundos adicionales de duración que aporta su Buffie compensan la limitación base de su Súper.",
       "gadget": "Longarms",
       "gadgetEs": "Brazos largos",
-      "gadgetReason": "Extiende un 50% el alcance del siguiente golpe y con su Buffie arrastra al rival hacia el centro crítico.",
+      "gadgetReason": "Aumenta un 50 % el alcance del siguiente golpe y su Buffie activo arrastra a las víctimas directamente hacia el núcleo de impacto crítico.",
       "gearsPrimary": [
         "Velocidad",
         "Daño"
       ],
-      "gearsPrimaryReason": "Velocidad junto a los arbustos cerca de muros facilita cargar tu rasgo sin exponerte, y Daño asegura borrar en críticos dentro del Súper.",
+      "gearsPrimaryReason": "Al disponer de Buffies solo puede equipar refuerzos superespeciales; Velocidad facilita acechar pegado a los muros y Daño asegura derribos inmediatos.",
       "gearsSituational": [
         "Escudo",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Velocidad por Escudo en mapas con poca hierba para compensar su vida base baja, o por Enfriamiento de Gadget para alargar tu alcance más seguido."
+      "gearsSituationalReason": "Cambia Velocidad por Escudo en escenarios sin maleza para compensar su baja salud, o por Enfriamiento de Gadget para utilizar Brazos largos más veces."
     },
     "buildAlt": {
       "modeLabel": "Noqueo / Duelos",
@@ -371,23 +371,23 @@
       "starPowerEs": "Esprint espectral",
       "gadget": "Jump Scare",
       "gadgetEs": "Aparición abrumadora",
-      "reason": "El salto con miedo de 0.5s y el boost de velocidad tras acertar críticos sorprenden detrás de esquinas en duelos cortos.",
+      "reason": "El salto con efecto de miedo y la aceleración al acertar golpes críticos permiten resolver enfrentamientos directos sin dar margen de reacción.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "En Noqueo y Duelos con menos arbustos, Escudo evita que caigas de dos golpes antes de cargar Forma Incorpórea y Daño remata tras Aparición abrumadora.",
+      "gearsPrimaryReason": "En modalidades de eliminación directa, Escudo evita caídas ante proyectiles fortuitos y Daño maximiza la contundencia tras saltar sobre la víctima.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas arbustivos (Barranco del Brazo de Oro) o por Enfriamiento de Gadget para aprovechar antes el escudo del gadget."
+      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas con vegetación perimetral, o por Enfriamiento de Gadget para disponer del salto defensivo con mayor frecuencia."
     },
     "howToPlay": [
-      "Carga tu rasgo manteniéndote pegado al otro lado de los muros donde esté el rival antes de exponerte.",
-      "Alinea siempre al enemigo en el centro del cono para hacer daño crítico y maximizar la velocidad.",
-      "Al cruzar paredes con el Súper, esquiva proyectiles y busca flanquear al lanzador o soporte rival.",
-      "No fuerces entradas a campo abierto desde noviembre: con 3400 de vida base caes rápido si fallas el Súper."
+      "Carga tu rasgo pasivo permaneciendo pegado al reverso de los muros cerca de donde patrullan los oponentes sin exponerte.",
+      "Centra minuciosamente la retícula de ataque para golpear con el núcleo del cono y aplicar el daño crítico indispensable.",
+      "Atraviesa estructuras con la Forma Incorpórea para aislar y eliminar a los lanzadores o soportes que busquen protección tras obstáculos.",
+      "Evita deambular por espacios despejados, pues su reducida reserva de salud lo hace vulnerable frente a tiradores de largo alcance."
     ],
     "bestModes": [
       "Brawl Ball",
@@ -2024,53 +2024,53 @@
   "melodie": {
     "tier3v3": "A",
     "tierSolo": "A",
-    "metaVerdict": "¡Gran subida tras los mejoras de noviembre! Más daño en nota básica (500), más daño en notas orbitales (1000) y ya no pierde cargas de Súper sin usar al morir: reina absoluta en Atraco y top en Balón Brawl.",
+    "metaVerdict": "Mantiene un rendimiento temible en los modos de avance dinámico gracias a la mejora en sus notas orbitales y a la conservación de cargas de Súper tras ser derrotada, aunque registra un uso ligeramente más moderado en composiciones tradicionales.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "buffiesSummary": "Aún sin Buffies en la temporada actual.",
     "hyperchargeName": "Flash Mob",
-    "hyperchargeNameEs": "Flash Mob",
-    "hyperchargeTip": "Cada impulso genera una nota Hipercargada extra hasta alcanzar 6 notas orbitando a la vez: destroza cajas de Atraco y tanques al instante.",
+    "hyperchargeNameEs": "Flashmob",
+    "hyperchargeTip": "Cada desplazamiento genera una nota adicional hasta alcanzar seis en total: ejecútalo sobre la caja fuerte o agrupaciones enemigas para aniquilarlas en segundos.",
     "build3v3": {
       "starPower": "Fast Beats",
       "starPowerEs": "Crescendo",
-      "starPowerReason": "Ganar hasta +18% de velocidad (+36% en Hipercarga) con las notas orbitando la vuelve inalcanzable para esquivar tiros.",
+      "starPowerReason": "Obtener hasta un 18 % adicional de velocidad de movimiento con tres notas orbitales te permite esquivar proyectiles con extrema facilidad.",
       "gadget": "Interlude",
       "gadgetEs": "Interludio",
-      "gadgetReason": "El escudo proporcional a tus notas activas te da muchísimo aguante para sobrevivir al llegar sobre la caja o el equipo rival.",
+      "gadgetReason": "Genera un escudo porcentual por cada nota activa, aportando la supervivencia necesaria para entrar en combate cercano sin caer derrotada.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "Escudo combina con el escudo extra de Interludio para aguantar varios impulsos seguidos y Daño dispara la letalidad de las notas girando cerca del rival.",
+      "gearsPrimaryReason": "Escudo absorbe el hostigamiento inicial mientras cargas notas a distancia y Daño convierte el roce de sus notas orbitales en una amenaza letal.",
       "gearsSituational": [
         "Salud",
         "Velocidad"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Salud si rotas continuamente en Balón Brawl o por Velocidad en Campos Furtivos para presionar sin gastar impulsos."
+      "gearsSituationalReason": "Cambia Escudo por Salud en rotaciones continuas de Balón Brawl, o por Velocidad en mapas con abundante maleza como Campos Furtivos."
     },
     "buildAlt": {
-      "modeLabel": "Atraco / Daño sostenido a caja",
+      "modeLabel": "Atraco / Daño continuo a caja",
       "starPower": "Extended Mix",
       "starPowerEs": "Bis",
       "gadget": "Perfect Pitch",
       "gadgetEs": "Entonación perfecta",
-      "reason": "Notas más duraderas, rápidas y con órbita más amplia multiplican el daño por segundo constante alrededor de objetivos grandes.",
+      "reason": "Prolonga la duración de las notas y amplía su radio de giro con mayor velocidad para mantener un castigo implacable alrededor de objetivos estáticos.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "En Atraco para sostener daño continuo sobre la caja con Bis, Daño acelera la caída de la caja y Escudo te mantiene vivo al rodearla.",
+      "gearsPrimaryReason": "En Cañón Explosivo o Refugio, Daño apresura la destrucción de la caja rival y Escudo previene caídas rápidas ante los defensores.",
       "gearsSituational": [
         "Salud",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Salud para recuperar vida rápido entre rotaciones hacia la caja, o por Enfriamiento de Gadget para encadenar más notas con Entonación perfecta."
+      "gearsSituationalReason": "Cambia Escudo por Salud para regenerarte rápido entre oleadas, o por Enfriamiento de Gadget para acelerar la órbita de las notas más a menudo."
     },
     "howToPlay": [
-      "Acierta 3 ataques largos antes de entrar para llegar con 3 notas orbitando y máxima velocidad de Crescendo.",
-      "Gira siempre en sentido contrario a las agujas del reloj alrededor del enemigo o la caja fuerte para acelerar los golpes de las notas.",
-      "No gastes los 3 impulsos seguidos a lo loco: usa uno para entrar, otro para reposicionar las notas y el tercero para escapar.",
-      "Activa Flash Mob justo antes de ejecutar tus 3 impulsos sobre la caja en Atraco para sumar 6 notas simultáneas."
+      "Conecta tres disparos desde la distancia máxima para generar tus tres notas antes de iniciar cualquier desplazamiento ofensivo.",
+      "Muévete trazando círculos en sentido antihorario alrededor de tus objetivos para aumentar la frecuencia de impacto de las notas orbitales.",
+      "Administra tus tres desplazamientos reservando siempre el último para volver a una posición segura tras infligir daño.",
+      "Activa Flashmob justo antes de ejecutar tus saltos hacia la caja enemiga para alcanzar el máximo de seis notas simultáneas."
     ],
     "bestModes": [
       "Heist",
@@ -3118,67 +3118,67 @@
     "difficulty": 1
   },
   "jessie": {
-    "tier3v3": "B",
+    "tier3v3": "A",
     "tierSolo": "C",
-    "metaVerdict": "Controladora muy molesta en Atraco, Zona Restringida y Atrapagemas si el rival no tiene lanzadores. Scrappy con Hipercarga sigue obligando al equipo enemigo a gastar muchísima munición.",
+    "metaVerdict": "Sube al escalón A impulsada por una gran efectividad en Zona Restringida y Atrapagemas. Su capacidad para denegar accesos con Chatarreta 2.0 y castigar agrupaciones con sus rebotes la convierte en una opción de control sumamente dominante.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "buffiesSummary": "Aún sin Buffies en la temporada actual.",
     "hyperchargeName": "Scrappy 2.0",
     "hyperchargeNameEs": "Chatarreta 2.0",
-    "hyperchargeTip": "Duplica la vida y aumenta el daño de la torreta: colócala detrás de una esquina en Zona Restringida o directamente pegada a la caja fuerte con Intensificador.",
+    "hyperchargeTip": "Duplica la salud y la cadencia de Chatarreta: sitúala en esquinas cerradas de Zona Restringida o arrojada directamente contra la caja enemiga con Intensificador activado.",
     "build3v3": {
       "starPower": "Energize",
       "starPowerEs": "Energizante",
-      "starPowerReason": "Curar a Scrappy disparándole mientras además haces rebotar tu orbe hacia los enemigos extiende muchísimo la vida útil de la torreta.",
+      "starPowerReason": "Reparar a Chatarreta disparándole mientras el proyectil rebota hacia los adversarios prolonga la presencia de la torreta de forma casi indefinida.",
       "gadget": "Spark Plug",
       "gadgetEs": "Bujía",
-      "gadgetReason": "La onda ralentizadora alrededor de la torreta frena tanques, corta pases en Balón Brawl y te permite encadenar básicos fáciles.",
+      "gadgetReason": "La ralentización en área alrededor de la torreta neutraliza el avance de tanques y asegura impactos directos con tus ataques principales.",
       "gearsPrimary": [
         "Fuerza de mascota",
         "Escudo"
       ],
-      "gearsPrimaryReason": "Fuerza de mascota (+25 % daño a Chatarreta) es su refuerzo épico obligatorio, y Escudo protege sus 6600 PS frente a tiradores mientras cargas el primer Súper.",
+      "gearsPrimaryReason": "Fuerza de mascota incrementa un 25 % el daño de Chatarreta y Escudo protege su reducida salud base frente a tiradores de largo alcance.",
       "gearsSituational": [
         "Daño",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Daño contra composiciones sin daño explosivo lejano, o por Enfriamiento de Gadget para activar la ralentización de Bujía más seguido."
+      "gearsSituationalReason": "Cambia Escudo por Daño contra equipos de avance frontal sin agresividad a distancia, o por Enfriamiento de Gadget para encadenar más ralentizaciones de Bujía."
     },
     "buildAlt": {
-      "modeLabel": "Atraco / Derribo rápido de caja",
+      "modeLabel": "Atraco / Daño directo a caja",
       "starPower": "Shocky",
       "starPowerEs": "Rebote electrizante",
       "gadget": "Recoil Spring",
       "gadgetEs": "Intensificador",
-      "reason": "Doblar la cadencia de Chatarreta 2.0 sobre la caja fuerte con Intensificador borra porcentajes enormes en pocos segundos si nadie la limpia.",
+      "reason": "Duplicar la cadencia de fuego de Chatarreta 2.0 sobre la caja fuerte con Intensificador reduce los puntos del objetivo a una velocidad descomunal.",
       "gearsPrimary": [
         "Fuerza de mascota",
         "Daño"
       ],
-      "gearsPrimaryReason": "En Atraco con Rebote electrizante e Intensificador, Fuerza de mascota dispara el daño por segundo de Chatarreta sobre la caja fuerte y Daño castiga a quienes intenten limpiarla.",
+      "gearsPrimaryReason": "En Cañón Explosivo o Patata Caliente, Fuerza de mascota maximiza el castigo de la torreta y Daño potencia tus propios disparos al defender bajo presión.",
       "gearsSituational": [
         "Escudo",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Daño por Escudo en Refugio ante tiradores largos, o por Enfriamiento de Gadget para doblar antes la cadencia de Chatarreta con Intensificador."
+      "gearsSituationalReason": "Cambia Daño por Escudo frente a rivales con alto alcance directo, o por Enfriamiento de Gadget para duplicar la cadencia con Intensificador en cada incursión."
     },
     "howToPlay": [
-      "Nunca juegues agrupado contra Jessie, pero cuando la lleves tú busca golpear mascotas o enemigos cercanos para aprovechar los rebotes gratis.",
-      "Coloca a Scrappy protegido por un muro lateral cubriendo el objetivo, no en medio de campo abierto donde lo destruyen al instante.",
-      "Con Energizante, dispara a tu propia torreta cuando recibas presión para usarla como rebote sorpresa contra quien intente romperla.",
-      "Elige Jessie en selección cuando falten lanzadores en el equipo rival."
+      "Apunta a objetivos voluminosos o mascotas enemigas para que las esferas de energía reboten de forma automática hacia los adversarios mejor resguardados.",
+      "Despliega a Chatarreta siempre detrás de coberturas o muros esquineros que impidan que los tiradores rivales la destruyan desde lejos.",
+      "Con Energizante equipado, dispara hacia tu propia torreta cuando un enemigo intente acercarse para dañarla y golpearlo de rebote.",
+      "Prioriza su selección en mapas con un único objetivo central cuando el equipo adversario carezca de lanzadores."
     ],
     "bestModes": [
-      "Heist",
       "Hot Zone",
+      "Heist",
       "Gem Grab",
       "Brawl Ball"
     ],
     "bestMaps": [
-      "Kaboom Canyon",
-      "Hot Potato",
       "Open Business",
       "Ring Of Fire",
+      "Hot Potato",
+      "Kaboom Canyon",
       "Hard Rock Mine"
     ],
     "avoidMaps": [
@@ -5639,31 +5639,31 @@
     "difficulty": 3
   },
   "chuck": {
-    "tier3v3": "B",
+    "tier3v3": "S",
     "tierSolo": "D",
-    "metaVerdict": "Recibió su set completo de Buffies en septiembre 2026 (Ghost Station), potenciando el daño de sus postes hasta 400/s y dejando estelas de fuego con su Súper. Sigue siendo dominante en Atraco y viable en Zona Restringida.",
+    "metaVerdict": "Asciende con autoridad al nivel S competitivo con un porcentaje de victorias superior al 56 %. Sus Buffies potencian el daño zonal de las señales y su alta movilidad le permite dominar carriles en Atraco y Zona Restringida sin apenas respuesta.",
     "hasBuffies": true,
-    "buffiesSummary": "Buffies sept 2026: Próxima parada añade 400 de daño en área alrededor de postes; Desvío otorga +20% escudo por 5s; Tren fantasmal deja charco de daño 4s; ¡El billete, por favor! deja estela de fuego de 1200 + quemadura; Nubes de pavor añade 3 nubes de vapor en cono.",
+    "buffiesSummary": "Próxima parada inflige 400 de daño zonal y ralentiza un 30 % durante 2 segundos; Desvío otorga un 20 % de escudo; Tren fantasmal crea un rastro de daño por 4 segundos; ¡El billete, por favor! deja estelas de fuego abrasador; Nubes de pavor emite tres ráfagas de vapor en abanico.",
     "hyperchargeName": "Full Steam Ahead!",
     "hyperchargeNameEs": "Nubes de pavor",
-    "hyperchargeTip": "No solo refuerza tus embestidas por las vías, sino que con su Buffie hace que tu ataque básico dispare 3 nubes de vapor en abanico para limpiar el área alrededor de la caja.",
+    "hyperchargeTip": "Durante el recorrido hipercargado no solo arrollas atravesando muros, sino que el Buffie activo genera tres nubes de vapor en abanico que desintegran la defensa enemiga.",
     "build3v3": {
       "starPower": "Pit Stop",
       "starPowerEs": "Próxima parada",
-      "starPowerReason": "Subir el límite de 3 a 4 postes (más el daño en área del Buffie de 400) te permite trazar rutas directas de tu base hasta la caja fuerte de Atraco.",
+      "starPowerReason": "La ralentización mejorada del 30 % durante 2 segundos y el daño zonal de 400 alrededor de cada señal atrapan a los defensores en tus vías.",
       "gadget": "Rerouting",
       "gadgetEs": "Desvío",
-      "gadgetReason": "Recoge un poste mal colocado y recarga al instante tu Súper para corregir tu circuito rápido (además del 20% de escudo que aporta su Buffie).",
+      "gadgetReason": "Permite retirar una señal mal orientada para recuperar el 50 % de tu Súper mientras obtienes un 20 % de escudo protector.",
       "gearsPrimary": [
         "Daño",
         "Salud"
       ],
-      "gearsPrimaryReason": "Con Buffies usa superespeciales: Daño dispara sus embestidas hacia la caja fuerte y Salud recupera vida mientras colocas postes y esquivas defensores.",
+      "gearsPrimaryReason": "Al portar Buffies solo puede usar refuerzos superespeciales; Daño incrementa la fuerza de embestida y Salud reduce los tiempos de espera entre trayectos.",
       "gearsSituational": [
         "Escudo",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Salud por Escudo cuando juegas rutas muy directas bajo fuego en Refugio o Puente de Por Medio, o por Enfriamiento de Gadget para rotar Desvío antes."
+      "gearsSituationalReason": "Cambia Salud por Escudo en mapas abiertos frente a tiradores de largo alcance, o por Enfriamiento de Gadget para reposicionar postes con mayor frecuencia."
     },
     "buildAlt": {
       "modeLabel": "Zona Restringida / Control de área",
@@ -5671,23 +5671,23 @@
       "starPowerEs": "¡El billete, por favor!",
       "gadget": "Ghost Train",
       "gadgetEs": "Tren fantasmal",
-      "reason": "Tren fantasmal permite cruzar muros por sorpresa y ¡El billete, por favor! roba munición y quema enemigos en el circuito con su Buffie.",
+      "reason": "Tren fantasmal atraviesa muros clave del punto y ¡El billete, por favor! roba munición enemiga dejando una estela de fuego insostenible en el área.",
       "gearsPrimary": [
         "Salud",
         "Escudo"
       ],
-      "gearsPrimaryReason": "En Zona Restringida controlando la zona con postes y Tren fantasmal, Escudo y Salud maximizan tu aguante en el punto cada vez que llegas en tren.",
+      "gearsPrimaryReason": "La combinación de Salud y Escudo proporciona la resistencia necesaria para aguantar dentro de la zona tras completar cada trayecto en tren.",
       "gearsSituational": [
         "Daño",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Daño para eliminar rápido a quienes entren en tu vía, o por Enfriamiento de Gadget para atravesar muros más seguido."
+      "gearsSituationalReason": "Cambia Escudo por Daño para castigar a tanques rivales dentro del área, o por Enfriamiento de Gadget si requieres cruzar obstáculos continuamente."
     },
     "howToPlay": [
-      "Monta tu circuito de 4 postes en diagonal o L desde tu zona segura hasta la caja enemiga en los primeros 25 segundos de Atraco.",
-      "Para salir del tren o cambiar de carril sin quedar atrapado, apunta el poste nuevo fuera de la línea directa del enemigo.",
-      "Cuando llegues a quemarropa con el tren, descarga tus 3 nubes de vapor de cerca para hacer el daño completo antes de volver en la siguiente Súper.",
-      "Si el equipo rival tiene Cordelius o Charlie, ten cuidado porque pueden anular tu circuito enviándote al Reino de las Sombras o al capullo."
+      "Traza tu red de cuatro señales durante el primer medio minuto de la partida conectando una zona segura con el objetivo principal.",
+      "Coloca las señales en rutas anguladas para evitar trayectos completamente predecibles que faciliten el fuego concentrado del rival.",
+      "Descarga tus tres disparos a quemarropa nada más finalizar el desplazamiento en tren para maximizar el impacto antes de reiniciar el ciclo.",
+      "Vigila las habilidades de interrupción de enemigos como Cordelius o Charlie, ya que pueden detener tu avance o cancelar tus postes."
     ],
     "bestModes": [
       "Heist",
