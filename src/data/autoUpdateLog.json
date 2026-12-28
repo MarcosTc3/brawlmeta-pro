@@ -1,35 +1,40 @@
 {
-  "lastCheckedAt": "2026-12-27T12:03:10.041Z",
-  "lastCheckStatus": "Radar revisado hoy: análisis de estadísticas en vivo de Brawlify y menciones de creadores profesionales sin nuevos parches aplicados.",
+  "lastCheckedAt": "2026-12-28T14:48:45.729Z",
+  "lastCheckStatus": "Radar revisado hoy: análisis de estadísticas en directo y vídeos profesionales sin cambios de parche oficiales nuevos.",
   "trending": {
     "rising": [
       {
-        "brawler": "Jessie",
-        "metric": "+1,3% Uso · 47,8% Victorias",
-        "reason": "Su torreta aporta un control excepcional en mapas de control de área y atraco."
+        "brawler": "Ruby",
+        "metric": "4 canales pro · 65,5% Victorias",
+        "reason": "Consolidada como la opción prioritaria en las elecciones competitivas gracias a su potente control y daño porcentual."
       },
       {
-        "brawler": "Chuck",
-        "metric": "+1,2% Uso · 56,4% Victorias",
-        "reason": "Destaca en circuitos cerrados gracias a su velocidad de desplazamiento con vías."
+        "brawler": "Rey",
+        "metric": "2 canales pro · 64,2% Victorias",
+        "reason": "Excelente rendimiento en partidas de alta copa gracias a su sinergia de pareja poderosa y capacidad de marcar enemigos ocultos."
       },
       {
         "brawler": "Edgar",
-        "metric": "+0,8% Uso · 43,2% Victorias",
-        "reason": "Se mantiene como uno de los brawlers más elegidos por los jugadores en partidas públicas."
+        "metric": "+26,8% Uso · 43,4% Victorias",
+        "reason": "Encabeza la lista de popularidad en las partidas diarias con un uso masivo por parte de la comunidad."
       },
       {
-        "brawler": "Crow",
-        "metric": "+0.6% Uso · +0.9% Victorias",
-        "reason": "Subida estadística en directo (8.9% de uso / 40.6% de victorias)."
+        "brawler": "Mortis",
+        "metric": "+22,5% Uso · 45,5% Victorias",
+        "reason": "Mantiene una alta preferencia de selección en los modos de enfrentamiento rápido y mapas abiertos."
       },
       {
-        "brawler": "Angelo",
-        "metric": "+0.1% Uso · +1.7% Victorias",
-        "reason": "Subida estadística en directo (2.8% de uso / 49.5% de victorias)."
+        "brawler": "Rosa",
+        "metric": "1 canal(es) pro(s)",
+        "reason": "Fuerte presencia en competitivo esta semana (BobbyBS)."
       }
     ],
     "falling": [
+      {
+        "brawler": "Piper",
+        "metric": "22,4% Uso · 42,9% Victorias",
+        "reason": "Sufre una bajada pronunciada en su rendimiento general al verse castigada por la movilidad de los asesinos dominantes."
+      },
       {
         "brawler": "Melodie",
         "metric": "-1,0% Uso · 55,2% Victorias",
@@ -39,15 +44,49 @@
         "brawler": "Shade",
         "metric": "-0,8% Uso · 56,9% Victorias",
         "reason": "Experimenta un pequeño descenso en su frecuencia de elección aunque conserva buenos datos de victorias."
-      },
-      {
-        "brawler": "Nori",
-        "metric": "-1% Uso · 0.1% Victorias",
-        "reason": "Descenso estadístico en directo (8.1% de uso / 55.6% de victorias)."
       }
     ]
   },
   "updates": [
+    {
+      "id": "2026-12-28-v1",
+      "category": "meta_shift",
+      "date": "28 de diciembre de 2026",
+      "title": "Tendencia competitiva detectada (28 de diciembre de 2026)",
+      "summary": "El radar competitivo diario confirma la consolidación del dominio absoluto de Ruby y Rey en lo más alto de la clasificación, respaldado por un uso masivo de asaltantes como Edgar y Mortis mientras tiradores clásicos como Piper acusan una bajada de rendimiento.",
+      "changes": [
+        {
+          "brawler": "Edgar",
+          "changeType": "rework",
+          "detail": "Actualización de análisis y consejos (Tier C)",
+          "reason": "Una elección muy dependiente del orden de selección en 3v3 debido a la presencia de héroes con control de masas mejorados por Buffies, pero letal como última opción para cazar lanzadores o destacar en Supervivencia y Atraco."
+        },
+        {
+          "brawler": "Mortis",
+          "changeType": "rework",
+          "detail": "Actualización de análisis y consejos (Tier B)",
+          "reason": "Un asesino clásico y muy popular que brilla en manos expertas como última elección en Caza Estelar y Balón Brawl, a pesar de sufrir contra la fuerte presencia de luchadores de control."
+        },
+        {
+          "brawler": "Piper",
+          "changeType": "nerf",
+          "detail": "Ajuste de balance (A → B)",
+          "reason": "Registra una bajada notable en su porcentaje de uso y un estancamiento en el porcentaje de victorias (42,9%), reflejando las dificultades que atraviesan los tiradores de élite frente a la presión actual."
+        },
+        {
+          "brawler": "Rey",
+          "changeType": "rework",
+          "detail": "Actualización de análisis y consejos (Tier S)",
+          "reason": "Tirador mítico dominante que ocupa los puestos más altos de la clasificación global. Marca a los enemigos a distancia incluso dentro de los arbustos, remata con proyectiles autodirigidos tras los muros y brilla con luz propia formando el dúo de pareja poderosa junto a Ruby."
+        },
+        {
+          "brawler": "Ruby",
+          "changeType": "build_change",
+          "detail": "Estelar: Doble o Nada (Double or Nothing) → Doble o Nada (Double Or Nothing) · Gadget: Preparar la Baraja (Stack the Deck) → Preparar la Baraja (Stack The Deck) · Configuración alternativa (Supervivencia / Atraco): Número de la Suerte (Lucky Number) + Cortar y Barajar (Shuffle And Cut) · Refuerzos: Escudo + Daño",
+          "reason": "Mantiene el liderazgo absoluto del meta con un impresionante porcentaje de victorias del 65,5% respaldado por su elevada presencia en torneos y vídeos profesionales."
+        }
+      ]
+    },
     {
       "id": "2026-12-27-v1",
       "category": "meta_shift",

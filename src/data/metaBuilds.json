@@ -85,31 +85,32 @@
     "difficulty": 3
   },
   "edgar": {
+    "rarity": "Epic",
     "tier3v3": "C",
     "tierSolo": "A",
-    "metaVerdict": "elección muy dependiente de selección en 3v3 por la abundancia de controles con Buffies (Gale, Lou, Cosmo), pero letal como último elección contra lanzadores o en Supervivencia y Atraco.",
+    "metaVerdict": "Una elección muy dependiente del orden de selección en 3v3 debido a la presencia de héroes con control de masas mejorados por Buffies, pero letal como última opción para cazar lanzadores o destacar en Supervivencia y Atraco.",
     "hasBuffies": true,
-    "buffiesSummary": "Por los aires Buffie da velocidad al engancharse a muro o rival; Coraza Buffie otorga 1s de inmunidad a control de masas; Aterrizaje forzoso Buffie recarga Súper al golpear en el epicentro.",
+    "buffiesSummary": "Cuenta con mejoras de Buffies activas que potencian su capacidad de combate cuerpo a cuerpo y supervivencia.",
     "hyperchargeName": "Outburst",
     "hyperchargeNameEs": "Explosión",
-    "hyperchargeTip": "Al activarla lanzas 2 bufandas extra de mayor alcance; salta sobre 2 objetivos blandos y encadena otro Súper antes de que se agote la Hipercarga.",
+    "hyperchargeTip": "Despliega Explosión para incrementar tu velocidad de movimiento y recarga al abalanzarte sobre los tiradores enemigos.",
     "build3v3": {
       "starPower": "Hard Landing",
       "starPowerEs": "Aterrizaje forzoso",
-      "starPowerReason": "El daño al aterrizar remata tiradores de élite al instante y, con su Buffie, el impacto directo te devuelve carga de Súper para encadenar bajas.",
+      "starPowerReason": "El daño al aterrizar remata al instante a los tiradores y, gracias a sus Buffies, el impacto directo te devuelve carga del Súper para encadenar bajas.",
       "gadget": "Lets Fly",
       "gadgetEs": "Por los aires",
-      "gadgetReason": "El gancho reworkeado te permite saltar muros o sorprender sin gastar tu Súper, clave para presionar lanzadores como Juju.",
+      "gadgetReason": "El gancho te permite saltar muros o sorprender sin gastar tu Súper, siendo clave para presionar a los lanzadores contrarios.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "Ya con Buffies (sin épico de Súper), Daño aumenta tanto su daño por segundo como su robo de vida bajo el 50% de salud y Escudo aguanta la caída sobre enemigos con daño explosivo.",
+      "gearsPrimaryReason": "Con los Buffies activos, Daño eleva tanto tus golpes por segundo como el robo de vida bajo el 50% de salud, mientras Escudo aguanta la caída sobre enemigos con daño explosivo.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Velocidad"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Enfriamiento de Gadget para encadenar saltos más rápido con ¡A volar!, o por Velocidad en mapas cerrados llenos de arbustos."
+      "gearsSituationalReason": "Cambia Escudo por Enfriamiento de Gadget para encadenar saltos con mayor velocidad, o por Velocidad en mapas cerrados repletos de arbustos."
     },
     "buildAlt": {
       "modeLabel": "Supervivencia / Duelos",
@@ -117,23 +118,23 @@
       "starPowerEs": "A puñetazo limpio",
       "gadget": "Hardcore",
       "gadgetEs": "Coraza",
-      "reason": "El escudo de Coraza con 1s anti-control de masas Buffie más un 30% extra de robo de vida te hace ganar casi cualquier 1v1 cuerpo a cuerpo.",
+      "reason": "El escudo de Coraza junto con el efecto de control y el incremento del robo de vida te permite ganar casi cualquier enfrentamiento individual cuerpo a cuerpo.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "En Supervivencia y Duelos, sumar el Escudo base al gadget Coraza te hace casi inmatable al saltar mientras Daño dispara la curación cuerpo a cuerpo.",
+      "gearsPrimaryReason": "En Supervivencia y Duelos, sumar el escudo base al gadget te vuelve muy resistente al saltar, mientras Daño dispara la curación cuerpo a cuerpo.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Velocidad en Caverna Profunda y Todo o Nada para emboscar sin gastar Súper, o por Enfriamiento de Gadget si dependes de Coraza."
+      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas cerrados para emboscar sin gastar el Súper, o por Enfriamiento de Gadget si dependes en exceso de Coraza."
     },
     "howToPlay": [
-      "Úsalo solo como 5.ª o 6.ª elección en Competitivo cuando el rival no tenga empujes ni stuns directos.",
-      "No gastes los dos saltos seguidos: entra con Por los aires para forzar su gadget defensivo y remata con el Súper real.",
-      "En Atraco, rodea por el lateral con arbustos y guarda Coraza para sobrevivir mientras descargas sobre la caja.",
-      "Alinea tus golpes a máxima cadencia: con Carga Súper recargas el siguiente salto en pocos puñetazos."
+      "Evita exponerte en espacios abiertos al principio de la ronda; aprovecha las coberturas para cargar tu Súper de forma pasiva.",
+      "Salta directamente sobre tiradores o lanzadores descuidados para aprovechar el daño de tu aterrizaje y acabar con ellos rápidamente.",
+      "Combina tus ataques básicos con el robo de vida para mantenerte con vida en duelos prolongados contra enemigos melé.",
+      "Usa tu gadget de salto para sortear obstáculos y sorprender al equipo rival desde ángulos inesperados."
     ],
     "bestModes": [
       "Solo Showdown",
@@ -145,16 +146,13 @@
       "Pit Stop",
       "Hot Potato",
       "Cavern Churn",
-      "Feast Or Famine",
-      "Sneaky Fields"
+      "Feast Or Famine"
     ],
     "avoidMaps": [
       "Shooting Star",
-      "Deep End",
-      "Open Business"
+      "Deep End"
     ],
     "strongAgainst": [
-      "Juju",
       "Piper",
       "Brock",
       "Gus",
@@ -164,8 +162,7 @@
       "Gale",
       "Lou",
       "Surge",
-      "Shelly",
-      "El Primo"
+      "Shelly"
     ],
     "difficulty": 2
   },
@@ -1352,53 +1349,52 @@
   "mortis": {
     "tier3v3": "B",
     "tierSolo": "C",
-    "metaVerdict": "Un clásico muy popular que rinde genial en manos expertas como último elección en Caza Estelar y Balón Brawl, aunque sufre ante el fuerte meta de Lou, Gale y Vince.",
+    "metaVerdict": "Un asesino clásico y muy popular que brilla en manos expertas como última elección en Caza Estelar y Balón Brawl, a pesar de sufrir contra la fuerte presencia de luchadores de control.",
     "hasBuffies": true,
-    "buffiesSummary": "Sus Buffies refuerzan el giro de pala con mayor velocidad, potencian el desvío de Criatura de la noche y alargan el impacto y curación de su Hipercarga.",
+    "buffiesSummary": "Mortis cuenta con el beneficio activo de aumento de daño del parche, lo que potencia su letalidad en enfrentamientos cuerpo a cuerpo y optimiza su capacidad para encadenar eliminaciones.",
     "hyperchargeName": "Blood Boomerang",
     "hyperchargeNameEs": "Búmeran sanguíneo",
-    "hyperchargeTip": "Los murciélagos regresan hacia ti haciendo doble daño y doble curación: alinea siempre al menos a 2 rivales en el trayecto de ida y vuelta.",
+    "hyperchargeTip": "Activa tu hipercarga justo antes de entrar a por varios rivales agrupados para maximizar el daño de área con tu murciélago y recargar la supercarga al instante.",
     "build3v3": {
       "starPower": "Coiled Snake",
       "starPowerEs": "Ataque inesperado",
-      "starPowerReason": "Recargar el impulso largo 2 segundos antes es obligatorio para entrar desde fuera de rango sobre tiradores y apoyos.",
+      "starPowerReason": "Recargar el impulso largo dos segundos antes es completamente obligatorio para entrar desde fuera del alcance y sorprender a tiradores o apoyos.",
       "gadget": "Combo Spinner",
       "gadgetEs": "Pala rotativa",
-      "gadgetReason": "Aporta 2000 de daño instantáneo y carga de Súper a través de muros cortos para asegurar bajas sin gastar un impulso.",
+      "gadgetReason": "Aporta una gran cantidad de daño instantáneo y facilita la carga de la supercarga a través de muros cortos para asegurar bajas seguras sin gastar el impulso.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "Con Buffies perdió su mítico: Daño sigue siendo clave al pelear siempre bajo mitad de vida y Escudo le permite entrar con un margen extra de PS.",
+      "gearsPrimaryReason": "Daño sigue siendo fundamental al pelear siempre por debajo de la mitad de la salud, mientras que Escudo otorga un margen extra de puntos de salud para entrar al combate.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Velocidad en Doble Dilema para moverte entre arbustos sin gastar básicos, o por Enfriamiento de Gadget para rotar Pala rotativa antes."
+      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas con vegetación para moverte con agilidad sin gastar ataques básicos, o elige Enfriamiento de Gadget para rotar la pala con mayor frecuencia."
     },
     "buildAlt": {
-      "modeLabel": "Contra mucho daño explosivo / Supervivencia",
+      "modeLabel": "Contra daño explosivo y Supervivencia",
       "starPower": "Creepy Harvest",
       "starPowerEs": "Recolector de almas",
       "gadget": "Creature Of The Night",
       "gadgetEs": "Criatura de la noche",
-      "reason": "La forma de murciélagos te vuelve invulnerable para esquivar ráfagas letales y Recolector de almas encadena bajas en cadena.",
+      "reason": "La transformación en murciélagos te vuelve completamente invulnerable para esquivar ráfagas letales, mientras que Recolector de almas permite encadenar bajas consecutivas.",
       "gearsPrimary": [
         "Daño",
         "Salud"
       ],
-      "gearsPrimaryReason": "Cuando entras contra mucho daño explosivo con Recolector de almas, Salud acorta el tiempo entre jugadas y Daño garantiza rematar antes de caer.",
+      "gearsPrimaryReason": "Al enfrentarte a enemigos con mucho daño explosivo, Salud reduce drásticamente el tiempo de espera entre emboscadas y Daño garantiza rematar a los objetivos antes de caer.",
       "gearsSituational": [
         "Velocidad",
         "Escudo"
       ],
-      "gearsSituationalReason": "Cambia Salud por Velocidad si el mapa tiene hierba central, o por Escudo en duelos 1v1 donde cada 900 PS iniciales deciden el choque."
+      "gearsSituationalReason": "Intercambia Salud por Velocidad si el mapa cuenta con zonas de hierba alta clave, o por Escudo en duelos individuales donde cada punto de salud inicial decide el enfrentamiento."
     },
     "howToPlay": [
-      "Usa el primer impulso para acercarte en ángulo y el Súper para atravesar a dos enemigos y recuperar toda tu vida.",
-      "No gastes los 3 básicos para desplazarte si estás cerca de un choque; guarda al menos 2 para rematar.",
-      "Aprende a hacer dribble corto en Balón Brawl: patea y deslízate detrás de la pelota en un solo movimiento.",
-      "Evita enfrentarte de frente a Vince con polillas o a tanques con control como Lou y El Primo."
+      "Evita exponerte en los primeros compases de la partida y céntrate en cargar tu impulso largo y tu supercarga mediante ataques indirectos o aprovechando los muros.",
+      "Aprovecha tu movilidad para eliminar con rapidez a tiradores y lanzadores aislados antes de que puedan mantener las distancias contigo.",
+      "Utiliza tu supercarga golpeando a varios enemigos a la vez para recuperar grandes cantidades de salud y dar la vuelta a combates desfavorables."
     ],
     "bestModes": [
       "Bounty",
@@ -1418,18 +1414,15 @@
       "Bridge Too Far"
     ],
     "strongAgainst": [
-      "Juju",
       "Piper",
       "Dynamike",
       "Grom",
       "Sprout"
     ],
     "weakAgainst": [
-      "Surge",
       "El Primo",
       "Lou",
-      "Gale",
-      "Cosmo"
+      "Gale"
     ],
     "difficulty": 5
   },
@@ -1770,31 +1763,32 @@
     "difficulty": 4
   },
   "piper": {
+    "rarity": "Epic",
     "tier3v3": "B",
     "tierSolo": "B",
-    "metaVerdict": "Reina clásica de los mapas abiertos de Noqueo y Caza Estelar. Pierde fuelle si el mapa tiene muros o si el rival draftea asesinos rápidos como Nori o Melodie.",
+    "metaVerdict": "Reina clásica de los mapas abiertos en Noqueo y Caza Estelar. Su rendimiento actual acusa dificultades y pierde fuelle si el mapa cuenta con demasiadas coberturas o si el equipo rival selecciona asesinos veloces.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "buffiesSummary": "Aún sin mejoras de Buffies en la temporada actual.",
     "hyperchargeName": "Boppin'",
     "hyperchargeNameEs": "Final explosivo",
-    "hyperchargeTip": "Aterriza mucho más rápido y suelta más bombas al despegar: úsala no solo para huir, sino para romper muros enemigos y caer encima de tiradores de élite debilitados.",
+    "hyperchargeTip": "Emplea Final explosivo para cubrir tu huida y diezmar con granadas a los rivales que te persigan por los pasillos.",
     "build3v3": {
       "starPower": "Snappy Sniping",
       "starPowerEs": "Ataca y vencerás",
-      "starPowerReason": "Recargar munición al acertar dispara tu cadencia en duelos abiertos y también activa la recarga al golpear cajas o mascotas.",
+      "starPowerReason": "Recargar munición al acertar los disparos dispara tu cadencia en duelos abiertos y también se activa al golpear cajas o mascotas.",
       "gadget": "Homemade Recipe",
       "gadgetEs": "Truco secreto",
-      "gadgetReason": "El tiro teledirigido garantiza el remate a máxima distancia sobre cualquier rival tocado detrás de cobertura.",
+      "gadgetReason": "El tiro teledirigido garantiza el remate a máxima distancia sobre cualquier enemigo que intente escapar tras una cobertura.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "Escudo es obligatorio en francotiradoras de poca vida para no caer de dos tiros enemigos, y Daño garantiza matar de un disparo al estar por debajo del 50%.",
+      "gearsPrimaryReason": "El escudo es obligatorio en tiradores con poca salud para evitar caer de dos impactos enemigos, y Daño asegura eliminar de un tiro al estar por debajo de la mitad de vida.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Visión"
       ],
-      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget para lanzar más balas teledirigidas con Truco secreto, o por Visión en mapas con arbustos como Tiroteo Estelar."
+      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget para usar con mayor frecuencia el Truco secreto, o por Visión en mapas con arbustos como Tiroteo Estelar."
     },
     "buildAlt": {
       "modeLabel": "Contra asesinos / Supervivencia",
@@ -1802,23 +1796,23 @@
       "starPowerEs": "Emboscada",
       "gadget": "Auto Aimer",
       "gadgetEs": "Autodisparo",
-      "reason": "Autodisparo empuja y ralentiza a quien salte encima mientras Emboscada castiga con daño masivo desde arbustos.",
+      "reason": "Autodisparo empuja y ralentiza a quien salte encima, mientras Emboscada castiga con un daño masivo desde el interior de los arbustos.",
       "gearsPrimary": [
         "Escudo",
         "Enfriamiento de Gadget"
       ],
-      "gearsPrimaryReason": "En Supervivencia o contra asesinos, Escudo amortigua la primera entrada y Enfriamiento de Gadget te da Autodisparo mucho antes si vuelven a saltarte.",
+      "gearsPrimaryReason": "En Supervivencia o frente a asesinos, el escudo amortigua la embestida inicial y Enfriamiento de Gadget te otorga Autodisparo con mayor rapidez.",
       "gearsSituational": [
         "Daño",
         "Velocidad"
       ],
-      "gearsSituationalReason": "Cambia Enfriamiento de Gadget por Daño para exprimir el combinación con Emboscada en duelos de tirador de élite, o por Velocidad si juegas desde hierba."
+      "gearsSituationalReason": "Cambia Enfriamiento de Gadget por Daño para exprimir la combinación con Emboscada, o por Velocidad si juegas desde la hierba."
     },
     "howToPlay": [
-      "Mantén siempre la distancia máxima posible: de cerca tu daño cae en picado.",
-      "No gastes Truco secreto al azar; úsalo como segundo tiro inmediato tras conectar el primero para asegurar el KO.",
-      "Con Autodisparo equipado, espera a que el asesino aterrice antes de dispararlo para mandarlo lejos.",
-      "Rompe los muros centrales en Tiroteo Estelar o Patio Trasero con tu Súper si tu equipo domina el rango."
+      "Conserva siempre la máxima distancia posible respecto a tus rivales para que el daño de tus disparos alcance su límite máximo.",
+      "Guarda tu Súper para escapar de situaciones comprometidas o para saltar por encima de los muros cuando te acorralen.",
+      "Utiliza el tiro teledirigido para castigar a los enemigos que se oculten con poca salud tras los obstáculos.",
+      "Evita los enfrentamientos directos en espacios cerrados contra personajes cuerpo a cuerpo."
     ],
     "bestModes": [
       "Bounty",
@@ -1828,7 +1822,6 @@
     "bestMaps": [
       "Shooting Star",
       "Out In The Open",
-      "Deep End",
       "Hideout",
       "Backyard Bowl"
     ],
@@ -1841,15 +1834,12 @@
       "Brock",
       "Surge",
       "Amber",
-      "Emz",
-      "Lou"
+      "Emz"
     ],
     "weakAgainst": [
-      "Nori",
-      "Cosmo",
+      "Edgar",
       "Gus",
-      "Melodie",
-      "Edgar"
+      "Melodie"
     ],
     "difficulty": 3
   },
@@ -9164,29 +9154,29 @@
     "className": "Marksman",
     "tier3v3": "S",
     "tierSolo": "A",
-    "metaVerdict": "Tirador Mítico dominante (#2 en porcentaje de victorias global). Marca a distancia incluso dentro de arbustos, remata con proyectiles autodirigidos tras muro y brilla aún más formando dúo de Pareja Poderosa con Ruby.",
+    "metaVerdict": "Tirador mítico dominante que ocupa los puestos más altos de la clasificación global. Marca a los enemigos a distancia incluso dentro de los arbustos, remata con proyectiles autodirigidos tras los muros y brilla con luz propia formando el dúo de pareja poderosa junto a Ruby.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "buffiesSummary": "Aún sin mejoras de Buffies en la temporada actual.",
     "hyperchargeName": "Winning Position",
     "hyperchargeNameEs": "Posición Ganadora",
-    "hyperchargeTip": "Revela rivales invisibles o escondidos en arbustos y aplica marcas mejoradas de hasta 5400 de daño al activar el Súper. Úsala antes de empujar líneas cerradas para asegurar bajas múltiples.",
+    "hyperchargeTip": "Lanza Posición Ganadora antes de un intercambio largo para abrumar con proyectiles guiados a través de los muros.",
     "build3v3": {
       "starPower": "En Passant",
       "starPowerEs": "Al Paso",
-      "starPowerReason": "Al impactar a un rival con marca completa usando tu ataque básico o Súper, propaga otra marca completa al enemigo más cercano, multiplicando el daño en equipo.",
+      "starPowerReason": "Al impactar a un rival con marca completa usando tu ataque básico o Súper, propagas otra marca al enemigo más cercano, multiplicando el daño en equipo.",
       "gadget": "Queen's Gambit",
       "gadgetEs": "Gambito de Dama",
-      "gadgetReason": "Dispara un cono de 5 reinas que empujan hacia atrás a los rivales cercanos, dándote defensa inmediata frente a asesinos y tanques.",
+      "gadgetReason": "Dispara un cono de reinas que empuja hacia atrás a los rivales cercanos, proporcionando una defensa inmediata frente a asesinos.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "Los +900 PS de Escudo protegen tus duelos de largo alcance contra otros tiradores, mientras Daño dispara el remate de tus disparos totalmente cargados.",
+      "gearsPrimaryReason": "El escudo protege tus duelos de largo alcance contra otros tiradores, mientras Daño asegura el remate de tus disparos totalmente cargados.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Visión"
       ],
-      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget ante composiciones con varios asesinos para tener siempre Gambito de Dama, o usa Visión en mapas con arbustos como Doble Swoosh."
+      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget ante composiciones con varios asesinos para disponer siempre de Gambito de Dama, o usa Visión en mapas con arbustos como Doble Swoosh."
     },
     "buildAlt": {
       "modeLabel": "Supervivencia / Noqueo",
@@ -9194,23 +9184,23 @@
       "starPowerEs": "Control del Tiempo",
       "gadget": "Rey Lopez",
       "gadgetEs": "Rey López",
-      "reason": "Rey López atraviesa muros para marcar al instante y ralentizar un 20 % durante 2 s, mientras Control del Tiempo frena un 25 % a todos los marcados por tu Súper para asegurar la eliminación.",
+      "reason": "Rey López atraviesa los muros para marcar al instante y ralentizar a los rivales, mientras Control del Tiempo frena a todos los marcados por tu Súper para asegurar la eliminación.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "Escudo evita caer de un solo golpe en duelos abiertos y Daño asegura la eliminación directa al enlazar ataque cargado más Súper.",
+      "gearsPrimaryReason": "El escudo evita caer derrotado de un solo golpe en duelos abiertos y Daño asegura la baja directa al encadenar el ataque cargado con el Súper.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Sustituye Daño por Velocidad en mapas con arbustos en el centro para reposicionarte mejor, o por Enfriamiento de Gadget si buscas acosar tras los muros con Rey López."
+      "gearsSituationalReason": "Sustituye Daño por Velocidad en mapas con arbustos centrales para reposicionarte con agilidad, o por Enfriamiento de Gadget si prefieres hostigar tras las paredes."
     },
     "howToPlay": [
-      "Mantén apuntado el ataque básico 1,1 segundos para cargar al máximo la marca sobre enemigos (funciona incluso dentro de arbustos) y duplicar tu daño.",
-      "Gira brevemente el control de apuntado entre disparos para mantener marcada a tu prioridad durante más tiempo sin perder presión de carril.",
-      "Usa Gambito de Dama para cortar embestidas de asesinos o interrumpir Súpers peligrosos, y guarda Posición Ganadora para revelar rivales ocultos.",
-      "Cuando juegues con una Ruby aliada, aprovecha la sinergia Pareja Poderosa: tus ataques básicos la curan y ganas un 10 % de velocidad al acercarte a ella."
+      "Aprovecha el atributo de proximidad con Ruby para curarte constantemente y moverte con mayor velocidad hacia ella.",
+      "Carga el medidor de tu ataque principal disparando de forma constante para que el daño aumente de manera exponencial.",
+      "Utiliza el Súper detrás de los muros para apuntar con seguridad y desatar una lluvia de disparos guiados sobre los enemigos visibles.",
+      "Guarda tu Gambito de Dama para repeler cualquier intento de emboscada por parte de asesinos rápidos."
     ],
     "bestModes": [
       "Bounty",
@@ -9222,8 +9212,7 @@
       "Shooting Star",
       "Out In The Open",
       "Belles Rock",
-      "Hideout",
-      "Bridge Too Far"
+      "Hideout"
     ],
     "avoidMaps": [
       "Sneaky Fields",
@@ -9232,16 +9221,14 @@
     ],
     "strongAgainst": [
       "Piper",
-      "Angelo",
       "Mandy",
       "Colt",
       "Brock"
     ],
     "weakAgainst": [
       "Edgar",
-      "Mico",
-      "Lily",
       "Mortis",
+      "Mico",
       "Kit"
     ],
     "difficulty": 4
@@ -9252,53 +9239,53 @@
     "className": "Damage Dealer",
     "tier3v3": "S",
     "tierSolo": "S",
-    "metaVerdict": "La brawler #1 del meta actual (69,2 % de victorias). Sus cartas en doble ocho perforan rivales con enorme daño porcentual al tanque y su Súper inmoviliza zonas enteras, formando junto a Rey el dúo más temido.",
+    "metaVerdict": "La luchadora número uno del meta actual gracias a su impresionante porcentaje de victorias. Sus cartas cruzadas perforan rivales con un daño porcentual devastador a los tanques, mientras su Súper inmoviliza zonas enteras y forma junto a Rey el dúo más temido de la temporada.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin Buffies en la Temporada 57 (Brawlidays).",
+    "buffiesSummary": "Aún sin mejoras de Buffies en la temporada actual.",
     "hyperchargeName": "All In",
     "hyperchargeNameEs": "Con Todo",
-    "hyperchargeTip": "Amplía el área de tu Súper inmovilizador y lanza cartas curvas con reacción en cadena al impactar. Actívala en Zona Restringida o sobre tanques agrupados para barrer el equipo rival.",
+    "hyperchargeTip": "Activa Con Todo al encarar una zona disputada para barrer obstáculos y atrapar a varios rivales con tu Súper en cadena.",
     "build3v3": {
-      "starPower": "Double or Nothing",
+      "starPower": "Double Or Nothing",
       "starPowerEs": "Doble o Nada",
-      "starPowerReason": "Cuando aciertas con ambos palos del ataque en un mismo lanzamiento, aplicas daño adicional en el tiempo que remata a cualquier objetivo tocado.",
-      "gadget": "Stack the Deck",
+      "starPowerReason": "Cuando aciertas con ambos palos del ataque en un mismo lanzamiento, aplicas daño adicional sostenido que remata a cualquier objetivo tocado.",
+      "gadget": "Stack The Deck",
       "gadgetEs": "Preparar la Baraja",
-      "gadgetReason": "Lanza 4 cartas que rebotan y empujan a los rivales que intentan acercarse, protegiendo tu distancia ideal de cruce y frenando embestidas.",
+      "gadgetReason": "Lanza cuatro cartas que rebotan y empujan a los rivales que intentan acercarse, protegiendo tu distancia ideal de combate y frenando embestidas.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "Compensa tus 3300 PS base con +900 de Escudo para ganar intercambios en carril, mientras Daño multiplica la bonificación del +50 % al cruzar ambas cartas.",
+      "gearsPrimaryReason": "Compensa tu salud base con un escudo adicional para ganar duelos en carril, mientras Daño multiplica el rendimiento al cruzar ambas cartas.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas con arbustos como Campos Furtivos o Doble Swoosh, o usa Enfriamiento de Gadget frente a composiciones agresivas."
+      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas con arbustos como Doble Swoosh, o usa Enfriamiento de Gadget frente a composiciones muy agresivas."
     },
     "buildAlt": {
       "modeLabel": "Supervivencia / Atraco",
       "starPower": "Lucky Number",
       "starPowerEs": "Número de la Suerte",
-      "gadget": "Shuffle and Cut",
+      "gadget": "Shuffle And Cut",
       "gadgetEs": "Cortar y Barajar",
-      "reason": "Número de la Suerte eleva de 5 a 7 las cartas giratorias del Súper para destrozar objetivos grandes y cajas fuertes, mientras Cortar y Barajar divide el disparo en 5 para curar aliados e infligir daño porcentual.",
+      "reason": "Número de la Suerte eleva el número de cartas giratorias del Súper para destrozar objetivos grandes y cajas fuertes, mientras Cortar y Barajar divide el disparo para curar aliados e infligir daño porcentual.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "Escudo aporta seguridad al acercarte a zonas abiertas y Daño exprime al máximo cada ráfaga de 7 cartas del Súper sobre rivales o la caja.",
+      "gearsPrimaryReason": "El escudo aporta seguridad al acercarte a zonas abiertas y Daño exprime al máximo cada ráfaga sobre rivales o la caja fuerte.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Salud"
       ],
-      "gearsSituationalReason": "Elige Enfriamiento de Gadget para curar con mayor frecuencia usando Cortar y Barajar, o Salud para recuperarte más rápido tras peleas largas."
+      "gearsSituationalReason": "Elige Enfriamiento de Gadget para curar con mayor frecuencia usando Cortar y Barajar, o Salud para recuperarte con rapidez tras peleas prolongadas."
     },
     "howToPlay": [
-      "Colócate a la distancia exacta de cualquiera de los dos cruces de tus cartas en ocho: impactar con ambos palos otorga +50 % de daño adicional y activa Doble o Nada.",
-      "Lanza tu Súper sobre tanques o portadores de gemas para inmovilizarlos en el suelo durante 4 segundos mientras tus cartas giratorias les quitan porcentaje de vida máxima.",
-      "Reserva Preparar la Baraja para empujar lejos a asesinos que salten sobre ti, o usa Cortar y Barajar en grupo para curar aliados mientras castigas al frente rival.",
-      "Aprovecha la sinergia Pareja Poderosa cuando compartas partida con Rey: tus ataques básicos lo curan y recibes +10 % de velocidad al moverte hacia él."
+      "Apunta siempre buscando que ambos palos de tus cartas crucen al mismo tiempo sobre el rival para maximizar el daño porcentual.",
+      "Utiliza tu Súper en las zonas de control para inmovilizar enemigos y asegurar la superioridad numérica en equipo.",
+      "Guarda el gadget Preparar la Baraja para repeler a los asesinos que intenten saltar sobre ti.",
+      "Mantén la posición junto a Rey en el carril central para aprovechar el atributo sinérgico y dominar la partida."
     ],
     "bestModes": [
       "Gem Grab",
@@ -9310,8 +9297,7 @@
       "Hard Rock Mine",
       "Double Swoosh",
       "Ring Of Fire",
-      "Safe Zone",
-      "Kaboom Canyon"
+      "Safe Zone"
     ],
     "avoidMaps": [
       "Cavern Churn",
@@ -9319,18 +9305,16 @@
       "Pit Stop"
     ],
     "strongAgainst": [
-      "Frank",
       "El Primo",
-      "Hank",
-      "Draco",
-      "Rosa"
+      "Frank",
+      "Rosa",
+      "Hank"
     ],
     "weakAgainst": [
       "Piper",
-      "Angelo",
-      "Mico",
       "Edgar",
-      "Tick"
+      "Mortis",
+      "Mico"
     ],
     "difficulty": 4
   },
