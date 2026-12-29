@@ -1,49 +1,49 @@
 {
-  "lastCheckedAt": "2026-12-28T14:48:45.729Z",
-  "lastCheckStatus": "Radar revisado hoy: análisis de estadísticas en directo y vídeos profesionales sin cambios de parche oficiales nuevos.",
+  "lastCheckedAt": "2026-12-29T13:56:24.572Z",
+  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni cambios de balance nuevos tras el 19 de diciembre; las estadísticas muestran estabilidad en la cúspide con Ruby y Rey consolidados en lo más alto.",
   "trending": {
     "rising": [
       {
+        "brawler": "Melodie",
+        "metric": "+6,4 % Uso · 58,4 % Victorias",
+        "reason": "Su aumento de daño básico y orbital la consolida como una de las mejores elecciones en Atraco y Balón Brawl."
+      },
+      {
         "brawler": "Ruby",
-        "metric": "4 canales pro · 65,5% Victorias",
-        "reason": "Consolidada como la opción prioritaria en las elecciones competitivas gracias a su potente control y daño porcentual."
+        "metric": "4 canales pro · 65,5 % Victorias",
+        "reason": "Mantiene el dominio competitivo absoluto gracias a la inmovilización de su súper y el doble impacto de sus proyectiles."
+      },
+      {
+        "brawler": "Lou",
+        "metric": "+2,5 % Uso · 58,8 % Victorias",
+        "reason": "Su lote completo de Buffies sigue otorgándole un control de masas insuperable en Zona Restringida."
       },
       {
         "brawler": "Rey",
-        "metric": "2 canales pro · 64,2% Victorias",
-        "reason": "Excelente rendimiento en partidas de alta copa gracias a su sinergia de pareja poderosa y capacidad de marcar enemigos ocultos."
+        "metric": "2 canales pro · 64,1 % Victorias",
+        "reason": "Excelente presión como tirador de élite marcando rivales y aprovechando la sinergia de Pareja Poderosa junto a Ruby."
       },
       {
-        "brawler": "Edgar",
-        "metric": "+26,8% Uso · 43,4% Victorias",
-        "reason": "Encabeza la lista de popularidad en las partidas diarias con un uso masivo por parte de la comunidad."
-      },
-      {
-        "brawler": "Mortis",
-        "metric": "+22,5% Uso · 45,5% Victorias",
-        "reason": "Mantiene una alta preferencia de selección en los modos de enfrentamiento rápido y mapas abiertos."
-      },
-      {
-        "brawler": "Rosa",
-        "metric": "1 canal(es) pro(s)",
-        "reason": "Fuerte presencia en competitivo esta semana (BobbyBS)."
+        "brawler": "Squeak",
+        "metric": "+2,9 % Uso · +3,6 % Victorias",
+        "reason": "Gana presencia efectiva castigando a las agrupaciones enemigas que intentan disputar zonas disputadas."
       }
     ],
     "falling": [
       {
-        "brawler": "Piper",
-        "metric": "22,4% Uso · 42,9% Victorias",
-        "reason": "Sufre una bajada pronunciada en su rendimiento general al verse castigada por la movilidad de los asesinos dominantes."
-      },
-      {
-        "brawler": "Melodie",
-        "metric": "-1,0% Uso · 55,2% Victorias",
-        "reason": "Reduce ligeramente su tasa de selección debido a ajustes en el posicionamiento de los rivales."
+        "brawler": "Wendy",
+        "metric": "-15,8 % Victorias · 0,5 % Uso",
+        "reason": "La reducción de su daño principal le impide cerrar eliminaciones rápidas en modos de eliminación directa."
       },
       {
         "brawler": "Shade",
-        "metric": "-0,8% Uso · 56,9% Victorias",
-        "reason": "Experimenta un pequeño descenso en su frecuencia de elección aunque conserva buenos datos de victorias."
+        "metric": "-11,3 % Victorias · -6,3 % Uso",
+        "reason": "Sufre mucho ante el asfixiante control de área actual y la presencia dominante de Gale y Lou."
+      },
+      {
+        "brawler": "Gus",
+        "metric": "-5,9 % Victorias · -5,7 % Uso",
+        "reason": "Pierde impacto como apoyo frente a opciones que aportan mayor daño y protección colectiva inmediata."
       }
     ]
   },
