@@ -86,18 +86,18 @@
   },
   "edgar": {
     "rarity": "Epic",
-    "tier3v3": "C",
+    "tier3v3": "A",
     "tierSolo": "A",
-    "metaVerdict": "Una elección muy dependiente del orden de selección en 3v3 debido a la presencia de héroes con control de masas mejorados por Buffies, pero letal como última opción para cazar lanzadores o destacar en Supervivencia y Atraco.",
+    "metaVerdict": "Una selección muy dependiente del orden de elección en partidas de tres contra tres debido a la presencia de héroes con control de masas mejorados por las bonificaciones, pero letal como última opción para cazar lanzadores o destacar en Supervivencia y Duelos gracias a su gran porcentaje de uso.",
     "hasBuffies": true,
-    "buffiesSummary": "Cuenta con mejoras de Buffies activas que potencian su capacidad de combate cuerpo a cuerpo y supervivencia.",
+    "buffiesSummary": "Edgar cuenta con la mejora de atributos activa en la temporada actual, lo que incrementa su eficacia ofensiva y el robo de vida en combate cercano.",
     "hyperchargeName": "Outburst",
     "hyperchargeNameEs": "Explosión",
-    "hyperchargeTip": "Despliega Explosión para incrementar tu velocidad de movimiento y recarga al abalanzarte sobre los tiradores enemigos.",
+    "hyperchargeTip": "Activa la hipercarga justo antes de saltar para barrer las líneas enemigas con un escudo y una velocidad de carga descomunales.",
     "build3v3": {
       "starPower": "Hard Landing",
       "starPowerEs": "Aterrizaje forzoso",
-      "starPowerReason": "El daño al aterrizar remata al instante a los tiradores y, gracias a sus Buffies, el impacto directo te devuelve carga del Súper para encadenar bajas.",
+      "starPowerReason": "El daño al aterrizar remata al instante a los tiradores y, gracias a sus bonificaciones, el impacto directo te devuelve carga del Súper para encadenar bajas.",
       "gadget": "Lets Fly",
       "gadgetEs": "Por los aires",
       "gadgetReason": "El gancho te permite saltar muros o sorprender sin gastar tu Súper, siendo clave para presionar a los lanzadores contrarios.",
@@ -105,12 +105,12 @@
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "Con los Buffies activos, Daño eleva tanto tus golpes por segundo como el robo de vida bajo el 50% de salud, mientras Escudo aguanta la caída sobre enemigos con daño explosivo.",
+      "gearsPrimaryReason": "Con las bonificaciones activas, Daño eleva tanto tus golpes por segundo como el robo de vida bajo el cincuenta por ciento de salud, mientras Escudo aguanta la caída sobre enemigos con daño explosivo.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Velocidad"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Enfriamiento de Gadget para encadenar saltos con mayor velocidad, o por Velocidad en mapas cerrados repletos de arbustos."
+      "gearsSituationalReason": "Cambia Escudo por Enfriamiento de Gadget para encadenar saltos con mayor frecuencia, o por Velocidad en mapas cerrados repletos de arbustos."
     },
     "buildAlt": {
       "modeLabel": "Supervivencia / Duelos",
@@ -123,7 +123,7 @@
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "En Supervivencia y Duelos, sumar el escudo base al gadget te vuelve muy resistente al saltar, mientras Daño dispara la curación cuerpo a cuerpo.",
+      "gearsPrimaryReason": "En Supervivencia y Duelos, sumar el escudo base al artefacto te vuelve muy resistente al saltar, mientras Daño dispara la curación cuerpo a cuerpo.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
@@ -131,10 +131,9 @@
       "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas cerrados para emboscar sin gastar el Súper, o por Enfriamiento de Gadget si dependes en exceso de Coraza."
     },
     "howToPlay": [
-      "Evita exponerte en espacios abiertos al principio de la ronda; aprovecha las coberturas para cargar tu Súper de forma pasiva.",
-      "Salta directamente sobre tiradores o lanzadores descuidados para aprovechar el daño de tu aterrizaje y acabar con ellos rápidamente.",
-      "Combina tus ataques básicos con el robo de vida para mantenerte con vida en duelos prolongados contra enemigos melé.",
-      "Usa tu gadget de salto para sortear obstáculos y sorprender al equipo rival desde ángulos inesperados."
+      "Evita exponerte en los primeros compases de la partida y carga tu Súper de forma pasiva o aprovechando los muros para no recibir daño innecesario.",
+      "Salta directamente sobre objetivos vulnerables como lanzadores o tiradores aislados para aprovechar la ventaja de tus ataques rápidos.",
+      "Vigila la posición de los luchadores rivales con habilidades de interrupción para no caer derrotado en plena embestida."
     ],
     "bestModes": [
       "Solo Showdown",
@@ -1349,12 +1348,12 @@
   "mortis": {
     "tier3v3": "B",
     "tierSolo": "C",
-    "metaVerdict": "Un asesino clásico y muy popular que brilla en manos expertas como última elección en Caza Estelar y Balón Brawl, a pesar de sufrir contra la fuerte presencia de luchadores de control.",
+    "metaVerdict": "Un asesino clásico y muy popular que brilla en manos expertas como última elección en Caza Estelar y Balón Brawl, a pesar de sufrir contra la fuerte presencia de luchadores de control y la actividad de los nuevos brawlers.",
     "hasBuffies": true,
-    "buffiesSummary": "Mortis cuenta con el beneficio activo de aumento de daño del parche, lo que potencia su letalidad en enfrentamientos cuerpo a cuerpo y optimiza su capacidad para encadenar eliminaciones.",
+    "buffiesSummary": "Mortis se beneficia de las mejoras de temporada, incrementando su volumen de selecciones y su capacidad para atravesar líneas enemigas.",
     "hyperchargeName": "Blood Boomerang",
     "hyperchargeNameEs": "Búmeran sanguíneo",
-    "hyperchargeTip": "Activa tu hipercarga justo antes de entrar a por varios rivales agrupados para maximizar el daño de área con tu murciélago y recargar la supercarga al instante.",
+    "hyperchargeTip": "Lanza tu hipercarga cuando el equipo rival esté agrupado para recuperar una cantidad masiva de salud y asegurar múltiples eliminaciones.",
     "build3v3": {
       "starPower": "Coiled Snake",
       "starPowerEs": "Ataque inesperado",
@@ -1392,9 +1391,9 @@
       "gearsSituationalReason": "Intercambia Salud por Velocidad si el mapa cuenta con zonas de hierba alta clave, o por Escudo en duelos individuales donde cada punto de salud inicial decide el enfrentamiento."
     },
     "howToPlay": [
-      "Evita exponerte en los primeros compases de la partida y céntrate en cargar tu impulso largo y tu supercarga mediante ataques indirectos o aprovechando los muros.",
-      "Aprovecha tu movilidad para eliminar con rapidez a tiradores y lanzadores aislados antes de que puedan mantener las distancias contigo.",
-      "Utiliza tu supercarga golpeando a varios enemigos a la vez para recuperar grandes cantidades de salud y dar la vuelta a combates desfavorables."
+      "Calcula con precisión la distancia de tus embestidas para no gastar los ataques básicos en desplazamientos en vano.",
+      "Entra al combate únicamente cuando los rivales hayan gastado sus habilidades de control o se encuentren con la salud mermada.",
+      "Utiliza el Súper contra varios enemigos simultáneamente para maximizar el robo de vida y encadenar ataques de forma consecutiva."
     ],
     "bestModes": [
       "Bounty",
@@ -2014,16 +2013,16 @@
   "melodie": {
     "tier3v3": "A",
     "tierSolo": "A",
-    "metaVerdict": "Mantiene un rendimiento temible en los modos de avance dinámico gracias a la mejora en sus notas orbitales y a la conservación de cargas de Súper tras ser derrotada, aunque registra un uso ligeramente más moderado en composiciones tradicionales.",
+    "metaVerdict": "Mantiene un rendimiento temible en los modos de avance dinámico gracias a la mejora en sus notas orbitales y a la conservación de cargas de Súper tras ser derrotada, aunque registra un uso ligeramente más moderado en el meta actual.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin Buffies en la temporada actual.",
+    "buffiesSummary": "Aún sin bonificaciones en la temporada actual, Melodie mantiene un rendimiento competitivo muy sólido gracias a sus notas orbitales.",
     "hyperchargeName": "Flash Mob",
     "hyperchargeNameEs": "Flashmob",
-    "hyperchargeTip": "Cada desplazamiento genera una nota adicional hasta alcanzar seis en total: ejecútalo sobre la caja fuerte o agrupaciones enemigas para aniquilarlas en segundos.",
+    "hyperchargeTip": "Emplea la hipercarga para ampliar el radio de tus notas y desatar un torrente de daño continuo sobre los enemigos cercanos.",
     "build3v3": {
       "starPower": "Fast Beats",
       "starPowerEs": "Crescendo",
-      "starPowerReason": "Obtener hasta un 18 % adicional de velocidad de movimiento con tres notas orbitales te permite esquivar proyectiles con extrema facilidad.",
+      "starPowerReason": "Obtener hasta un dieciocho por ciento adicional de velocidad de movimiento con tres notas orbitales te permite esquivar proyectiles con extrema facilidad.",
       "gadget": "Interlude",
       "gadgetEs": "Interludio",
       "gadgetReason": "Genera un escudo porcentual por cada nota activa, aportando la supervivencia necesaria para entrar en combate cercano sin caer derrotada.",
@@ -2057,10 +2056,9 @@
       "gearsSituationalReason": "Cambia Escudo por Salud para regenerarte rápido entre oleadas, o por Enfriamiento de Gadget para acelerar la órbita de las notas más a menudo."
     },
     "howToPlay": [
-      "Conecta tres disparos desde la distancia máxima para generar tus tres notas antes de iniciar cualquier desplazamiento ofensivo.",
-      "Muévete trazando círculos en sentido antihorario alrededor de tus objetivos para aumentar la frecuencia de impacto de las notas orbitales.",
-      "Administra tus tres desplazamientos reservando siempre el último para volver a una posición segura tras infligir daño.",
-      "Activa Flashmob justo antes de ejecutar tus saltos hacia la caja enemiga para alcanzar el máximo de seis notas simultáneas."
+      "Mantén siempre tres notas orbitando a tu alrededor para aprovechar la bonificación pasiva de velocidad de movimiento y el daño constante.",
+      "Utiliza las cargas de tu Súper para atravesar paredes y flanquear a los tiradores o defensores enemigos en los carriles laterales.",
+      "Presiona la caja fuerte en Atraco manteniendo tus notas activas mientras esquivas los ataques defensivos del equipo contrario."
     ],
     "bestModes": [
       "Heist",
@@ -9154,29 +9152,29 @@
     "className": "Marksman",
     "tier3v3": "S",
     "tierSolo": "A",
-    "metaVerdict": "Tirador mítico dominante que ocupa los puestos más altos de la clasificación global. Marca a los enemigos a distancia incluso dentro de los arbustos, remata con proyectiles autodirigidos tras los muros y brilla con luz propia formando el dúo de pareja poderosa junto a Ruby.",
+    "metaVerdict": "Tirador de élite sumamente dominante en el panorama competitivo actual gracias a su elevadísimo porcentaje de victorias. Destaca por su capacidad para marcar adversarios a larga distancia incluso entre la maleza, rematar tras coberturas con disparos teledirigidos y formar una sinergia letal e imparable junto a Ruby.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin mejoras de Buffies en la temporada actual.",
+    "buffiesSummary": "Aún sin Buffies en la temporada actual.",
     "hyperchargeName": "Winning Position",
     "hyperchargeNameEs": "Posición Ganadora",
-    "hyperchargeTip": "Lanza Posición Ganadora antes de un intercambio largo para abrumar con proyectiles guiados a través de los muros.",
+    "hyperchargeTip": "Activa Posición Ganadora justo antes de iniciar un asedio a larga distancia para saturar el mapa con proyectiles guiados que sobrepasan las coberturas.",
     "build3v3": {
       "starPower": "En Passant",
       "starPowerEs": "Al Paso",
-      "starPowerReason": "Al impactar a un rival con marca completa usando tu ataque básico o Súper, propagas otra marca al enemigo más cercano, multiplicando el daño en equipo.",
+      "starPowerReason": "Al golpear a un rival con la marca al máximo, contagia de inmediato otra marca al objetivo más próximo, amplificando el daño colectivo de tu equipo.",
       "gadget": "Queen's Gambit",
       "gadgetEs": "Gambito de Dama",
-      "gadgetReason": "Dispara un cono de reinas que empuja hacia atrás a los rivales cercanos, proporcionando una defensa inmediata frente a asesinos.",
+      "gadgetReason": "Lanza un cono de piezas que repele con contundencia a los rivales cercanos, proporcionando una valiosa protección frente a asesinos.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "El escudo protege tus duelos de largo alcance contra otros tiradores, mientras Daño asegura el remate de tus disparos totalmente cargados.",
+      "gearsPrimaryReason": "Escudo aporta la resistencia necesaria para sobrevivir en intercambios directos frente a otros tiradores, mientras que Daño maximiza la contundencia de los impactos plenamente cargados.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Visión"
       ],
-      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget ante composiciones con varios asesinos para disponer siempre de Gambito de Dama, o usa Visión en mapas con arbustos como Doble Swoosh."
+      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget si te enfrentas a múltiples amenazas cuerpo a cuerpo, o por Visión en escenarios con zonas de hierba disputadas."
     },
     "buildAlt": {
       "modeLabel": "Supervivencia / Noqueo",
@@ -9184,23 +9182,23 @@
       "starPowerEs": "Control del Tiempo",
       "gadget": "Rey Lopez",
       "gadgetEs": "Rey López",
-      "reason": "Rey López atraviesa los muros para marcar al instante y ralentizar a los rivales, mientras Control del Tiempo frena a todos los marcados por tu Súper para asegurar la eliminación.",
+      "reason": "Rey López atraviesa obstáculos para aplicar la marca y reducir el paso del enemigo, mientras que Control del Tiempo ralentiza a quienes sufran tu Súper para asegurar bajas limpias.",
       "gearsPrimary": [
         "Escudo",
         "Daño"
       ],
-      "gearsPrimaryReason": "El escudo evita caer derrotado de un solo golpe en duelos abiertos y Daño asegura la baja directa al encadenar el ataque cargado con el Súper.",
+      "gearsPrimaryReason": "Escudo amortigua el daño sorpresa a campo abierto y Daño garantiza remates letales al conectar ataques reforzados junto al Súper.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Sustituye Daño por Velocidad en mapas con arbustos centrales para reposicionarte con agilidad, o por Enfriamiento de Gadget si prefieres hostigar tras las paredes."
+      "gearsSituationalReason": "Elige Velocidad en mapas con vegetación para maniobrar con mayor soltura, o Enfriamiento de Gadget si requieres atravesar coberturas con más frecuencia."
     },
     "howToPlay": [
-      "Aprovecha el atributo de proximidad con Ruby para curarte constantemente y moverte con mayor velocidad hacia ella.",
-      "Carga el medidor de tu ataque principal disparando de forma constante para que el daño aumente de manera exponencial.",
-      "Utiliza el Súper detrás de los muros para apuntar con seguridad y desatar una lluvia de disparos guiados sobre los enemigos visibles.",
-      "Guarda tu Gambito de Dama para repeler cualquier intento de emboscada por parte de asesinos rápidos."
+      "Permanece cerca de Ruby cuando compitáis juntos para aprovechar el incremento de velocidad y restaurar salud mutuamente de forma continua.",
+      "Encadena disparos certeros con tu ataque básico Marca personal para llenar el medidor al máximo y multiplicar tu daño.",
+      "Canaliza tu Súper Enroque final al resguardo de las paredes para beneficiarte de la reducción de daño y castigar a todos los enemigos visibles.",
+      "Reserva Gambito de Dama exclusivamente para frenar en seco las ofensivas de brawlers agresivos que intenten acortar distancias."
     ],
     "bestModes": [
       "Bounty",
@@ -9239,12 +9237,12 @@
     "className": "Damage Dealer",
     "tier3v3": "S",
     "tierSolo": "S",
-    "metaVerdict": "La luchadora número uno del meta actual gracias a su impresionante porcentaje de victorias. Sus cartas cruzadas perforan rivales con un daño porcentual devastador a los tanques, mientras su Súper inmoviliza zonas enteras y forma junto a Rey el dúo más temido de la temporada.",
+    "metaVerdict": "La luchadora número uno del meta actual gracias a su impresionante porcentaje de victorias. Sus cartas cruzadas perforan rivales con un daño porcentual devastador a los tanques, mientras su Súper inmoviliza zonas enteras.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin mejoras de Buffies en la temporada actual.",
+    "buffiesSummary": "Aún sin bonificaciones en la temporada actual, Ruby encabeza las listas de victorias gracias a sus mecánicas de cartas cruzadas.",
     "hyperchargeName": "All In",
     "hyperchargeNameEs": "Con Todo",
-    "hyperchargeTip": "Activa Con Todo al encarar una zona disputada para barrer obstáculos y atrapar a varios rivales con tu Súper en cadena.",
+    "hyperchargeTip": "Despliega la hipercarga para desatar una tormenta de cartas giratorias capaces de barrer tanto a tanques como a objetivos estáticos.",
     "build3v3": {
       "starPower": "Double Or Nothing",
       "starPowerEs": "Doble o Nada",
@@ -9282,10 +9280,9 @@
       "gearsSituationalReason": "Elige Enfriamiento de Gadget para curar con mayor frecuencia usando Cortar y Barajar, o Salud para recuperarte con rapidez tras peleas prolongadas."
     },
     "howToPlay": [
-      "Apunta siempre buscando que ambos palos de tus cartas crucen al mismo tiempo sobre el rival para maximizar el daño porcentual.",
-      "Utiliza tu Súper en las zonas de control para inmovilizar enemigos y asegurar la superioridad numérica en equipo.",
-      "Guarda el gadget Preparar la Baraja para repeler a los asesinos que intenten saltar sobre ti.",
-      "Mantén la posición junto a Rey en el carril central para aprovechar el atributo sinérgico y dominar la partida."
+      "Apunta tus ataques de forma que las cartas se crucen en el trayecto para activar el daño máximo contra los tanques enemigos.",
+      "Utiliza el artefacto Preparar la Baraja para repeler a los asesinos que intenten sorprenderte en el carril.",
+      "Emplea tu Súper en zonas clave del mapa para controlar el espacio y asegurar objetivos como gemas o la zona caliente."
     ],
     "bestModes": [
       "Gem Grab",

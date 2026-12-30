@@ -1,53 +1,92 @@
 {
-  "lastCheckedAt": "2026-12-29T13:56:24.572Z",
-  "lastCheckStatus": "Radar revisado hoy: sin parches oficiales ni cambios de balance nuevos tras el 19 de diciembre; las estadísticas muestran estabilidad en la cúspide con Ruby y Rey consolidados en lo más alto.",
+  "lastCheckedAt": "2026-12-30T13:07:55.232Z",
+  "lastCheckStatus": "Radar revisado hoy: se han analizado las estadísticas en vivo de Brawlify y el contenido de creadores profesionales, detectando un desplazamiento en el porcentaje de uso de los asesinos y el rendimiento sostenido de la cima del Tier S.",
   "trending": {
     "rising": [
       {
-        "brawler": "Melodie",
-        "metric": "+6,4 % Uso · 58,4 % Victorias",
-        "reason": "Su aumento de daño básico y orbital la consolida como una de las mejores elecciones en Atraco y Balón Brawl."
+        "brawler": "Edgar",
+        "metric": "+0,5% Uso · 24,4% Total",
+        "reason": "Se consolida como uno de los brawlers más elegidos de las partidas diarias gracias a su capacidad de presión rápida en manos de la comunidad."
       },
       {
         "brawler": "Ruby",
-        "metric": "4 canales pro · 65,5 % Victorias",
-        "reason": "Mantiene el dominio competitivo absoluto gracias a la inmovilización de su súper y el doble impacto de sus proyectiles."
-      },
-      {
-        "brawler": "Lou",
-        "metric": "+2,5 % Uso · 58,8 % Victorias",
-        "reason": "Su lote completo de Buffies sigue otorgándole un control de masas insuperable en Zona Restringida."
+        "metric": "65,1% de victorias",
+        "reason": "Mantiene el liderato absoluto en rendimiento competitivo gracias a su abrumador control de zonas y daño porcentual."
       },
       {
         "brawler": "Rey",
-        "metric": "2 canales pro · 64,1 % Victorias",
-        "reason": "Excelente presión como tirador de élite marcando rivales y aprovechando la sinergia de Pareja Poderosa junto a Ruby."
+        "metric": "3 canales pro · Sinergia activa",
+        "reason": "Continúa siendo objeto de análisis en YouTube por su potente combinación junto a Ruby y su eficacia marcando rivales."
       },
       {
-        "brawler": "Squeak",
-        "metric": "+2,9 % Uso · +3,6 % Victorias",
-        "reason": "Gana presencia efectiva castigando a las agrupaciones enemigas que intentan disputar zonas disputadas."
+        "brawler": "Rosa",
+        "metric": "1 canal(es) pro(s)",
+        "reason": "Fuerte presencia en competitivo esta semana (BobbyBS)."
+      },
+      {
+        "brawler": "Gus",
+        "metric": "1 canal(es) pro(s)",
+        "reason": "Fuerte presencia en competitivo esta semana (iKaoss (ES))."
       }
     ],
     "falling": [
       {
+        "brawler": "Melodie",
+        "metric": "-0,4% Uso · -0,2% Victorias",
+        "reason": "Experimenta un ligero retroceso en su rendimiento general dentro de las estadísticas de tres contra tres."
+      },
+      {
+        "brawler": "Mortis",
+        "metric": "-0,5% Uso",
+        "reason": "A pesar de mantener un alto volumen de selección, su tasa de victorias se resiente ligeramente situándose en el 45,1%."
+      },
+      {
         "brawler": "Wendy",
         "metric": "-15,8 % Victorias · 0,5 % Uso",
         "reason": "La reducción de su daño principal le impide cerrar eliminaciones rápidas en modos de eliminación directa."
-      },
-      {
-        "brawler": "Shade",
-        "metric": "-11,3 % Victorias · -6,3 % Uso",
-        "reason": "Sufre mucho ante el asfixiante control de área actual y la presencia dominante de Gale y Lou."
-      },
-      {
-        "brawler": "Gus",
-        "metric": "-5,9 % Victorias · -5,7 % Uso",
-        "reason": "Pierde impacto como apoyo frente a opciones que aportan mayor daño y protección colectiva inmediata."
       }
     ]
   },
   "updates": [
+    {
+      "id": "2026-12-30-v1",
+      "category": "meta_shift",
+      "date": "30 de diciembre de 2026",
+      "title": "Tendencia competitiva detectada (30 de diciembre de 2026)",
+      "summary": "El radar diario no registra un nuevo parche posterior al 19 de diciembre de 2026, pero las estadísticas en vivo y la actividad en YouTube muestran un desplazamiento claro en las tendencias del entorno competitivo, con Edgar y Mortis liderando el volumen de selecciones y los nuevos brawlers consolidando su dominio.",
+      "changes": [
+        {
+          "brawler": "Edgar",
+          "changeType": "tier_up",
+          "detail": "Subió de Tier C a Tier A (3v3 Competitivo)",
+          "reason": "Experimenta un notable incremento en su porcentaje de uso diario alcanzando el 24,4% de las partidas competitivas, respaldado por su inclusión en los análisis de creadores y su persistencia ofensiva."
+        },
+        {
+          "brawler": "Mortis",
+          "changeType": "rework",
+          "detail": "Actualización de análisis y consejos (Tier B)",
+          "reason": "Un asesino clásico y muy popular que brilla en manos expertas como última elección en Caza Estelar y Balón Brawl, a pesar de sufrir contra la fuerte presencia de luchadores de control y la actividad de los nuevos brawlers."
+        },
+        {
+          "brawler": "Melodie",
+          "changeType": "nerf",
+          "detail": "Ajuste de balance (S → A)",
+          "reason": "Registra una leve corrección a la baja en su porcentaje de victorias situándose en el 58,2% y reduciendo su presencia en selecciones generales tras el dominio inicial de la temporada."
+        },
+        {
+          "brawler": "Rey",
+          "changeType": "rework",
+          "detail": "Actualización de análisis y consejos (Tier S)",
+          "reason": "Tirador de élite sumamente dominante en el panorama competitivo actual gracias a su elevadísimo porcentaje de victorias. Destaca por su capacidad para marcar adversarios a larga distancia incluso entre la maleza, rematar tras coberturas con disparos teledirigidos y formar una sinergia letal e imparable junto a Ruby."
+        },
+        {
+          "brawler": "Ruby",
+          "changeType": "rework",
+          "detail": "Actualización de análisis y consejos (Tier S)",
+          "reason": "La luchadora número uno del meta actual gracias a su impresionante porcentaje de victorias. Sus cartas cruzadas perforan rivales con un daño porcentual devastador a los tanques, mientras su Súper inmoviliza zonas enteras."
+        }
+      ]
+    },
     {
       "id": "2026-12-28-v1",
       "category": "meta_shift",
