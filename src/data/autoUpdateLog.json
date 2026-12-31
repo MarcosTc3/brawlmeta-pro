@@ -1,44 +1,44 @@
 {
-  "lastCheckedAt": "2026-12-30T13:07:55.232Z",
-  "lastCheckStatus": "Radar revisado hoy: se han analizado las estadísticas en vivo de Brawlify y el contenido de creadores profesionales, detectando un desplazamiento en el porcentaje de uso de los asesinos y el rendimiento sostenido de la cima del Tier S.",
+  "lastCheckedAt": "2026-12-31T13:27:30.694Z",
+  "lastCheckStatus": "Radar revisado hoy: no se han detectado parches oficiales posteriores al 19 de diciembre ni cambios estructurales en el meta; se mantiene la estabilidad con Ruby y Thunder Frogs en la cima.",
   "trending": {
     "rising": [
       {
-        "brawler": "Edgar",
-        "metric": "+0,5% Uso · 24,4% Total",
-        "reason": "Se consolida como uno de los brawlers más elegidos de las partidas diarias gracias a su capacidad de presión rápida en manos de la comunidad."
+        "brawler": "Ruby",
+        "metric": "2 canales pro · 64,6% Victorias",
+        "reason": "Mantiene el liderato absoluto en porcentaje de victorias global gracias a su inmovilización en área y su demoledor daño porcentual."
       },
       {
-        "brawler": "Ruby",
-        "metric": "65,1% de victorias",
-        "reason": "Mantiene el liderato absoluto en rendimiento competitivo gracias a su abrumador control de zonas y daño porcentual."
+        "brawler": "Thunder Frogs",
+        "metric": "Vídeo pro dedicado · 63,3% Victorias",
+        "reason": "Destacado por analistas profesionales como una de las opciones más dominantes del juego por su asfixiante control de área perimetral."
+      },
+      {
+        "brawler": "Vince",
+        "metric": "64,5% Victorias · 5,1% Uso",
+        "reason": "Se consolida como una de las elecciones más sólidas y consistentes del panorama competitivo en casi todas las modalidades."
       },
       {
         "brawler": "Rey",
-        "metric": "3 canales pro · Sinergia activa",
-        "reason": "Continúa siendo objeto de análisis en YouTube por su potente combinación junto a Ruby y su eficacia marcando rivales."
+        "metric": "1 canal pro · 63,3% Victorias",
+        "reason": "Su sinergia con Ruby y su capacidad de revelar enemigos en arbustos lo sostienen en la cúspide de los tiradores de élite."
       },
       {
-        "brawler": "Rosa",
-        "metric": "1 canal(es) pro(s)",
-        "reason": "Fuerte presencia en competitivo esta semana (BobbyBS)."
-      },
-      {
-        "brawler": "Gus",
-        "metric": "1 canal(es) pro(s)",
-        "reason": "Fuerte presencia en competitivo esta semana (iKaoss (ES))."
+        "brawler": "Edgar",
+        "metric": "+0,6% Uso · 25,0% Uso",
+        "reason": "Aumenta notablemente su presencia en partidas diarias, consolidándose como la segunda opción más jugada del juego."
       }
     ],
     "falling": [
       {
-        "brawler": "Melodie",
-        "metric": "-0,4% Uso · -0,2% Victorias",
-        "reason": "Experimenta un ligero retroceso en su rendimiento general dentro de las estadísticas de tres contra tres."
+        "brawler": "Mortis",
+        "metric": "-0,7% Uso · 45,5% Victorias",
+        "reason": "Sufre el mayor descenso de popularidad en el registro diario frente a la gran proliferación de opciones de control de masas."
       },
       {
-        "brawler": "Mortis",
-        "metric": "-0,5% Uso",
-        "reason": "A pesar de mantener un alto volumen de selección, su tasa de victorias se resiente ligeramente situándose en el 45,1%."
+        "brawler": "Melodie",
+        "metric": "-0,5% Uso · -0,3% Victorias",
+        "reason": "Pierde fuelle gradualmente al estabilizarse las composiciones defensivas preparadas contra sus incursiones en Atraco."
       },
       {
         "brawler": "Wendy",
