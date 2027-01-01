@@ -88,80 +88,82 @@
     "rarity": "Epic",
     "tier3v3": "A",
     "tierSolo": "A",
-    "metaVerdict": "Una selección muy dependiente del orden de elección en partidas de tres contra tres debido a la presencia de héroes con control de masas mejorados por las bonificaciones, pero letal como última opción para cazar lanzadores o destacar en Supervivencia y Duelos gracias a su gran porcentaje de uso.",
+    "metaVerdict": "Asciende con fuerza en el metajuego actual gracias a su enorme popularidad y a la presión constante que ejerce sobre tiradores y lanzadores. Resulta una elección demoledora en fases finales de selección para castigar esquemas vulnerables al cuerpo a cuerpo.",
     "hasBuffies": true,
-    "buffiesSummary": "Edgar cuenta con la mejora de atributos activa en la temporada actual, lo que incrementa su eficacia ofensiva y el robo de vida en combate cercano.",
+    "buffiesSummary": "Cuenta con sus mejoras de atributos plenamente activas, optimizando su capacidad ofensiva directa y su regeneración vital en distancias cortas.",
     "hyperchargeName": "Outburst",
     "hyperchargeNameEs": "Explosión",
-    "hyperchargeTip": "Activa la hipercarga justo antes de saltar para barrer las líneas enemigas con un escudo y una velocidad de carga descomunales.",
+    "hyperchargeTip": "Desata Explosión instantes antes de abalanzarte sobre varios oponentes para obtener un escudo protector impenetrable y golpear a velocidad vertiginosa.",
     "build3v3": {
       "starPower": "Hard Landing",
       "starPowerEs": "Aterrizaje forzoso",
-      "starPowerReason": "El daño al aterrizar remata al instante a los tiradores y, gracias a sus bonificaciones, el impacto directo te devuelve carga del Súper para encadenar bajas.",
+      "starPowerReason": "El impacto directo al caer diezma la salud de tiradores y soportes, facilitando encadenar eliminaciones inmediatas junto a sus ataques básicos.",
       "gadget": "Lets Fly",
       "gadgetEs": "Por los aires",
-      "gadgetReason": "El gancho te permite saltar muros o sorprender sin gastar tu Súper, siendo clave para presionar a los lanzadores contrarios.",
+      "gadgetReason": "Otorga el desplazamiento necesario para sortear muros y sorprender a brawlers de largo alcance sin depender de cargar el Súper de forma pasiva.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "Con las bonificaciones activas, Daño eleva tanto tus golpes por segundo como el robo de vida bajo el cincuenta por ciento de salud, mientras Escudo aguanta la caída sobre enemigos con daño explosivo.",
+      "gearsPrimaryReason": "Daño incrementa notablemente la curación por golpe al estar bajo mínimos de salud, mientras Escudo evita caer eliminado al saltar en campo abierto.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Velocidad"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Enfriamiento de Gadget para encadenar saltos con mayor frecuencia, o por Velocidad en mapas cerrados repletos de arbustos."
+      "gearsSituationalReason": "Sustituye Escudo por Enfriamiento de Gadget si requieres saltos más frecuentes, o por Velocidad en mapas con maleza para recortar metros a pie."
     },
     "buildAlt": {
-      "modeLabel": "Supervivencia / Duelos",
+      "modeLabel": "Supervivencia y Duelos",
       "starPower": "Fisticuffs",
       "starPowerEs": "A puñetazo limpio",
       "gadget": "Hardcore",
       "gadgetEs": "Coraza",
-      "reason": "El escudo de Coraza junto con el efecto de control y el incremento del robo de vida te permite ganar casi cualquier enfrentamiento individual cuerpo a cuerpo.",
+      "reason": "La combinación de Coraza junto con el aumento de absorción vital decanta prácticamente cualquier combate singular frente a otros luchadores cercanos.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "En Supervivencia y Duelos, sumar el escudo base al artefacto te vuelve muy resistente al saltar, mientras Daño dispara la curación cuerpo a cuerpo.",
+      "gearsPrimaryReason": "En enfrentamientos solitarios, la coraza adicional sumada al Escudo permite resistir ataques demoledores mientras Daño optimiza la recuperación.",
       "gearsSituational": [
         "Velocidad",
-        "Enfriamiento de Gadget"
+        "Salud"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas cerrados para emboscar sin gastar el Súper, o por Enfriamiento de Gadget si dependes en exceso de Coraza."
+      "gearsSituationalReason": "Cambia Escudo por Velocidad en entornos cerrados, o por Salud para acortar el tiempo de espera entre un enfrentamiento y el siguiente."
     },
     "howToPlay": [
-      "Evita exponerte en los primeros compases de la partida y carga tu Súper de forma pasiva o aprovechando los muros para no recibir daño innecesario.",
-      "Salta directamente sobre objetivos vulnerables como lanzadores o tiradores aislados para aprovechar la ventaja de tus ataques rápidos.",
-      "Vigila la posición de los luchadores rivales con habilidades de interrupción para no caer derrotado en plena embestida."
+      "Ten paciencia en los compases iniciales y utiliza los muros para cargar el Súper sin exponerte a proyectiles lejanos.",
+      "Lánzate prioritariamente sobre tiradores o lanzadores aislados que carezcan de habilidades para repeler embestidas.",
+      "Comprueba que los rivales hayan agotado sus habilidades de aturdimiento o empuje antes de ejecutar el salto decisivo.",
+      "Aprovecha el robo de salud continuo manteniendo pegado tu objetivo a cada impacto de bufanda."
     ],
     "bestModes": [
       "Solo Showdown",
-      "Heist",
       "Duels",
-      "Brawl Ball"
+      "Brawl Ball",
+      "Heist"
     ],
     "bestMaps": [
-      "Pit Stop",
       "Hot Potato",
+      "Pit Stop",
       "Cavern Churn",
-      "Feast Or Famine"
+      "Center Stage"
     ],
     "avoidMaps": [
       "Shooting Star",
-      "Deep End"
+      "Deep End",
+      "Out In The Open"
     ],
     "strongAgainst": [
       "Piper",
       "Brock",
       "Gus",
-      "Mortis"
+      "Grom"
     ],
     "weakAgainst": [
       "Gale",
-      "Lou",
       "Surge",
-      "Shelly"
+      "Shelly",
+      "Lou"
     ],
     "difficulty": 2
   },
@@ -1346,54 +1348,56 @@
     "difficulty": 5
   },
   "mortis": {
+    "rarity": "Mythic",
     "tier3v3": "B",
     "tierSolo": "C",
-    "metaVerdict": "Un asesino clásico y muy popular que brilla en manos expertas como última elección en Caza Estelar y Balón Brawl, a pesar de sufrir contra la fuerte presencia de luchadores de control y la actividad de los nuevos brawlers.",
+    "metaVerdict": "Mantiene unas cifras de uso espectaculares en partidas clasificatorias. Aunque sufre severamente frente a composiciones repletas de control o defensores robustos, brilla de manera excepcional como elección sorpresa frente a tiradores frágiles.",
     "hasBuffies": true,
-    "buffiesSummary": "Mortis se beneficia de las mejoras de temporada, incrementando su volumen de selecciones y su capacidad para atravesar líneas enemigas.",
+    "buffiesSummary": "Dispone de sus mejoras de atributos de temporada activas, lo que incrementa su presencia en refriegas y facilita atravesar las defensas contrarias.",
     "hyperchargeName": "Blood Boomerang",
     "hyperchargeNameEs": "Búmeran sanguíneo",
-    "hyperchargeTip": "Lanza tu hipercarga cuando el equipo rival esté agrupado para recuperar una cantidad masiva de salud y asegurar múltiples eliminaciones.",
+    "hyperchargeTip": "Lanza Búmeran sanguíneo hacia grupos de enemigos alineados para restaurar una colosal cantidad de salud al ir y volver la bandada de murciélagos.",
     "build3v3": {
       "starPower": "Coiled Snake",
       "starPowerEs": "Ataque inesperado",
-      "starPowerReason": "Recargar el impulso largo dos segundos antes es completamente obligatorio para entrar desde fuera del alcance y sorprender a tiradores o apoyos.",
+      "starPowerReason": "Acelerar la carga del ataque largo resulta imprescindible para recortar distancias desde posiciones seguras y sorprender a objetivos vulnerables.",
       "gadget": "Combo Spinner",
       "gadgetEs": "Pala rotativa",
-      "gadgetReason": "Aporta una gran cantidad de daño instantáneo y facilita la carga de la supercarga a través de muros cortos para asegurar bajas seguras sin gastar el impulso.",
+      "gadgetReason": "Añade un impacto complementario instantáneo que asegura eliminaciones rápidas sin gastar ataques básicos necesarios para maniobrar.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "Daño sigue siendo fundamental al pelear siempre por debajo de la mitad de la salud, mientras que Escudo otorga un margen extra de puntos de salud para entrar al combate.",
+      "gearsPrimaryReason": "Daño resulta vital para rematar adversarios cuando la refriega te deja con salud precaria, mientras Escudo amortigua el castigo inicial durante la entrada.",
       "gearsSituational": [
         "Velocidad",
         "Enfriamiento de Gadget"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas con vegetación para moverte con agilidad sin gastar ataques básicos, o elige Enfriamiento de Gadget para rotar la pala con mayor frecuencia."
+      "gearsSituationalReason": "Cambia Escudo por Velocidad en mapas con abundantes matorrales como Doble Dilema, o por Enfriamiento de Gadget para disponer de más giros de pala."
     },
     "buildAlt": {
-      "modeLabel": "Contra daño explosivo y Supervivencia",
+      "modeLabel": "Supervivencia y enfrentamientos directos",
       "starPower": "Creepy Harvest",
       "starPowerEs": "Recolector de almas",
       "gadget": "Creature Of The Night",
       "gadgetEs": "Criatura de la noche",
-      "reason": "La transformación en murciélagos te vuelve completamente invulnerable para esquivar ráfagas letales, mientras que Recolector de almas permite encadenar bajas consecutivas.",
+      "reason": "La recuperación de salud tras cada baja combinada con la movilidad intangible de Criatura de la noche permite encadenar victorias sucesivas en duelos cerrados.",
       "gearsPrimary": [
         "Daño",
         "Salud"
       ],
-      "gearsPrimaryReason": "Al enfrentarte a enemigos con mucho daño explosivo, Salud reduce drásticamente el tiempo de espera entre emboscadas y Daño garantiza rematar a los objetivos antes de caer.",
+      "gearsPrimaryReason": "En enfrentamientos continuados, Salud acelera la regeneración entre embestidas y Daño otorga el poder ofensivo necesario para resolver el combate.",
       "gearsSituational": [
-        "Velocidad",
-        "Escudo"
+        "Escudo",
+        "Velocidad"
       ],
-      "gearsSituationalReason": "Intercambia Salud por Velocidad si el mapa cuenta con zonas de hierba alta clave, o por Escudo en duelos individuales donde cada punto de salud inicial decide el enfrentamiento."
+      "gearsSituationalReason": "Intercambia Salud por Escudo en duelos individuales donde el aguante inicial es crítico, o por Velocidad si aprovechas la maleza para emboscar."
     },
     "howToPlay": [
-      "Calcula con precisión la distancia de tus embestidas para no gastar los ataques básicos en desplazamientos en vano.",
-      "Entra al combate únicamente cuando los rivales hayan gastado sus habilidades de control o se encuentren con la salud mermada.",
-      "Utiliza el Súper contra varios enemigos simultáneamente para maximizar el robo de vida y encadenar ataques de forma consecutiva."
+      "Calcula escrupulosamente tus embestidas para no malgastar munición golpeando obstáculos o muros de forma innecesaria.",
+      "Intervén únicamente cuando los contrincantes hayan utilizado sus defensas principales o se encuentren mermados de salud.",
+      "Alinea el lanzamiento del Súper contra múltiples oponentes para rellenar de inmediato la siguiente carga y maximizar la curación.",
+      "Evita el choque frontal contra tanques o luchadores con defensas de empuje sin apoyo de tus compañeros de equipo."
     ],
     "bestModes": [
       "Bounty",
@@ -1408,8 +1412,8 @@
       "Double Swoosh"
     ],
     "avoidMaps": [
-      "Cavern Churn",
       "Pit Stop",
+      "Cavern Churn",
       "Bridge Too Far"
     ],
     "strongAgainst": [
@@ -1421,7 +1425,8 @@
     "weakAgainst": [
       "El Primo",
       "Lou",
-      "Gale"
+      "Gale",
+      "Surge"
     ],
     "difficulty": 5
   },
@@ -1763,66 +1768,66 @@
   },
   "piper": {
     "rarity": "Epic",
-    "tier3v3": "B",
-    "tierSolo": "B",
-    "metaVerdict": "Reina clásica de los mapas abiertos en Noqueo y Caza Estelar. Su rendimiento actual acusa dificultades y pierde fuelle si el mapa cuenta con demasiadas coberturas o si el equipo rival selecciona asesinos veloces.",
+    "tier3v3": "S",
+    "tierSolo": "A",
+    "metaVerdict": "Se alza a lo más alto del panorama competitivo como la tiradora dominante por excelencia. Su sobresaliente presencia en el entorno de juego actual castiga con dureza las composiciones enemigas en escenarios despejados de Caza Estelar y Noqueo.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin mejoras de Buffies en la temporada actual.",
+    "buffiesSummary": "Aún sin Buffies en la temporada actual.",
     "hyperchargeName": "Boppin'",
     "hyperchargeNameEs": "Final explosivo",
-    "hyperchargeTip": "Emplea Final explosivo para cubrir tu huida y diezmar con granadas a los rivales que te persigan por los pasillos.",
+    "hyperchargeTip": "Activa Final explosivo para emprender la retirada mientras siembras el suelo de proyectiles devastadores sobre los rivales que intenten arrinconarte.",
     "build3v3": {
       "starPower": "Snappy Sniping",
       "starPowerEs": "Ataca y vencerás",
-      "starPowerReason": "Recargar munición al acertar los disparos dispara tu cadencia en duelos abiertos y también se activa al golpear cajas o mascotas.",
+      "starPowerReason": "Recuperar munición de forma instantánea al impactar permite mantener un castigo continuo a distancia sin ceder terreno ante el rival.",
       "gadget": "Homemade Recipe",
       "gadgetEs": "Truco secreto",
-      "gadgetReason": "El tiro teledirigido garantiza el remate a máxima distancia sobre cualquier enemigo que intente escapar tras una cobertura.",
+      "gadgetReason": "Garantiza abatir a objetivos que huyan con escasa salud orientando el proyectil alrededor de los obstáculos clave.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "El escudo es obligatorio en tiradores con poca salud para evitar caer de dos impactos enemigos, y Daño asegura eliminar de un tiro al estar por debajo de la mitad de vida.",
+      "gearsPrimaryReason": "Escudo amortigua el fuego cruzado inicial frente a otros tiradores y Daño asegura impactos fulminantes cuando la salud desciende por debajo de la mitad.",
       "gearsSituational": [
         "Enfriamiento de Gadget",
         "Visión"
       ],
-      "gearsSituationalReason": "Cambia Daño por Enfriamiento de Gadget para usar con mayor frecuencia el Truco secreto, o por Visión en mapas con arbustos como Tiroteo Estelar."
+      "gearsSituationalReason": "Sustituye Daño por Enfriamiento de Gadget si precisas más usos de Truco secreto, o por Visión en mapas con zonas de arbustos como Tiroteo Estelar."
     },
     "buildAlt": {
-      "modeLabel": "Contra asesinos / Supervivencia",
+      "modeLabel": "Supervivencia y respuesta a hostigadores",
       "starPower": "Ambush",
       "starPowerEs": "Emboscada",
       "gadget": "Auto Aimer",
       "gadgetEs": "Autodisparo",
-      "reason": "Autodisparo empuja y ralentiza a quien salte encima, mientras Emboscada castiga con un daño masivo desde el interior de los arbustos.",
+      "reason": "Autodisparo frena en seco y repele a los atacantes cuerpo a cuerpo, mientras Emboscada maximiza el castigo desde la cobertura de los matorrales.",
       "gearsPrimary": [
         "Escudo",
         "Enfriamiento de Gadget"
       ],
-      "gearsPrimaryReason": "En Supervivencia o frente a asesinos, el escudo amortigua la embestida inicial y Enfriamiento de Gadget te otorga Autodisparo con mayor rapidez.",
+      "gearsPrimaryReason": "En enfrentamientos individuales, Escudo absorbe el asalto inicial y Enfriamiento de Gadget acelera la disponibilidad defensiva de Autodisparo.",
       "gearsSituational": [
         "Daño",
         "Velocidad"
       ],
-      "gearsSituationalReason": "Cambia Enfriamiento de Gadget por Daño para exprimir la combinación con Emboscada, o por Velocidad si juegas desde la hierba."
+      "gearsSituationalReason": "Cambia Enfriamiento de Gadget por Daño para potenciar el remate con Emboscada, o por Velocidad si combates dentro de la maleza."
     },
     "howToPlay": [
-      "Conserva siempre la máxima distancia posible respecto a tus rivales para que el daño de tus disparos alcance su límite máximo.",
-      "Guarda tu Súper para escapar de situaciones comprometidas o para saltar por encima de los muros cuando te acorralen.",
-      "Utiliza el tiro teledirigido para castigar a los enemigos que se oculten con poca salud tras los obstáculos.",
-      "Evita los enfrentamientos directos en espacios cerrados contra personajes cuerpo a cuerpo."
+      "Mantén en todo momento la distancia máxima respecto a tus adversarios para alcanzar el umbral de daño más elevado de tus disparos.",
+      "Reserva el Súper como recurso de escape cuando te rodeen o para demoler coberturas que beneficien al conjunto enemigo.",
+      "Aprovecha el disparo teledirigido para derribar a brawlers debilitados que busquen cobijo tras los muros.",
+      "Evita adentrarte en pasillos angostos donde los luchadores veloces puedan acortar distancias sin sufrir castigo previo."
     ],
     "bestModes": [
-      "Bounty",
       "Knockout",
-      "Brawl Ball"
+      "Bounty",
+      "Wipeout"
     ],
     "bestMaps": [
       "Shooting Star",
       "Out In The Open",
-      "Hideout",
-      "Backyard Bowl"
+      "Flaring Phoenix",
+      "Hideout"
     ],
     "avoidMaps": [
       "Cavern Churn",
@@ -1837,8 +1842,9 @@
     ],
     "weakAgainst": [
       "Edgar",
-      "Gus",
-      "Melodie"
+      "Mortis",
+      "Melodie",
+      "Gus"
     ],
     "difficulty": 3
   },
@@ -2011,76 +2017,78 @@
     "difficulty": 3
   },
   "melodie": {
+    "rarity": "Mythic",
     "tier3v3": "A",
     "tierSolo": "A",
-    "metaVerdict": "Mantiene un rendimiento temible en los modos de avance dinámico gracias a la mejora en sus notas orbitales y a la conservación de cargas de Súper tras ser derrotada, aunque registra un uso ligeramente más moderado en el meta actual.",
+    "metaVerdict": "Conserva un porcentaje de victorias extraordinario en modos dinámicos como Balón Brawl y Atraco. La retención de las cargas del Súper tras ser eliminada y la presión constante de sus notas le permiten desbordar las defensas adversarias con facilidad.",
     "hasBuffies": false,
-    "buffiesSummary": "Aún sin bonificaciones en la temporada actual, Melodie mantiene un rendimiento competitivo muy sólido gracias a sus notas orbitales.",
+    "buffiesSummary": "Aún sin Buffies en la temporada actual.",
     "hyperchargeName": "Flash Mob",
     "hyperchargeNameEs": "Flashmob",
-    "hyperchargeTip": "Emplea la hipercarga para ampliar el radio de tus notas y desatar un torrente de daño continuo sobre los enemigos cercanos.",
+    "hyperchargeTip": "Emplea Flashmob para expandir el radio de giro de tus notas y ejecutar incursiones fulminantes contra grupos de enemigos o la caja de Atraco.",
     "build3v3": {
       "starPower": "Fast Beats",
       "starPowerEs": "Crescendo",
-      "starPowerReason": "Obtener hasta un dieciocho por ciento adicional de velocidad de movimiento con tres notas orbitales te permite esquivar proyectiles con extrema facilidad.",
+      "starPowerReason": "La aceleración de movimiento por cada nota activa confiere una agilidad sobresaliente para esquivar disparos y posicionarse en los flancos.",
       "gadget": "Interlude",
       "gadgetEs": "Interludio",
-      "gadgetReason": "Genera un escudo porcentual por cada nota activa, aportando la supervivencia necesaria para entrar en combate cercano sin caer derrotada.",
-      "gearsPrimary": [
-        "Escudo",
-        "Daño"
-      ],
-      "gearsPrimaryReason": "Escudo absorbe el hostigamiento inicial mientras cargas notas a distancia y Daño convierte el roce de sus notas orbitales en una amenaza letal.",
-      "gearsSituational": [
-        "Salud",
-        "Velocidad"
-      ],
-      "gearsSituationalReason": "Cambia Escudo por Salud en rotaciones continuas de Balón Brawl, o por Velocidad en mapas con abundante maleza como Campos Furtivos."
-    },
-    "buildAlt": {
-      "modeLabel": "Atraco / Daño continuo a caja",
-      "starPower": "Extended Mix",
-      "starPowerEs": "Bis",
-      "gadget": "Perfect Pitch",
-      "gadgetEs": "Entonación perfecta",
-      "reason": "Prolonga la duración de las notas y amplía su radio de giro con mayor velocidad para mantener un castigo implacable alrededor de objetivos estáticos.",
+      "gadgetReason": "Proporciona una protección porcentual en función de las notas en órbita, asegurando la supervivencia al irrumpir en las líneas rivales.",
       "gearsPrimary": [
         "Daño",
         "Escudo"
       ],
-      "gearsPrimaryReason": "En Cañón Explosivo o Refugio, Daño apresura la destrucción de la caja rival y Escudo previene caídas rápidas ante los defensores.",
+      "gearsPrimaryReason": "Escudo protege frente al hostigamiento lejano mientras reúnes notas, y Daño eleva la letalidad de la rotación orbital cuando tu salud se reduce.",
       "gearsSituational": [
         "Salud",
-        "Enfriamiento de Gadget"
+        "Velocidad"
       ],
-      "gearsSituationalReason": "Cambia Escudo por Salud para regenerarte rápido entre oleadas, o por Enfriamiento de Gadget para acelerar la órbita de las notas más a menudo."
+      "gearsSituationalReason": "Cambia Escudo por Salud en partidas con constantes intercambios de baja, o por Velocidad en mapas frondosos como Campos Furtivos."
+    },
+    "buildAlt": {
+      "modeLabel": "Atraco y daño continuo",
+      "starPower": "Extended Mix",
+      "starPowerEs": "Bis",
+      "gadget": "Perfect Pitch",
+      "gadgetEs": "Entonación perfecta",
+      "reason": "Alarga la permanencia de las notas y acelera su órbita ampliada para desatar una destrucción masiva sobre objetivos estáticos o zonas cerradas.",
+      "gearsPrimary": [
+        "Daño",
+        "Escudo"
+      ],
+      "gearsPrimaryReason": "En mapas de demolición de cajas, Daño agiliza el desgaste de la estructura enemiga y Escudo previene caídas prematuras frente a defensores.",
+      "gearsSituational": [
+        "Enfriamiento de Gadget",
+        "Salud"
+      ],
+      "gearsSituationalReason": "Sustituye Escudo por Enfriamiento de Gadget si buscas rotar Entonación perfecta más a menudo, o por Salud para reincorporarte velozmente."
     },
     "howToPlay": [
-      "Mantén siempre tres notas orbitando a tu alrededor para aprovechar la bonificación pasiva de velocidad de movimiento y el daño constante.",
-      "Utiliza las cargas de tu Súper para atravesar paredes y flanquear a los tiradores o defensores enemigos en los carriles laterales.",
-      "Presiona la caja fuerte en Atraco manteniendo tus notas activas mientras esquivas los ataques defensivos del equipo contrario."
+      "Asegura siempre tres notas activas golpeando a distancia antes de lanzarte a corta distancia contra los rivales.",
+      "Utiliza los desplazamientos del Súper para sortear defensas, recuperar balones sueltos o acosar las líneas posteriores enemigas.",
+      "En Atraco, busca ventanas de oportunidad para situarte junto a la caja y desgastarla velozmente mediante la rotación de tus notas.",
+      "No gastes todas las cargas de desplazamiento de golpe; reserva al menos una para replegarte si la incursión se complica."
     ],
     "bestModes": [
-      "Heist",
       "Brawl Ball",
-      "Gem Grab",
-      "Hot Zone"
+      "Heist",
+      "Hot Zone",
+      "Gem Grab"
     ],
     "bestMaps": [
       "Kaboom Canyon",
       "Safe Zone",
       "Bridge Too Far",
       "Sneaky Fields",
-      "Backyard Bowl"
+      "Center Stage"
     ],
     "avoidMaps": [
       "Shooting Star",
-      "Cavern Churn"
+      "Cavern Churn",
+      "Deep End"
     ],
     "strongAgainst": [
       "Piper",
       "Brock",
-      "Juju",
       "Wendy",
       "Colette"
     ],
@@ -2088,7 +2096,6 @@
       "Surge",
       "Gale",
       "Lou",
-      "Cosmo",
       "El Primo"
     ],
     "difficulty": 4
